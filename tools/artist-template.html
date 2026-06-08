@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>יהורם גאון — יער השירים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:    #faf6ef;
+  --forest:   #1e4d2b;
+  --forest-m: #2a6038;
+  --bark:     #2a1a0a;
+  --amber:    #c47c2b;
+  --sage:     #4a7c59;
+  --sage-mist:#c8d6bc;
+  --line:     rgba(42,26,10,.1);
+  --ink:      #1a1209;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--bark);
+  font-family: 'Heebo', sans-serif;
+  line-height: 1.65;
+  max-width: 480px;    /* phone width — never wider */
+  margin: 0 auto;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+
+/* ── TOP BAR ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: var(--forest);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.topbar-logo { height: 30px; width: auto; filter: brightness(0) invert(1); }
+.topbar-grove {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(200,214,188,.7);
+}
+
+/* ── HERO PHOTO ── */
+.hero-photo {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+.hero-photo-placeholder {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, var(--forest) 0%, var(--forest-m) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hero-photo-placeholder svg { opacity: .25; }
+
+/* ── ARTIST HEADER ── */
+.artist-header {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.grove-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 10px;
+}
+.grove-tag::before {
+  content: '';
+  display: inline-block;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--sage);
+}
+.artist-name {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--forest);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.artist-years {
+  font-size: .82rem;
+  color: rgba(42,26,10,.45);
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+
+/* ── BIO ── */
+.bio {
+  padding: 24px 24px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.bio p {
+  font-size: .96rem;
+  line-height: 1.85;
+  color: #5a4a3a;
+}
+
+/* ── SONG BLOCK ── */
+.song-block {
+  padding: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.song-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 10px;
+}
+.song-title {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+.song-meta {
+  font-size: .78rem;
+  color: rgba(42,26,10,.45);
+  margin-bottom: 16px;
+}
+.lyrics {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.85;
+  color: rgba(42,26,10,.65);
+  border-right: 2px solid var(--sage-mist);
+  padding-right: 14px;
+  margin-bottom: 18px;
+}
+
+/* ── AUDIO PLAYER ── */
+.audio-wrap {
+  background: rgba(30,77,43,.06);
+  border: 1px solid rgba(30,77,43,.12);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.play-btn {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--forest);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background .18s;
+}
+.play-btn:hover { background: var(--forest-m); }
+.play-btn svg { fill: #fff; margin-right: -2px; }
+.audio-info { flex: 1; min-width: 0; }
+.audio-name {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--forest);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.audio-sub {
+  font-size: .72rem;
+  color: rgba(42,26,10,.4);
+  margin-top: 2px;
+}
+audio { display: none; }
+
+/* ── LINKS ── */
+.links-block {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.links-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 12px;
+}
+.ext-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ext-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--bark);
+  text-decoration: none;
+  padding: 10px 14px;
+  background: rgba(42,26,10,.04);
+  border-radius: 10px;
+  transition: background .15s;
+}
+.ext-link:hover { background: rgba(42,26,10,.08); }
+.ext-link svg { flex-shrink: 0; opacity: .45; }
+
+/* ── CTA STRIP ── */
+.cta-strip {
+  padding: 24px;
+  background: var(--forest);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cta-btn {
+  display: block;
+  text-align: center;
+  padding: 14px 20px;
+  border-radius: 9999px;
+  font-size: .95rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .18s, transform .15s;
+}
+.cta-primary {
+  background: var(--cream);
+  color: var(--forest);
+}
+.cta-primary:hover { transform: translateY(-1px); }
+.cta-secondary {
+  background: transparent;
+  color: rgba(200,214,188,.75);
+  border: 1.5px solid rgba(200,214,188,.3);
+  font-size: .88rem;
+}
+.cta-secondary:hover { border-color: rgba(200,214,188,.6); }
+
+/* ── FOOTER ── */
+.page-footer {
+  padding: 20px 24px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+.page-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--sage);
+  font-size: .82rem;
+  font-weight: 600;
+}
+.page-footer img { height: 22px; width: auto; }
+</style>
+</head>
+<body>
+
+<!-- ── TOP BAR ── -->
+<div class="topbar">
+  <img class="topbar-logo"
+       src="../../Design/Forest%20/Asset%2011_3x.png-2.avif"
+       alt="יער השירים">
+  <span class="topbar-grove">חורשת ישראל</span>
+</div>
+
+<!-- ── HERO PHOTO ── -->
+<img class="hero-photo"
+     src="https://static.wixstatic.com/media/05d229_a29a92d1bc134802bc7678bae2be920f~mv2.png/v1/fill/w_480,h_360,al_c,q_85,usm_0.33_1.00_0.00,enc_auto/05d229_a29a92d1bc134802bc7678bae2be920f~mv2.png"
+     alt="יהורם גאון">
+
+<!-- ── ARTIST HEADER ── -->
+<div class="artist-header">
+  <span class="grove-tag">חורשת ישראל</span>
+  <h1 class="artist-name">יהורם גאון</h1>
+  <p class="artist-years">נולד 1939 · זמר, שחקן, שגריר תרבות</p>
+</div>
+
+<!-- ── BIO ── -->
+<div class="bio">
+  <p>יהורם גאון הוא מגדולי הבידור הישראלי — זמר, שחקן ואיש תרבות שפעל במשך יותר משישה עשורים. נולד בירושלים ב-1939, הפך לסמל של הזמר הספרדי והמזרחי בישראל, ויצירתו מהווה גשר בין מורשת יהדות ספרד לתרבות הישראלית המודרנית.</p>
+</div>
+
+<!-- ── SONG ── -->
+<div class="song-block">
+  <p class="song-label">שיר מוקדש</p>
+  <h2 class="song-title">איתך בלעדיך</h2>
+  <p class="song-meta">מילים: נתן אלתרמן · לחן: נורית הירש</p>
+  <div class="lyrics">
+    אִיתְּךָ בְּלַעְדַּיִךְ<br>
+    אֵיכָה אֶחְיֶה?<br>
+    <span style="opacity:.65">אֵיפֹה אֶמְצָא מְנוּחָה<br>
+    בְּלִי שֶׁתִּהְיִי?</span>
+  </div>
+
+  <!-- Audio player -->
+  <div class="audio-wrap">
+    <button class="play-btn" id="playBtn" aria-label="הפעל שיר">
+      <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 2.5l10 5.5-10 5.5V2.5z"/></svg>
+    </button>
+    <div class="audio-info">
+      <div class="audio-name">איתך בלעדיך</div>
+      <div class="audio-sub">לחצו להאזנה</div>
+    </div>
+    <!-- src יתמלא בהמשך עם קובץ אודיו -->
+    <audio id="songAudio" src=""></audio>
+  </div>
+</div>
+
+<!-- ── EXTERNAL LINKS ── -->
+<div class="links-block">
+  <p class="links-label">קישורים</p>
+  <div class="ext-links">
+    <a class="ext-link" href="https://yehoramgaon.co.il/" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      אתר רשמי
+    </a>
+    <a class="ext-link" href="https://www.youtube.com/@YehoramGaon" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+      YouTube
+    </a>
+    <a class="ext-link" href="https://he.wikipedia.org/wiki/יהורם_גאון" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      ויקיפדיה
+    </a>
+    <a class="ext-link" href="https://www.zemereshet.co.il/artist.asp?aid=228" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      זמרשת
+    </a>
+  </div>
+</div>
+
+<!-- ── CTA ── -->
+<div class="cta-strip">
+  <a href="../index.html#map" class="cta-btn cta-primary">
+    מצא את העץ שלי במפה ←
+  </a>
+  <a href="#next-tree" class="cta-btn cta-secondary">
+    העץ הבא בשביל ←
+  </a>
+</div>
+
+<!-- ── FOOTER ── -->
+<div class="page-footer">
+  <a href="../index.html">
+    <img src="../../Design/Forest%20/Asset%2011_3x.png-2.avif" alt="יער השירים">
+    חזרה לאתר יער השירים
+  </a>
+</div>
+
+<script>
+const btn   = document.getElementById('playBtn');
+const audio = document.getElementById('songAudio');
+let playing = false;
+
+btn.addEventListener('click', () => {
+  if (!audio.src || audio.src === window.location.href) return; // no file yet
+  if (playing) {
+    audio.pause();
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 2.5l10 5.5-10 5.5V2.5z" fill="#fff"/></svg>';
+  } else {
+    audio.play();
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12" fill="#fff"/><rect x="9.5" y="2" width="3.5" height="12" fill="#fff"/></svg>';
+  }
+  playing = !playing;
+});
+
+audio.addEventListener('ended', () => {
+  playing = false;
+  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 2.5l10 5.5-10 5.5V2.5z" fill="#fff"/></svg>';
+});
+</script>
+</body>
+</html>

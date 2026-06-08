@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>יער השירים | חורשת ישראל</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@300;400;700;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  theme: { extend: {
+    colors: {
+      "primary":"#384700","on-primary":"#ffffff","primary-container":"#4d6001",
+      "on-primary-container":"#c2da74","primary-fixed":"#d4ed84","primary-fixed-dim":"#b9d06c",
+      "secondary":"#006e00","on-secondary":"#ffffff","secondary-container":"#89fc73",
+      "tertiary":"#653600","on-tertiary":"#ffffff","tertiary-container":"#864a07",
+      "on-tertiary-container":"#ffc595","tertiary-fixed":"#ffdcc2","tertiary-fixed-dim":"#ffb77a",
+      "background":"#fcf9f7","surface":"#fcf9f7",
+      "surface-container-lowest":"#ffffff","surface-container-low":"#f6f3f1",
+      "surface-container":"#f0edeb","surface-container-high":"#eae8e6","surface-container-highest":"#e5e2e0",
+      "on-surface":"#1c1c1b","on-surface-variant":"#454839","outline":"#767968","outline-variant":"#c6c8b5",
+    },
+    fontFamily: { headline:["Epilogue"], body:["Plus Jakarta Sans"], hebrew:["Frank Ruhl Libre"] },
+    borderRadius: { DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem","2xl":"1rem","3xl":"1.5rem","4xl":"2rem","5xl":"3rem",full:"9999px" },
+  }},
+}
+</script>
+<style>
+.material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24}
+body{font-family:'Plus Jakarta Sans',sans-serif}
+h1,h2,h3,.font-headline{font-family:'Epilogue',sans-serif}
+.font-hebrew{font-family:'Frank Ruhl Libre',serif}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1)}
+.reveal.up{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}.reveal-d2{transition-delay:.2s}.reveal-d3{transition-delay:.3s}.reveal-d4{transition-delay:.4s}.reveal-d5{transition-delay:.5s}
+
+/* ── FALLING LEAVES ── */
+@keyframes leaf-drift{
+  0%  {transform:translateY(-80px) translateX(0px) rotate(0deg);opacity:0}
+  10% {opacity:.9}
+  90% {opacity:.7}
+  100%{transform:translateY(110vh) translateX(80px) rotate(540deg);opacity:0}
+}
+.leaf{position:absolute;pointer-events:none;z-index:5;animation:leaf-drift linear infinite}
+.leaf svg{display:block}
+
+/* ── FIREFLIES ── */
+@keyframes ff-move{
+  0%  {transform:translate(0px,0px);opacity:0}
+  20% {opacity:1}
+  50% {transform:translate(40px,-30px);opacity:.8}
+  80% {opacity:.4}
+  100%{transform:translate(-20px,40px);opacity:0}
+}
+.firefly{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff176;box-shadow:0 0 8px 3px rgba(255,241,118,.7);animation:ff-move ease-in-out infinite;pointer-events:none;z-index:3}
+
+/* ── SWAY ── */
+@keyframes sway{0%,100%{transform:rotate(-2.5deg) translateX(-4px)}50%{transform:rotate(2.5deg) translateX(4px)}}
+.sway{transform-origin:bottom center;animation:sway ease-in-out infinite}
+
+/* ── FLOATING NOTES ── */
+@keyframes float-note{
+  0%  {transform:translateY(0) scale(1) rotate(-10deg);opacity:1}
+  100%{transform:translateY(-120px) scale(.4) rotate(20deg);opacity:0}
+}
+.music-note{position:absolute;font-size:22px;color:rgba(255,255,255,.6);animation:float-note ease-in infinite;pointer-events:none;z-index:4}
+
+/* ── POLLEN PARTICLES ── */
+@keyframes pollen{
+  0%  {transform:translate(0,0) scale(1);opacity:.7}
+  50% {opacity:.4}
+  100%{transform:translate(60px,-80px) scale(.3);opacity:0}
+}
+.pollen{position:absolute;width:6px;height:6px;border-radius:50%;background:rgba(212,237,132,.55);animation:pollen ease-in-out infinite;pointer-events:none;z-index:3}
+
+/* ── GROW TREE SVG ── */
+@keyframes draw-branch{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+.branch-path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw-branch 2.5s ease-out forwards}
+
+/* ── PULSE GLOW ── */
+@keyframes pulse-glow{0%,100%{box-shadow:0 0 0 0 rgba(101,54,0,.5)}50%{box-shadow:0 0 0 14px rgba(101,54,0,0)}}
+.play-pulse{animation:pulse-glow 2s ease infinite}
+
+/* ── WAVEFORM ── */
+@keyframes wavebar{0%,100%{height:20%}50%{height:95%}}
+.wbar{animation:wavebar ease-in-out infinite}
+.wbar:nth-child(2){animation-delay:.1s}.wbar:nth-child(3){animation-delay:.2s}
+.wbar:nth-child(4){animation-delay:.3s}.wbar:nth-child(5){animation-delay:.15s}.wbar:nth-child(6){animation-delay:.25s}
+
+/* ── HERO VIDEO ── */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ── SHIMMER ── */
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+.shimmer-text{background:linear-gradient(90deg,#d4ed84 20%,#ffb77a 40%,#d4ed84 60%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s linear infinite}
+
+/* ── LYRIC LINE REVEAL ── */
+@keyframes lyric-in{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.lyric-line{opacity:0;animation:lyric-in .5s ease forwards}
+
+/* ── TREE RING PULSE ── */
+@keyframes ring-pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.5);opacity:0}}
+.ring-pulse::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid rgba(180,230,100,.4);animation:ring-pulse 2.5s ease-out infinite}
+
+/* ── GRADIENT BORDER ── */
+.grad-border{position:relative;border-radius:1.5rem}
+.grad-border::before{content:'';position:absolute;inset:-1.5px;border-radius:inherit;background:linear-gradient(135deg,#b9d06c,#ffb77a,#b9d06c);z-index:-1}
+
+/* ── DONATION CARD HOVER ── */
+.tree-card{transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s ease}
+.tree-card:hover{transform:translateY(-8px) scale(1.02);box-shadow:0 24px 60px rgba(56,71,0,.2)}
+
+/* ── INPUT FOCUS ── */
+.forest-input{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2);color:#fff;border-radius:.75rem;padding:.85rem 1.1rem;width:100%;transition:border-color .2s,background .2s;font-family:'Plus Jakarta Sans',sans-serif;font-size:.95rem}
+.forest-input:focus{outline:none;border-color:#b9d06c;background:rgba(255,255,255,.14)}
+.forest-input::placeholder{color:rgba(255,255,255,.45)}
+
+/* ── PLAQUE PREVIEW ── */
+@keyframes plaque-glow{0%,100%{box-shadow:0 0 20px rgba(185,208,108,.2)}50%{box-shadow:0 0 40px rgba(185,208,108,.4)}}
+.plaque{animation:plaque-glow 3s ease-in-out infinite}
+</style>
+</head>
+<body class="bg-background text-on-surface antialiased overflow-x-hidden">
+
+<!-- ════════════════════ NAV ════════════════════ -->
+<header id="nav" class="fixed top-0 w-full z-50 bg-stone-50/88 backdrop-blur-xl shadow-sm shadow-stone-900/5 transition-all duration-300">
+  <nav class="flex justify-between items-center px-6 py-3 max-w-7xl mx-auto">
+    <a href="#" class="flex items-center gap-3">
+      <img src="https://static.wixstatic.com/media/05d229_0b60bf32501c48238941632fa9139a6a~mv2.png/v1/fill/w_120,h_96,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Asset%201_3x_edited.png" alt="לוגו" class="h-9 w-auto"/>
+      <div>
+        <div class="text-lg font-black text-primary tracking-tighter leading-none font-headline">יער השירים</div>
+        <div class="text-xs text-outline">חורשת ישראל</div>
+      </div>
+    </a>
+    <div class="hidden md:flex items-center gap-5">
+      <a class="font-headline font-bold text-sm text-primary border-b-2 border-tertiary pb-0.5" href="#">בית</a>
+      <a class="font-headline font-bold text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">החורשות</a>
+      <a class="font-headline font-bold text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">לוח אירועים</a>
+      <a class="font-headline font-bold text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">אודות</a>
+      <a class="font-headline font-bold text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">מי אנחנו</a>
+      <a class="font-headline font-bold text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">גלריות</a>
+      <a class="font-headline font-bold text-sm text-on-surface-variant hover:text-primary transition-colors" href="#">וידאו</a>
+      <a class="font-headline font-bold text-sm text-tertiary font-black hover:opacity-80 transition-opacity border border-tertiary px-3 py-1 rounded-full" href="#donate">הקדש עץ</a>
+    </div>
+    <button class="bg-primary text-on-primary px-5 py-2.5 rounded-xl font-bold text-sm hover:bg-primary-container active:scale-95 transition-all">צרו קשר</button>
+  </nav>
+</header>
+
+<main class="pt-[60px]">
+
+<!-- ════════════════════ HERO ════════════════════ -->
+<section class="relative h-screen min-h-[680px] flex items-center overflow-hidden">
+  <video class="hero-video" autoplay muted loop playsinline
+    poster="https://static.wixstatic.com/media/05d229_c9984a92633c43239f0fb000089e31eff000.jpg/v1/fill/w_1920,h_1080,al_c,q_85,usm_0.33_1.00_0.00,enc_auto/05d229_c9984a92633c43239f0fb000089e31eff000.jpg">
+    <source src="https://video.wixstatic.com/video/05d229_c9984a92633c43239f0fb000089e31ef/1080p/mp4/file.mp4" type="video/mp4"/>
+    <source src="https://video.wixstatic.com/video/05d229_c9984a92633c43239f0fb000089e31ef/720p/mp4/file.mp4" type="video/mp4"/>
+  </video>
+  <div class="absolute inset-0 bg-gradient-to-l from-stone-950/55 via-stone-950/20 to-transparent z-10"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-transparent to-stone-950/20 z-10"></div>
+
+  <!-- falling leaves layer -->
+  <div id="leaves-hero" class="absolute inset-0 z-20 pointer-events-none overflow-hidden"></div>
+
+  <div class="relative z-30 max-w-7xl mx-auto px-8 w-full">
+    <div class="max-w-2xl">
+      <span class="inline-block mb-5 text-tertiary-fixed font-bold tracking-widest text-xs uppercase bg-white/10 backdrop-blur-sm px-4 py-1.5 rounded-full border border-white/20">🌿 פארק הירקון, פתח תקווה</span>
+      <h1 class="text-7xl md:text-9xl font-black text-white leading-[.88] tracking-tighter mb-5 font-headline drop-shadow-2xl">
+        יער<br/><span class="shimmer-text">השירים</span>
+      </h1>
+      <p class="text-xl text-white/85 mb-10 leading-relaxed max-w-lg font-medium">240 עצים המוקדשים ליוצרים הגדולים של המוזיקה הישראלית</p>
+      <div class="flex flex-wrap gap-4">
+        <button class="bg-primary text-on-primary px-9 py-4 rounded-xl font-bold text-base hover:bg-primary-container transition-all shadow-2xl shadow-primary/40 active:scale-95">גלה את החורשות</button>
+        <a href="#donate" class="bg-tertiary/90 text-on-tertiary px-9 py-4 rounded-xl font-bold text-base hover:bg-tertiary-container transition-all shadow-lg active:scale-95">הקדש עץ 🌳</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- floating audio pill -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-4 bg-white/12 backdrop-blur-xl border border-white/20 rounded-full px-6 py-3 shadow-2xl">
+    <button class="play-pulse relative ring-pulse w-10 h-10 rounded-full bg-tertiary flex items-center justify-center shadow-lg z-10 flex-shrink-0">
+      <span class="material-symbols-outlined text-white text-xl" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">play_arrow</span>
+    </button>
+    <div>
+      <div class="text-white font-bold text-sm">בוא שיר עברי</div>
+      <div class="text-white/60 text-xs">מילים ולחן: קובי לוריא · 04:14</div>
+    </div>
+    <div class="flex items-end gap-[3px] h-5 mx-1">
+      <div class="wbar w-[3px] bg-primary-fixed-dim rounded-full"></div>
+      <div class="wbar w-[3px] bg-primary-fixed-dim rounded-full"></div>
+      <div class="wbar w-[3px] bg-primary-fixed-dim rounded-full"></div>
+      <div class="wbar w-[3px] bg-primary-fixed-dim rounded-full"></div>
+      <div class="wbar w-[3px] bg-primary-fixed-dim rounded-full"></div>
+      <div class="wbar w-[3px] bg-primary-fixed-dim rounded-full"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ ABOUT ════════════════════ -->
+<section class="py-32 px-8 bg-surface">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+    <div class="space-y-8 reveal">
+      <div class="inline-flex items-center gap-2 text-tertiary font-bold tracking-widest text-xs uppercase">
+        <span class="w-10 h-0.5 bg-tertiary inline-block"></span>על הפרויקט
+      </div>
+      <h2 class="text-5xl font-black text-primary leading-tight tracking-tight font-headline">חיבור חי בין<br/>שורשי האדמה<br/>למילות השיר</h2>
+      <div class="space-y-5 text-lg text-on-surface-variant leading-relaxed">
+        <p>יער השירים הוא פרויקט ייחודי ומקורי אשר יכלול 240 עצים, המוקדשים ליוצרים ישראליים, שבאמצעות שילוט יציגו למבקרים את אותם היוצרים, ויפנו את המבקרים אל העמודים המתאימים באתר האינטרנט של יער השירים.</p>
+        <p>יער השירים של המוסיקה הישראלית אשר נחנך לצד בריכת החורף של פארק הירקון בפתח תקווה, הוא מיזם מרתק המהווה חלק מהפארק המטרופוליני הגדול של הירקון, שישתרע על לא פחות מ-10 אלף דונם.</p>
+      </div>
+      <div class="grid grid-cols-3 gap-6 pt-6 border-t border-outline-variant">
+        <div class="reveal reveal-d1"><div class="text-4xl font-black text-primary font-headline">240</div><div class="text-sm text-outline font-semibold mt-1">עצים מוקדשים</div></div>
+        <div class="reveal reveal-d2"><div class="text-4xl font-black text-primary font-headline">5</div><div class="text-sm text-outline font-semibold mt-1">חורשות שונות</div></div>
+        <div class="reveal reveal-d3"><div class="text-4xl font-black text-primary font-headline">10K</div><div class="text-sm text-outline font-semibold mt-1">דונם פארק</div></div>
+      </div>
+      <a href="#" class="inline-flex items-center gap-2 text-primary font-bold border-b-2 border-tertiary pb-0.5 hover:opacity-70 transition-opacity">למידע נוסף על הפרויקט ←</a>
+    </div>
+    <div class="relative group reveal reveal-d2">
+      <div class="absolute -inset-4 bg-tertiary-fixed/25 rounded-4xl rotate-2 transition-transform duration-500 group-hover:rotate-0"></div>
+      <img class="relative rounded-4xl w-full h-[560px] object-cover shadow-2xl"
+        src="https://static.wixstatic.com/media/e9ca827e37aa47578e657c3ceac6f42c.jpg/v1/crop/x_1922,y_0,w_2875,h_4480/fill/w_900,h_1100,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/Sheet%20Music%20and%20Guitar.jpg"
+        alt="יער השירים"/>
+      <div class="absolute -bottom-6 -left-6 bg-surface-container-lowest p-5 rounded-2xl shadow-xl hidden md:block border border-outline-variant/30">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined text-on-surface-variant text-lg">eco</span>
+          </div>
+          <div><div class="font-bold text-primary text-sm">חורשת ישראל</div><div class="text-xs text-outline">פארק הירקון, פתח תקווה</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ GROVES ════════════════════ -->
+<section class="py-32 px-8 bg-surface-container-low">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <div class="inline-flex items-center gap-3 text-tertiary font-bold tracking-widest text-xs uppercase mb-4">
+        <span class="w-10 h-0.5 bg-tertiary inline-block"></span>החורשות<span class="w-10 h-0.5 bg-tertiary inline-block"></span>
+      </div>
+      <h2 class="text-4xl md:text-5xl font-black text-primary tracking-tight font-headline">חמש חורשות, אינסוף שירים</h2>
+      <p class="text-on-surface-variant mt-3 max-w-xl mx-auto">כל חורשה מספרת סיפור אחר של המוזיקה הישראלית</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-5 auto-rows-[280px]">
+
+      <!-- שדרת שירים לזכרם — wide, real forest banner -->
+      <div class="md:col-span-2 md:row-span-2 relative group overflow-hidden rounded-4xl cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500 reveal">
+        <img class="w-full h-full object-cover group-hover:scale-107 transition-transform duration-700"
+          src="https://static.wixstatic.com/media/2d179f_9f367050bb644254a51a65165a06c1ae~mv2.jpeg/v1/fill/w_1600,h_1000,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/%D7%99%D7%A2%D7%A8-%D7%99%D7%A8%D7%95%D7%A7-%D7%97%D7%93%D7%A9-4.jpeg"
+          alt="שדרת שירים לזכרם"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/20 to-transparent"></div>
+        <!-- sway tree silhouette -->
+        <div class="absolute bottom-0 left-4 opacity-20 sway" style="animation-duration:5s">
+          <svg width="60" height="120" viewBox="0 0 60 120" fill="white">
+            <path d="M30 120 L30 60 M30 60 L15 30 M30 60 L45 35 M30 60 L10 50 M30 60 L50 50 M15 30 L5 10 M15 30 L25 15 M45 35 L55 12 M45 35 L38 18" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="absolute bottom-8 right-8 text-white">
+          <span class="material-symbols-outlined text-primary-fixed-dim mb-2 text-3xl block" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">music_note</span>
+          <h3 class="text-3xl font-black font-headline mb-2">שדרת שירים לזכרם</h3>
+          <p class="text-white/70 text-sm mb-4 max-w-xs leading-relaxed">שדרה המוקדשת לזכר יוצרים ישראליים שהלכו לעולמם</p>
+          <span class="inline-flex items-center gap-1 text-primary-fixed-dim font-bold text-sm border-b border-primary-fixed-dim/40 pb-0.5">כניסה לחורשה ←</span>
+        </div>
+      </div>
+
+      <!-- חורשת מלחינים -->
+      <div class="relative group overflow-hidden rounded-4xl cursor-pointer shadow-md hover:shadow-xl transition-all duration-400 reveal reveal-d1">
+        <img class="w-full h-full object-cover group-hover:scale-107 transition-transform duration-700"
+          src="https://static.wixstatic.com/media/05d229_f613c2e216ce436f9f3f8891f3447c07~mv2.jpg/v1/fill/w_1200,h_700,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/05d229_f613c2e216ce436f9f3f8891f3447c07~mv2.jpg"
+          alt="חורשת מלחינים"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/15 to-transparent"></div>
+        <div class="absolute bottom-6 right-6 text-white">
+          <span class="material-symbols-outlined text-primary-fixed-dim mb-1 block">piano</span>
+          <h3 class="text-xl font-black font-headline mb-1">חורשת מלחינים</h3>
+          <p class="text-white/65 text-xs mb-2">מוקדשת למלחינים הגדולים</p>
+          <span class="text-primary-fixed-dim font-bold text-xs">כניסה ←</span>
+        </div>
+      </div>
+
+      <!-- חורשת משוררים -->
+      <div class="relative group overflow-hidden rounded-4xl cursor-pointer shadow-md hover:shadow-xl transition-all duration-400 reveal reveal-d2">
+        <img class="w-full h-full object-cover group-hover:scale-107 transition-transform duration-700"
+          src="https://static.wixstatic.com/media/05d229_5fe9051655db4fb69466b74673311379~mv2.jpg/v1/fill/w_900,h_700,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/05d229_5fe9051655db4fb69466b74673311379~mv2.jpg"
+          alt="חורשת משוררים"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/15 to-transparent"></div>
+        <div class="absolute bottom-6 right-6 text-white">
+          <span class="material-symbols-outlined text-tertiary-fixed-dim mb-1 block">edit_note</span>
+          <h3 class="text-xl font-black font-headline mb-1">חורשת משוררים</h3>
+          <p class="text-white/65 text-xs mb-2">לכבוד המשוררים הגדולים</p>
+          <span class="text-primary-fixed-dim font-bold text-xs">כניסה ←</span>
+        </div>
+      </div>
+
+      <!-- חורשת משוררים מלחינים -->
+      <div class="relative group overflow-hidden rounded-4xl cursor-pointer shadow-md hover:shadow-xl transition-all duration-400 reveal reveal-d3">
+        <img class="w-full h-full object-cover group-hover:scale-107 transition-transform duration-700"
+          src="https://static.wixstatic.com/media/05d229_d35890f8e66f42518a4e265286caaceb~mv2.jpg/v1/fill/w_900,h_700,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/05d229_d35890f8e66f42518a4e265286caaceb~mv2.jpg"
+          alt="חורשת משוררים מלחינים"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/15 to-transparent"></div>
+        <div class="absolute bottom-6 right-6 text-white">
+          <span class="material-symbols-outlined text-tertiary-fixed-dim mb-1 block">library_music</span>
+          <h3 class="text-xl font-black font-headline mb-1">חורשת משוררים מלחינים</h3>
+          <p class="text-white/65 text-xs mb-2">יוצרים שכתבו והלחינו</p>
+          <span class="text-primary-fixed-dim font-bold text-xs">כניסה ←</span>
+        </div>
+      </div>
+
+      <!-- חורשת ישראל -->
+      <div class="relative group overflow-hidden rounded-4xl cursor-pointer shadow-md hover:shadow-xl transition-all duration-400 reveal reveal-d4">
+        <img class="w-full h-full object-cover group-hover:scale-107 transition-transform duration-700"
+          src="https://static.wixstatic.com/media/05d229_f0e9c4718af1495b8eebbe239efc5d9e~mv2.jpg/v1/fill/w_1200,h_700,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/05d229_f0e9c4718af1495b8eebbe239efc5d9e~mv2.jpg"
+          alt="חורשת ישראל"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/10 to-transparent"></div>
+        <div class="absolute bottom-6 right-6 text-white">
+          <span class="text-2xl mb-1 block">🇮🇱</span>
+          <h3 class="text-xl font-black font-headline mb-1">חורשת ישראל</h3>
+          <p class="text-white/65 text-xs mb-2">לכבוד המוזיקה שמאחדת</p>
+          <span class="text-primary-fixed-dim font-bold text-xs">כניסה ←</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ SONG 1: בוא שיר עברי ════════════════════ -->
+<section id="shir-ivri" class="relative min-h-screen flex items-center overflow-hidden" style="background:#0d1f08">
+
+  <!-- forest photo bg -->
+  <div class="absolute inset-0 z-0">
+    <img class="w-full h-full object-cover opacity-40"
+      src="https://static.wixstatic.com/media/2d179f_9f367050bb644254a51a65165a06c1ae~mv2.jpeg/v1/fill/w_1920,h_1080,al_c,q_80,enc_auto/%D7%99%D7%A2%D7%A8-%D7%99%D7%A8%D7%95%D7%A7-%D7%97%D7%93%D7%A9-4.jpeg"
+      alt=""/>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0d1f08]/90 via-[#0d1f08]/60 to-[#0d1f08]/95"></div>
+  </div>
+
+  <!-- tree silhouettes (bottom) -->
+  <div class="absolute bottom-0 left-0 right-0 z-10 flex items-end justify-between pointer-events-none opacity-30">
+    <svg class="sway" style="animation-duration:6s;width:120px;height:200px" viewBox="0 0 100 200" fill="none">
+      <path d="M50 200V100 M50 100L25 50 M50 100L75 55 M50 100L15 80 M50 100L85 82 M25 50L8 18 M25 50L38 22 M75 55L90 20 M75 55L62 25" stroke="#4a7c2f" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <svg class="sway" style="animation-duration:8s;width:90px;height:160px" viewBox="0 0 100 200" fill="none">
+      <path d="M50 200V110 M50 110L20 60 M50 110L80 62 M20 60L5 22 M20 60L32 28 M80 62L95 24 M80 62L65 30" stroke="#3d6025" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <svg class="sway" style="animation-duration:7s;animation-delay:.5s;width:140px;height:220px" viewBox="0 0 100 200" fill="none">
+      <path d="M50 200V90 M50 90L22 40 M50 90L78 44 M50 90L12 72 M50 90L88 74 M22 40L5 10 M22 40L35 15 M78 44L95 12 M78 44L65 18" stroke="#4a7c2f" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <svg class="sway" style="animation-duration:5.5s;animation-delay:1s;width:80px;height:140px" viewBox="0 0 100 200" fill="none">
+      <path d="M50 200V115 M50 115L28 68 M50 115L72 70 M28 68L10 30 M72 70L90 32" stroke="#3d6025" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <svg class="sway" style="animation-duration:9s;animation-delay:.3s;width:110px;height:190px" viewBox="0 0 100 200" fill="none">
+      <path d="M50 200V100 M50 100L25 52 M50 100L75 55 M50 100L15 82 M50 100L85 80 M25 52L8 20 M75 55L92 22" stroke="#4a7c2f" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- fireflies -->
+  <div id="fireflies" class="absolute inset-0 z-10 pointer-events-none overflow-hidden"></div>
+  <!-- pollen particles -->
+  <div id="pollen" class="absolute inset-0 z-10 pointer-events-none overflow-hidden"></div>
+
+  <!-- content -->
+  <div class="relative z-20 max-w-7xl mx-auto px-8 py-24 w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+    <!-- player -->
+    <div class="reveal">
+      <div class="inline-flex items-center gap-2 font-bold tracking-widest text-xs uppercase mb-4" style="color:#b9d06c">
+        <span class="w-8 h-0.5 inline-block" style="background:#b9d06c"></span>שיר מומלץ
+      </div>
+      <h2 class="text-5xl md:text-6xl font-black text-white leading-tight tracking-tight font-headline mb-2">בוא שיר עברי</h2>
+      <p class="text-base mb-10" style="color:#b9d06c">מילים ולחן: קובי לוריא</p>
+
+      <div class="rounded-3xl p-5 flex items-center gap-4 mb-8" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)">
+        <button class="play-pulse relative ring-pulse w-14 h-14 rounded-full flex items-center justify-center shadow-xl flex-shrink-0" style="background:#653600">
+          <span class="material-symbols-outlined text-white text-2xl" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">play_arrow</span>
+        </button>
+        <div class="flex-1">
+          <div class="flex items-end gap-[3px] h-10 mb-2" id="waveform">
+            <!-- bars injected by JS -->
+          </div>
+          <div class="h-1 rounded-full overflow-hidden" style="background:rgba(255,255,255,.18)">
+            <div class="h-full rounded-full" style="width:30%;background:#b9d06c"></div>
+          </div>
+        </div>
+        <span class="text-xs font-mono flex-shrink-0" style="color:rgba(255,255,255,.5)">04:14</span>
+      </div>
+
+      <!-- floating musical notes container -->
+      <div class="relative h-10 mb-6 overflow-hidden" id="notes-container"></div>
+
+      <a href="https://www.youtube.com/watch?v=-PaUeHEojVg" target="_blank"
+         class="inline-flex items-center gap-2 text-on-tertiary px-6 py-3 rounded-2xl font-bold hover:opacity-90 transition-opacity shadow-lg"
+         style="background:#653600">
+        <span class="material-symbols-outlined text-lg">play_circle</span>לביצוע השיר ביוטיוב
+      </a>
+      <p class="text-sm mt-3" style="color:rgba(180,230,100,.5)">שרים: דודו פישר ומשתתפי הללויה</p>
+    </div>
+
+    <!-- lyrics -->
+    <div class="reveal reveal-d2" id="lyrics-1">
+      <div class="rounded-4xl p-10 relative overflow-hidden" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)">
+        <div class="absolute top-3 right-6 font-hebrew text-9xl leading-none select-none pointer-events-none" style="color:rgba(185,208,108,.1)">"</div>
+        <div class="space-y-[2px] font-hebrew text-lg leading-loose">
+          <p class="lyric-line" style="color:#d4ed84;font-weight:700;animation-delay:.2s">בּוֹא, שִׁיר עִבְרִי, מִן הַגַּיְא, מִן הָעֵמֶק,</p>
+          <p class="lyric-line" style="color:rgba(255,255,255,.78);animation-delay:.35s">וְהָבֵא אִתְּךָ אֶת טַעַם הַנִּגּוּן הַיָּשָׁן.</p>
+          <p class="lyric-line" style="color:rgba(255,255,255,.78);animation-delay:.5s">בַּדָּרוֹם פּוֹרֵחַ רֶגֶב בַּצָּפוֹן נָמֵס הַשֶּׁלֶג,</p>
+          <p class="lyric-line" style="color:#d4ed84;font-weight:700;animation-delay:.65s">חֲזֹר, שִׁיר עִבְרִי, אַל תִּהְיֶה בַּיְשָׁן.</p>
+          <p class="lyric-line" style="color:rgba(255,255,255,.78);animation-delay:.8s">הַבֹּקֶר כְּבָר עָלָה וְהֵצִיף אֶת הָעֵמֶק,</p>
+          <p class="lyric-line" style="color:rgba(255,255,255,.78);animation-delay:.95s">מָלְאוּ הָאֲסָמִים וְעָמוֹס הַדָּגָן.</p>
+          <p class="lyric-line" style="color:rgba(255,255,255,.78);animation-delay:1.1s">כְּבֵדִים לַעֲיֵפָה הָאֶשְׁכּוֹלוֹת שֶׁבְּכֶרֶם</p>
+          <p class="lyric-line" style="color:#d4ed84;font-weight:700;animation-delay:1.25s">וְהַבְּשֵׁלוֹ הַפֵּרוֹת שֶׁבַּגַּן.</p>
+          <div class="border-t my-4" style="border-color:rgba(255,255,255,.1)"></div>
+          <p class="lyric-line" style="color:rgba(255,255,255,.78);animation-delay:1.4s">פְּרוּשָׂה כְּמַרְבָד, כְּחוֹלֵה הַכִּנֶּרֶת,</p>
+          <p class="lyric-line" style="color:rgba(255,255,255,.78);animation-delay:1.55s">וּמֵעַל נִשָּׂאִים הֶהָרִים.</p>
+          <p class="lyric-line" style="color:rgba(255,255,255,.78);animation-delay:1.7s">וְרוֹעֶה קְטַנָּה מוּל הַגַּיְא מִזַּמֶּרֶת</p>
+          <p class="lyric-line" style="color:#d4ed84;font-weight:700;animation-delay:1.85s">זֶמֶר קָט לָעֲדָרִים.</p>
+          <p class="lyric-line text-base italic mt-2" style="color:rgba(255,255,255,.4);animation-delay:2s">בּוֹא שִׁיר עִבְרִי...</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════ SONG 2: הללו הללויה ════════════════════ -->
+<section id="hallelu" class="relative min-h-screen flex items-center overflow-hidden" style="background:#2a1500">
+
+  <!-- warm forest photo -->
+  <div class="absolute inset-0 z-0">
+    <img class="w-full h-full object-cover opacity-30"
+      src="https://static.wixstatic.com/media/05d229_f0e9c4718af1495b8eebbe239efc5d9e~mv2.jpg/v1/fill/w_1920,h_1080,al_c,q_85,enc_auto/05d229_f0e9c4718af1495b8eebbe239efc5d9e~mv2.jpg"
+      alt=""/>
+    <div class="absolute inset-0" style="background:linear-gradient(to bottom,rgba(42,21,0,.9) 0%,rgba(42,21,0,.55) 40%,rgba(42,21,0,.9) 100%)"></div>
+  </div>
+
+  <!-- warm glow orbs -->
+  <div class="absolute top-1/4 left-1/4 w-96 h-96 rounded-full blur-[120px] pointer-events-none z-0" style="background:rgba(255,183,122,.12)"></div>
+  <div class="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full blur-[100px] pointer-events-none z-0" style="background:rgba(196,146,58,.1)"></div>
+
+  <!-- floating notes -->
+  <div id="hallelu-notes" class="absolute inset-0 z-10 pointer-events-none overflow-hidden"></div>
+
+  <!-- content -->
+  <div class="relative z-20 max-w-7xl mx-auto px-8 py-24 w-full">
+
+    <!-- big chorus hero -->
+    <div class="text-center mb-20 reveal">
+      <div class="inline-flex items-center gap-2 font-bold tracking-widest text-xs uppercase mb-6" style="color:#ffb77a">
+        <span class="w-10 h-0.5 inline-block" style="background:#ffb77a"></span>
+        שיר נוסף
+        <span class="w-10 h-0.5 inline-block" style="background:#ffb77a"></span>
+      </div>
+      <h2 class="text-6xl md:text-8xl font-black text-white font-headline leading-tight tracking-tighter mb-4">
+        הללו <span style="color:#ffb77a">הללויה</span>
+      </h2>
+      <p class="text-base mb-2" style="color:rgba(255,183,122,.7)">מילים: איתן גפני · לחן: תומר הדדי</p>
+
+      <!-- chorus band -->
+      <div class="mt-10 rounded-5xl px-10 py-8 max-w-3xl mx-auto" style="background:rgba(255,183,122,.1);border:1px solid rgba(255,183,122,.2)">
+        <div class="font-hebrew text-2xl leading-loose" style="color:#ffdcc2">
+          <p>הֶלֵּל הַלְלוּ הַלְלוּיָהּ נֶבֶל דָּוִד וְזִמְרַת יָהּ</p>
+          <p style="color:#ffb77a;font-weight:700">הֶלֵּל הַלְלוּ הַלְלוּיָהּ מְלוֹא גָּרוֹן, כָּל הַנְּשָׁמָה</p>
+          <p>הֶלֵּל הַלְלוּ הַלְלוּיָהּ שִׁירַת רַבִּים יָשִׁיר הָעָם</p>
+          <p style="color:#ffb77a;font-weight:700">הֶלֵּל הַלְלוּ הַלְלוּיָהּ נֵאָמַר אָמֵן, בְּרֹאשׁ מוּרָם</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- two columns: image + verses -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+
+      <div class="relative group reveal">
+        <div class="absolute -inset-3 rounded-4xl -rotate-1" style="background:rgba(255,183,122,.1)"></div>
+        <img class="relative rounded-4xl w-full h-[440px] object-cover shadow-2xl"
+          src="https://static.wixstatic.com/media/91bc4cd2f7aa484c83ee5dbf4715347c.jpg/v1/crop/x_362,y_67,w_330,h_514/fill/w_800,h_1200,al_c,q_85,enc_auto/Sheet%20Music%20Edits.jpg"
+          alt="הללו הללויה"/>
+        <div class="absolute bottom-6 right-6 rounded-2xl p-4 shadow-xl" style="background:rgba(42,21,0,.85);border:1px solid rgba(255,183,122,.3)">
+          <div class="font-bold text-white text-sm">שרים</div>
+          <div class="text-xs" style="color:#ffb77a">דודו פישר ומשתתפי הללויה</div>
+        </div>
+      </div>
+
+      <div class="space-y-6 reveal reveal-d2">
+        <div class="rounded-3xl p-8 font-hebrew text-base leading-loose space-y-1" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,183,122,.15)">
+          <p style="color:#ffb77a;font-weight:700">לִפְנֵי אַלְפֵי שָׁנִים גָּלִינוּ מֵאֶרֶץ אָבוֹת</p>
+          <p style="color:rgba(255,220,194,.78)">חָיִינוּ בְּקֶרֶב עַמִּים שָׁמַרְנוּ תּוֹרָה וּמִצְוֹות</p>
+          <p style="color:rgba(255,220,194,.78)">זִמַּרְנוּ נִגּוּן חֲסִידִי שַׁרְנוּ פִּיּוּט סְפָרַדִּי</p>
+          <p style="color:rgba(255,220,194,.78)">סַלְסַלְנוּ סַלְסוּל תֵּימָנִי אֵשֶׁת חַיִל וְלְכָה דּוֹדִי</p>
+          <div class="border-t my-3" style="border-color:rgba(255,183,122,.2)"></div>
+          <p style="color:#ffb77a;font-weight:700">מֵאַרְבַּע כַּנְפוֹת עוֹלָם שַׁבְנוּ לְנַחֲלַת מְכוּרָה</p>
+          <p style="color:rgba(255,220,194,.78)">אַחִים יְהוּדִים מִשָּׁם לֹא יִהְיוּ עוֹד כְּשֶׂה לָעוֹלָה</p>
+          <p style="color:rgba(255,220,194,.78)">פֹּה נָשִׁירָה בְּאֶרֶץ הַצְּבִי שִׁירֵי רָחֵל, נָעֳמִי וְלֵאָה</p>
+          <p style="color:rgba(255,220,194,.78)">רוֹק עִבְרִי וְשִׁיר מִזְרָחִי צְלִילֵי יִשְׂרָאֵל הַיָּפָה</p>
+        </div>
+        <div class="flex gap-4">
+          <a href="https://www.youtube.com/watch?v=-PaUeHEojVg" target="_blank"
+             class="inline-flex items-center gap-2 text-white px-6 py-3 rounded-2xl font-bold hover:opacity-90 transition-opacity shadow-lg"
+             style="background:#864a07">
+            <span class="material-symbols-outlined">play_circle</span>לביצוע השיר
+          </a>
+          <div class="text-sm flex flex-col justify-center" style="color:rgba(255,183,122,.6)">
+            <span>שרים: דודו פישר</span>
+            <span>ומשתתפי הללויה</span>
+          </div>
+        </div>
+        <div class="rounded-2xl p-4 text-sm" style="background:rgba(255,183,122,.08);border:1px solid rgba(255,183,122,.2);color:#ffb77a">
+          🌍 &nbsp; <strong>תחרות שירה עולמית לצעירי העם היהודי</strong>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ DONATION ════════════════════ -->
+<section id="donate" class="relative overflow-hidden" style="background:linear-gradient(160deg,#1a2a00 0%,#243800 40%,#1a2a00 100%)">
+
+  <!-- pollen for donation section -->
+  <div id="donate-pollen" class="absolute inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- growing tree SVG (decorative) -->
+  <div class="absolute left-0 bottom-0 pointer-events-none z-0 opacity-15" style="width:320px;height:500px">
+    <svg viewBox="0 0 200 400" fill="none" width="100%" height="100%">
+      <path d="M100 400 L100 200" stroke="#6aaa40" stroke-width="8" stroke-linecap="round" class="branch-path" style="stroke-dasharray:200;stroke-dashoffset:200;animation:draw-branch 2s 0.3s ease-out forwards"/>
+      <path d="M100 280 L55 180" stroke="#6aaa40" stroke-width="5" stroke-linecap="round" class="branch-path" style="stroke-dasharray:120;stroke-dashoffset:120;animation:draw-branch 1.5s 1s ease-out forwards"/>
+      <path d="M100 280 L145 190" stroke="#6aaa40" stroke-width="5" stroke-linecap="round" class="branch-path" style="stroke-dasharray:120;stroke-dashoffset:120;animation:draw-branch 1.5s 1.2s ease-out forwards"/>
+      <path d="M100 230 L40 140" stroke="#6aaa40" stroke-width="4" stroke-linecap="round" class="branch-path" style="stroke-dasharray:110;stroke-dashoffset:110;animation:draw-branch 1.5s 1.5s ease-out forwards"/>
+      <path d="M100 230 L160 150" stroke="#6aaa40" stroke-width="4" stroke-linecap="round" class="branch-path" style="stroke-dasharray:110;stroke-dashoffset:110;animation:draw-branch 1.5s 1.7s ease-out forwards"/>
+      <path d="M55 180 L20 100" stroke="#6aaa40" stroke-width="3" stroke-linecap="round" class="branch-path" style="stroke-dasharray:100;stroke-dashoffset:100;animation:draw-branch 1.2s 2s ease-out forwards"/>
+      <path d="M145 190 L180 105" stroke="#6aaa40" stroke-width="3" stroke-linecap="round" class="branch-path" style="stroke-dasharray:100;stroke-dashoffset:100;animation:draw-branch 1.2s 2.2s ease-out forwards"/>
+      <path d="M100 200 L70 100" stroke="#6aaa40" stroke-width="3" stroke-linecap="round" class="branch-path" style="stroke-dasharray:110;stroke-dashoffset:110;animation:draw-branch 1.2s 2.4s ease-out forwards"/>
+      <path d="M100 200 L130 110" stroke="#6aaa40" stroke-width="3" stroke-linecap="round" class="branch-path" style="stroke-dasharray:110;stroke-dashoffset:110;animation:draw-branch 1.2s 2.6s ease-out forwards"/>
+    </svg>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-8 py-32">
+
+    <!-- header -->
+    <div class="text-center mb-20 reveal">
+      <div class="inline-flex items-center gap-3 font-bold tracking-widest text-xs uppercase mb-5" style="color:#b9d06c">
+        <span class="w-10 h-0.5 inline-block" style="background:#b9d06c"></span>
+        הקדש עץ
+        <span class="w-10 h-0.5 inline-block" style="background:#b9d06c"></span>
+      </div>
+      <h2 class="text-5xl md:text-7xl font-black text-white font-headline leading-tight tracking-tighter mb-5">
+        הנציח את אהוביך<br/><span style="color:#b9d06c">בצלו של עץ</span>
+      </h2>
+      <p class="text-lg max-w-2xl mx-auto leading-relaxed" style="color:rgba(185,208,108,.75)">
+        הקדישו עץ ביער השירים לאדם אהוב, לזכר יקיר, לאירוע מיוחד או לכל מטרה שקרובה לליבכם.
+        כל עץ מוקדש יישא שלט עם שמכם, יצור חיבור לשיר ישראלי, ויעמוד לדורות.
+      </p>
+    </div>
+
+    <!-- tier cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-20">
+
+      <!-- tier 1 -->
+      <div class="tree-card rounded-4xl overflow-hidden cursor-pointer reveal reveal-d1" style="background:rgba(255,255,255,.06);border:1px solid rgba(185,208,108,.2)">
+        <div class="p-8">
+          <div class="text-4xl mb-4">🌱</div>
+          <div class="text-xs font-bold tracking-widest uppercase mb-2" style="color:#b9d06c">שתיל</div>
+          <h3 class="text-2xl font-black text-white font-headline mb-3">עץ שירים</h3>
+          <p class="text-sm leading-relaxed mb-6" style="color:rgba(255,255,255,.6)">
+            שתיל עץ שייטע ביער + שלט הקדשה עם שם + QR code המפנה לשיר ישראלי שנבחר
+          </p>
+          <ul class="space-y-2 text-sm mb-8" style="color:rgba(185,208,108,.8)">
+            <li class="flex items-center gap-2"><span style="color:#b9d06c">✓</span> שלט הקדשה אישי</li>
+            <li class="flex items-center gap-2"><span style="color:#b9d06c">✓</span> QR לשיר ישראלי</li>
+            <li class="flex items-center gap-2"><span style="color:#b9d06c">✓</span> תעודת הקדשה</li>
+          </ul>
+          <a href="#" class="block text-center py-3 rounded-2xl font-bold text-sm transition-all" style="background:rgba(185,208,108,.15);color:#b9d06c;border:1.5px solid rgba(185,208,108,.3)">
+            לפרטים ויצירת קשר
+          </a>
+        </div>
+      </div>
+
+      <!-- tier 2 — featured -->
+      <div class="tree-card rounded-4xl overflow-hidden cursor-pointer relative reveal reveal-d2 grad-border" style="background:rgba(56,71,0,.9)">
+        <div class="absolute top-0 left-0 right-0 py-2 text-center text-xs font-black tracking-widest" style="background:#b9d06c;color:#384700">⭐ הפופולרי ביותר</div>
+        <div class="p-8 pt-12">
+          <div class="text-4xl mb-4">🌳</div>
+          <div class="text-xs font-bold tracking-widest uppercase mb-2" style="color:#ffb77a">עץ בוגר</div>
+          <h3 class="text-2xl font-black text-white font-headline mb-3">עץ זיכרון</h3>
+          <p class="text-sm leading-relaxed mb-6" style="color:rgba(255,255,255,.7)">
+            עץ בוגר + שלט מעוצב עם תמונה + ציטוט + QR לדף מוקדש באתר + תעודת הקדשה ממוסגרת
+          </p>
+          <ul class="space-y-2 text-sm mb-8" style="color:#d4ed84">
+            <li class="flex items-center gap-2"><span>✓</span> כל מה שבעץ שירים</li>
+            <li class="flex items-center gap-2"><span>✓</span> שלט מעוצב עם תמונה</li>
+            <li class="flex items-center gap-2"><span>✓</span> דף מוקדש באתר</li>
+            <li class="flex items-center gap-2"><span>✓</span> תעודה ממוסגרת</li>
+          </ul>
+          <a href="#" class="block text-center py-3 rounded-2xl font-bold text-sm transition-all hover:opacity-90" style="background:#b9d06c;color:#384700">
+            לפרטים ויצירת קשר
+          </a>
+        </div>
+      </div>
+
+      <!-- tier 3 -->
+      <div class="tree-card rounded-4xl overflow-hidden cursor-pointer reveal reveal-d3" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,183,122,.2)">
+        <div class="p-8">
+          <div class="text-4xl mb-4">🌲</div>
+          <div class="text-xs font-bold tracking-widest uppercase mb-2" style="color:#ffb77a">פרימיום</div>
+          <h3 class="text-2xl font-black text-white font-headline mb-3">עץ חיים</h3>
+          <p class="text-sm leading-relaxed mb-6" style="color:rgba(255,255,255,.6)">
+            טקס הקדשה אישי ביער + כל הכלול בעץ זיכרון + שלט ברונזה + הזמנה לאירועי היער לנצח
+          </p>
+          <ul class="space-y-2 text-sm mb-8" style="color:rgba(255,183,122,.8)">
+            <li class="flex items-center gap-2"><span style="color:#ffb77a">✓</span> כל מה שבעץ זיכרון</li>
+            <li class="flex items-center gap-2"><span style="color:#ffb77a">✓</span> טקס הקדשה פרטי</li>
+            <li class="flex items-center gap-2"><span style="color:#ffb77a">✓</span> שלט ברונזה מיוחד</li>
+            <li class="flex items-center gap-2"><span style="color:#ffb77a">✓</span> הזמנה לכל אירועי היער</li>
+          </ul>
+          <a href="#" class="block text-center py-3 rounded-2xl font-bold text-sm transition-all" style="background:rgba(255,183,122,.15);color:#ffb77a;border:1.5px solid rgba(255,183,122,.3)">
+            לפרטים ויצירת קשר
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- dedication form + preview -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+
+      <!-- form -->
+      <div class="reveal reveal-d1">
+        <h3 class="text-3xl font-black text-white font-headline mb-2">מלאו פרטי ההקדשה</h3>
+        <p class="text-sm mb-8" style="color:rgba(185,208,108,.6)">ונחזור אליכם תוך 24 שעות עם כל הפרטים</p>
+
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-2 uppercase tracking-wider" style="color:rgba(185,208,108,.7)">שם המוקדש לו / לה</label>
+              <input class="forest-input" type="text" placeholder="למשל: נעמי שמר ז״ל"/>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-2 uppercase tracking-wider" style="color:rgba(185,208,108,.7)">שם המקדיש / ה</label>
+              <input class="forest-input" type="text" placeholder="שמכם המלא"/>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-2 uppercase tracking-wider" style="color:rgba(185,208,108,.7)">קטגוריית ההקדשה</label>
+            <select class="forest-input cursor-pointer">
+              <option value="" disabled selected>בחרו קטגוריה...</option>
+              <option>לזכר יקיר שנפטר</option>
+              <option>לאדם אהוב בחיים</option>
+              <option>ליום הולדת מיוחד</option>
+              <option>לאירוע שמח</option>
+              <option>לכבוד יוצר / אמן</option>
+              <option>למטרה / ערך</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-2 uppercase tracking-wider" style="color:rgba(185,208,108,.7)">הקדשה אישית (עד 100 תווים)</label>
+            <textarea class="forest-input resize-none" rows="3" placeholder="כתבו את ההקדשה שתופיע על השלט..." maxlength="100"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-2 uppercase tracking-wider" style="color:rgba(185,208,108,.7)">דוא״ל לתיאום</label>
+            <input class="forest-input" type="email" placeholder="your@email.com"/>
+          </div>
+
+          <button class="w-full py-4 rounded-2xl font-black text-base transition-all hover:opacity-90 active:scale-98 shadow-2xl"
+            style="background:linear-gradient(135deg,#b9d06c,#7aaa3a);color:#1a2800">
+            🌳 &nbsp; שלחו בקשת הקדשה
+          </button>
+          <p class="text-center text-xs" style="color:rgba(255,255,255,.3)">פרטי התשלום יועברו בשיחה אישית לאחר האישור</p>
+        </div>
+      </div>
+
+      <!-- plaque preview -->
+      <div class="reveal reveal-d2">
+        <h3 class="text-2xl font-black text-white font-headline mb-2">כך ייראה השלט שלכם</h3>
+        <p class="text-sm mb-8" style="color:rgba(185,208,108,.6)">תצוגה מקדימה — השלט האמיתי מעוצב בהתאמה אישית</p>
+
+        <!-- plaque mockup -->
+        <div class="plaque rounded-3xl p-8 max-w-sm mx-auto relative overflow-hidden"
+             style="background:linear-gradient(145deg,#2a3800,#384700);border:2px solid rgba(185,208,108,.3)">
+          <!-- QR code placeholder -->
+          <div class="absolute top-4 left-4 w-16 h-16 rounded-lg flex items-center justify-center" style="background:rgba(185,208,108,.15);border:1px solid rgba(185,208,108,.3)">
+            <div class="grid grid-cols-3 gap-0.5">
+              <div class="w-3 h-3 rounded-sm" style="background:#b9d06c"></div><div class="w-3 h-3 rounded-sm" style="background:rgba(185,208,108,.2)"></div><div class="w-3 h-3 rounded-sm" style="background:#b9d06c"></div>
+              <div class="w-3 h-3 rounded-sm" style="background:rgba(185,208,108,.2)"></div><div class="w-3 h-3 rounded-sm" style="background:#b9d06c"></div><div class="w-3 h-3 rounded-sm" style="background:rgba(185,208,108,.2)"></div>
+              <div class="w-3 h-3 rounded-sm" style="background:#b9d06c"></div><div class="w-3 h-3 rounded-sm" style="background:rgba(185,208,108,.2)"></div><div class="w-3 h-3 rounded-sm" style="background:#b9d06c"></div>
+            </div>
+          </div>
+
+          <!-- logo small -->
+          <img src="https://static.wixstatic.com/media/05d229_0b60bf32501c48238941632fa9139a6a~mv2.png/v1/fill/w_80,h_64,al_c,q_85,enc_avif,quality_auto/Asset%201_3x_edited.png"
+               alt="" class="h-8 w-auto mx-auto mb-6"/>
+
+          <div class="text-center">
+            <div class="text-xs font-bold tracking-widest uppercase mb-2" style="color:#b9d06c">מוקדש לזכרו של</div>
+            <div class="text-2xl font-black text-white font-hebrew mb-1">נעמי שמר ז״ל</div>
+            <div class="text-sm mb-4" style="color:rgba(255,255,255,.5)">המשוררת הלאומית</div>
+            <div class="border-t border-b py-3 mb-4" style="border-color:rgba(185,208,108,.2)">
+              <div class="font-hebrew text-base italic" style="color:#d4ed84">"ירושלים של זהב, של נחושת ושל אור"</div>
+            </div>
+            <div class="text-xs" style="color:rgba(255,255,255,.4)">הוקדש על ידי: משפחת כהן</div>
+            <div class="text-xs mt-1" style="color:rgba(185,208,108,.5)">יער השירים • פארק הירקון</div>
+          </div>
+        </div>
+
+        <p class="text-center text-xs mt-4" style="color:rgba(255,255,255,.35)">סרקו את ה-QR לשמיעת השיר הרצוי</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ GALLERY ════════════════════ -->
+<section class="py-32 px-8 bg-surface-container-low">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6 reveal">
+      <div>
+        <div class="inline-flex items-center gap-2 text-tertiary font-bold tracking-widest text-xs uppercase mb-3">
+          <span class="w-8 h-0.5 bg-tertiary inline-block"></span>גלריות
+        </div>
+        <h2 class="text-4xl font-black text-primary tracking-tight font-headline">טקס חנוכת יער השירים</h2>
+        <p class="text-on-surface-variant mt-2">רגעים מהאירוע המיוחד — 51 תמונות</p>
+      </div>
+      <a href="#" class="inline-flex items-center gap-2 font-bold text-primary border-b-2 border-tertiary pb-0.5 hover:opacity-70 transition-opacity whitespace-nowrap">לאלבומי תמונות ←</a>
+    </div>
+    <div class="columns-1 md:columns-2 lg:columns-3 gap-5 space-y-5">
+      <div class="relative group overflow-hidden rounded-3xl shadow-md break-inside-avoid cursor-pointer reveal">
+        <img class="w-full grayscale group-hover:grayscale-0 transition-all duration-500"
+          src="https://static.wixstatic.com/media/05d229_478bcb14a6964942871161b65b074e4d~mv2.jpg/v1/fill/w_800,h_1200,al_c,q_85,enc_auto/05d229_478bcb14a6964942871161b65b074e4d~mv2.jpg" alt=""/>
+        <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/65 to-transparent text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+          <p class="font-bold text-sm">טקס חנוכת יער השירים</p>
+        </div>
+        <div class="absolute top-3 right-3 bg-primary/90 text-on-primary text-xs font-bold px-3 py-1 rounded-full">51 תמונות</div>
+      </div>
+      <div class="relative group overflow-hidden rounded-3xl shadow-md break-inside-avoid cursor-pointer reveal reveal-d1">
+        <img class="w-full grayscale group-hover:grayscale-0 transition-all duration-500"
+          src="https://static.wixstatic.com/media/8f392f_1239ab3bef50417bb6fce2714196fb05~mv2.jpg/v1/fill/w_800,h_600,al_c,q_85,enc_auto/8f392f_1239ab3bef50417bb6fce2714196fb05~mv2.jpg" alt=""/>
+        <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/65 to-transparent text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+          <p class="font-bold text-sm">טקס חנוכת יער השירים</p>
+        </div>
+      </div>
+      <div class="relative group overflow-hidden rounded-3xl shadow-md break-inside-avoid cursor-pointer reveal reveal-d2">
+        <img class="w-full grayscale group-hover:grayscale-0 transition-all duration-500"
+          src="https://static.wixstatic.com/media/8f392f_623fd342258c4e4c9ed6a45eae4f9ecf~mv2.jpg/v1/fill/w_800,h_600,al_c,q_85,enc_auto/8f392f_623fd342258c4e4c9ed6a45eae4f9ecf~mv2.jpg" alt=""/>
+        <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/65 to-transparent text-white translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+          <p class="font-bold text-sm">טקס חנוכת יער השירים</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ VIDEO ════════════════════ -->
+<section class="py-32 px-8 bg-surface">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6 reveal">
+      <div>
+        <div class="inline-flex items-center gap-2 text-tertiary font-bold tracking-widest text-xs uppercase mb-3">
+          <span class="w-8 h-0.5 bg-tertiary inline-block"></span>וידאו
+        </div>
+        <h2 class="text-4xl font-black text-primary tracking-tight font-headline">טקס חנוכת היער</h2>
+        <p class="text-on-surface-variant mt-2">צפו בסרטוני האירועים וההופעות</p>
+      </div>
+      <a href="#" class="inline-flex items-center gap-2 font-bold text-primary border-b-2 border-tertiary pb-0.5 hover:opacity-70 transition-opacity whitespace-nowrap">לערוץ היוטיוב ←</a>
+    </div>
+    <div class="relative group overflow-hidden rounded-4xl cursor-pointer shadow-xl aspect-video max-w-4xl mx-auto reveal">
+      <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+        src="https://i.ytimg.com/vi/xY3E9JsQLLY/maxresdefault.jpg" alt="טקס חנוכת היער"/>
+      <div class="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors duration-300"></div>
+      <div class="absolute inset-0 flex items-center justify-center">
+        <div class="w-20 h-20 rounded-full bg-white/90 flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+          <span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24">play_arrow</span>
+        </div>
+      </div>
+      <div class="absolute bottom-8 right-8 text-white">
+        <p class="font-black text-2xl font-headline drop-shadow-lg">טקס חנוכת יער השירים</p>
+        <p class="text-white/70 text-sm mt-1">הסרטון המלא של האירוע</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════ CTA ════════════════════ -->
+<section class="px-8 py-20 bg-surface-container-low">
+  <div class="max-w-7xl mx-auto reveal">
+    <div class="relative bg-primary rounded-5xl p-12 md:p-16 overflow-hidden shadow-2xl flex flex-col md:flex-row items-center justify-between gap-10">
+      <div class="absolute -top-24 -left-24 w-80 h-80 bg-primary-container rounded-full blur-[100px] opacity-50 pointer-events-none"></div>
+      <div class="absolute -bottom-16 right-16 w-64 h-64 rounded-full blur-[80px] pointer-events-none" style="background:rgba(101,54,0,.25)"></div>
+      <div class="relative z-10">
+        <h2 class="text-4xl md:text-5xl font-black text-on-primary leading-tight font-headline mb-4">בואו לבקר<br/>ביער השירים</h2>
+        <p class="text-on-primary-container text-lg max-w-md leading-relaxed">הזמינו סיור מודרך, הקדישו עץ לאדם אהוב, או פשוט בואו לטייל בין המנגינות בפארק הירקון.</p>
+      </div>
+      <div class="relative z-10 flex flex-col sm:flex-row gap-4">
+        <a href="#donate" class="bg-surface-container-lowest text-primary px-8 py-4 rounded-2xl font-black text-base hover:bg-primary-fixed transition-colors text-center">הקדש עץ 🌳</a>
+        <a href="#" class="border-2 border-on-primary text-on-primary px-8 py-4 rounded-2xl font-black text-base hover:bg-white/10 transition-colors text-center">צרו קשר</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ════════════════════ PARTNERS ════════════════════ -->
+<div class="bg-surface border-t border-outline-variant/30 py-12 px-8">
+  <div class="max-w-7xl mx-auto">
+    <p class="text-center text-xs font-bold text-outline tracking-widest uppercase mb-10">בשיתוף ובתמיכת</p>
+    <div class="flex items-center justify-center gap-12 flex-wrap">
+      <img src="https://static.wixstatic.com/media/05d229_b97d0bbc4cca459ba1d85b6e3499f70b~mv2.png/v1/fill/w_144,h_156,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/1200px-Acumlogo_svg.png" alt="ACUM" class="h-12 w-auto opacity-70 hover:opacity-100 transition-opacity grayscale hover:grayscale-0"/>
+      <img src="https://static.wixstatic.com/media/05d229_50204dabdaa649d491632ff019b5a1fe~mv2.png/v1/fill/w_230,h_156,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/mkft%20logo.png" alt="מכפ״ת" class="h-12 w-auto opacity-70 hover:opacity-100 transition-opacity grayscale hover:grayscale-0"/>
+      <img src="https://static.wixstatic.com/media/05d229_049ec024ed14431b99b52f93f8b85d73~mv2.png/v1/fill/w_236,h_110,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/mitar.png" alt="עיריית פתח תקווה" class="h-10 w-auto opacity-70 hover:opacity-100 transition-opacity grayscale hover:grayscale-0"/>
+      <img src="https://static.wixstatic.com/media/05d229_d75272cf1fcc44a4a81b8c7d17ab547b~mv2.png/v1/fill/w_282,h_156,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/2024-04-07_1611_edited.png" alt="שותף" class="h-12 w-auto opacity-70 hover:opacity-100 transition-opacity grayscale hover:grayscale-0"/>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ FOOTER ════════════════════ -->
+<footer class="bg-stone-200">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-12 px-12 py-16 max-w-7xl mx-auto text-sm leading-relaxed">
+    <div class="space-y-4">
+      <img src="https://static.wixstatic.com/media/05d229_0b60bf32501c48238941632fa9139a6a~mv2.png/v1/fill/w_160,h_128,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Asset%201_3x_edited.png" alt="יער השירים" class="h-14 w-auto mb-2"/>
+      <p class="text-stone-600 max-w-xs">פרויקט תרבותי ייחודי המוקדש לשימור המוזיקה הישראלית בלב הטבע. 240 עצים, אינסוף שירים, פארק הירקון, פתח תקווה.</p>
+      <div class="flex gap-4 pt-2">
+        <a href="#" class="text-stone-500 hover:text-primary transition-colors font-medium">פייסבוק</a>
+        <a href="#" class="text-stone-500 hover:text-primary transition-colors font-medium">אינסטגרם</a>
+        <a href="#" class="text-stone-500 hover:text-primary transition-colors font-medium">יוטיוב</a>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <h4 class="font-bold text-primary uppercase tracking-wider text-xs">ניווט מהיר</h4>
+      <div class="flex flex-col gap-2.5">
+        <a href="#" class="text-stone-600 hover:text-primary transition-colors">בית</a>
+        <a href="#" class="text-stone-600 hover:text-primary transition-colors">החורשות</a>
+        <a href="#" class="text-stone-600 hover:text-primary transition-colors">הקדש עץ</a>
+        <a href="#" class="text-stone-600 hover:text-primary transition-colors">לוח אירועים</a>
+        <a href="#" class="text-stone-600 hover:text-primary transition-colors">אודות</a>
+        <a href="#" class="text-stone-600 hover:text-primary transition-colors">מי אנחנו</a>
+        <a href="#" class="text-stone-600 hover:text-primary transition-colors">גלריות</a>
+        <a href="#" class="text-stone-600 hover:text-primary transition-colors">וידאו</a>
+        <a href="#" class="text-stone-600 hover:text-primary transition-colors">צרו קשר</a>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <h4 class="font-bold text-primary uppercase tracking-wider text-xs">מידע נוסף</h4>
+      <div class="flex flex-col gap-2.5">
+        <a href="#" class="text-stone-600 hover:text-primary transition-colors">תקנון</a>
+        <a href="#" class="text-stone-600 hover:text-primary transition-colors">פרטיות</a>
+        <a href="#" class="text-stone-600 hover:text-primary transition-colors">נגישות</a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-stone-300 py-6 text-center text-xs text-stone-500 px-8">
+    © 2024 יער השירים. כל הזכויות שמורות. &nbsp;|&nbsp;
+    <a href="http://WWW.DALITLEVY.COM" class="hover:text-primary transition-colors">Online Marketing - Dalit Levy</a>
+    &nbsp;|&nbsp;
+    <a href="https://drordesign.weebly.com" class="hover:text-primary transition-colors">Design by [D]ror</a>
+  </div>
+</footer>
+
+<!-- ════════════════════ JAVASCRIPT ════════════════════ -->
+<script>
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').style.boxShadow = window.scrollY > 20 ? '0 2px 24px rgba(30,40,0,.12)' : '';
+});
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('up'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── WAVEFORM BARS ──
+(function() {
+  const c = document.getElementById('waveform');
+  if (!c) return;
+  const heights = [40,72,55,95,65,85,50,80,45,90,60,70,50,88,40,65,55,75,82,35];
+  heights.forEach((h, i) => {
+    const d = document.createElement('div');
+    d.style.cssText = `width:4px;height:${h}%;border-radius:2px;flex-shrink:0;` +
+      (i < 6 ? 'background:#b9d06c' : 'background:rgba(255,255,255,.25)');
+    c.appendChild(d);
+  });
+})();
+
+// ── FALLING LEAVES (hero) ──
+(function() {
+  const container = document.getElementById('leaves-hero');
+  if (!container) return;
+  const colors = ['rgba(180,220,80,.7)','rgba(150,200,60,.6)','rgba(200,230,100,.65)','rgba(120,180,50,.6)','rgba(220,200,80,.55)'];
+  for (let i = 0; i < 18; i++) {
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    const size = 12 + Math.random() * 16;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    leaf.style.cssText = `left:${Math.random()*100}%;top:-60px;animation-duration:${7+Math.random()*8}s;animation-delay:${Math.random()*10}s`;
+    leaf.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 20 20"><path d="M10 2 Q18 6 18 12 Q18 18 10 18 Q2 18 2 12 Q2 6 10 2Z" fill="${color}" opacity=".85"/><path d="M10 2 L10 18" stroke="rgba(255,255,255,.3)" stroke-width=".8" fill="none"/></svg>`;
+    container.appendChild(leaf);
+  }
+})();
+
+// ── FIREFLIES (dark song section) ──
+(function() {
+  const container = document.getElementById('fireflies');
+  if (!container) return;
+  for (let i = 0; i < 24; i++) {
+    const ff = document.createElement('div');
+    ff.className = 'firefly';
+    ff.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${3+Math.random()*4}s;animation-delay:${Math.random()*6}s`;
+    container.appendChild(ff);
+  }
+})();
+
+// ── POLLEN (song 1) ──
+(function() {
+  const container = document.getElementById('pollen');
+  if (!container) return;
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'pollen';
+    p.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${6+Math.random()*6}s;animation-delay:${Math.random()*8}s`;
+    container.appendChild(p);
+  }
+})();
+
+// ── RISING MUSICAL NOTES (song 2) ──
+(function() {
+  const container = document.getElementById('hallelu-notes');
+  if (!container) return;
+  const noteChars = ['♩','♪','♫','♬','♭','♮'];
+  for (let i = 0; i < 16; i++) {
+    const n = document.createElement('div');
+    n.className = 'music-note';
+    n.textContent = noteChars[Math.floor(Math.random()*noteChars.length)];
+    n.style.cssText = `left:${Math.random()*100}%;bottom:${Math.random()*40}%;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*6}s`;
+    container.appendChild(n);
+  }
+})();
+
+// ── DONATION POLLEN ──
+(function() {
+  const container = document.getElementById('donate-pollen');
+  if (!container) return;
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'pollen';
+    p.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${8+Math.random()*8}s;animation-delay:${Math.random()*10}s`;
+    container.appendChild(p);
+  }
+})();
+
+// ── LYRIC LINE ANIMATION ON SCROLL ──
+const lyricsSection = document.getElementById('lyrics-1');
+if (lyricsSection) {
+  const lyricObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      lyricsSection.querySelectorAll('.lyric-line').forEach(line => {
+        line.style.opacity = '1';
+      });
+      lyricObs.unobserve(lyricsSection);
+    }
+  }, { threshold: 0.2 });
+  lyricObs.observe(lyricsSection);
+}
+</script>
+</body>
+</html>

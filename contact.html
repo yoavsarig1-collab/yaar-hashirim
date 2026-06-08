@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>צרו קשר — יער השירים</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#faf6ef;--cream-warm:#f3ede0;--forest:#1e4d2b;--bark:#2a1a0a;--amber:#c47c2b;--sage:#4a7c59;--line:rgba(42,26,10,.1);--r-pill:9999px;--font-he-d:'Frank Ruhl Libre',serif;--font-he-b:'Heebo',sans-serif;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--bark);font-family:var(--font-he-b);line-height:1.65;overflow-x:hidden;}
+img{display:block;max-width:100%;}a{color:inherit;text-decoration:none;}
+.container{max-width:1100px;margin:0 auto;padding:0 32px;}
+nav{position:sticky;top:0;z-index:200;padding:0 36px;height:68px;display:flex;align-items:center;justify-content:space-between;background:var(--forest);transition:background .35s,box-shadow .35s;}
+nav.scrolled{background:rgba(250,246,239,.96);backdrop-filter:blur(18px);box-shadow:0 2px 20px rgba(42,26,10,.06);}
+.nav-logo img{height:36px;width:auto;filter:brightness(0) invert(1);transition:filter .35s;}
+nav.scrolled .nav-logo img{filter:brightness(0);}
+.nav-links{display:flex;align-items:center;gap:20px;list-style:none;}
+.nav-links a{font-size:12.5px;font-weight:600;color:rgba(250,246,239,.72);text-decoration:none;transition:color .2s;}
+nav.scrolled .nav-links a{color:rgba(42,26,10,.6);}
+.nav-links a:hover,.nav-links a.ap{color:#a0d3a6!important;}
+nav.scrolled .nav-links a.ap{color:var(--forest)!important;font-weight:700;}
+.lp{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:var(--r-pill);padding:.3rem .85rem;cursor:pointer;font-family:inherit;}
+.lph{font-size:.78rem;font-weight:700;color:#fff;}.lps{font-size:.72rem;color:rgba(255,255,255,.35);}.lpe{font-size:.78rem;font-weight:400;color:rgba(255,255,255,.45);}
+nav.scrolled .lph{color:var(--forest);}nav.scrolled .lps{color:rgba(30,77,43,.25);}nav.scrolled .lpe{color:rgba(30,77,43,.4);}
+.hbg{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;background:none;border:none;cursor:pointer;padding:0;}
+.hbg span{display:block;width:22px;height:1.5px;background:#fff;transition:transform .25s,opacity .25s;transform-origin:center;}
+nav.scrolled .hbg span{background:var(--bark);}
+.hbg.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hbg.open span:nth-child(2){opacity:0;}
+.hbg.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+#bd{display:none;position:fixed;inset:0;z-index:198;background:rgba(0,0,0,.38);}#bd.open{display:block;}
+#mm{position:fixed;top:0;bottom:0;right:0;width:min(300px,82vw);z-index:199;background:var(--cream);padding:88px 28px 3rem;overflow-y:auto;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);box-shadow:-6px 0 40px rgba(42,26,10,.13);pointer-events:none;}
+#mm.open{transform:translateX(0);pointer-events:auto;}
+.mnl{list-style:none;}.mnl li{border-bottom:1px solid var(--line);}
+.mnl a{display:block;font-family:var(--font-he-d);font-size:1.6rem;font-weight:700;color:var(--forest);padding:.7rem 0;text-decoration:none;}
+.mnl a:hover{color:var(--amber);}
+.mcta{display:block;margin-top:2rem;text-align:center;background:var(--forest);color:#fff;padding:14px 24px;border-radius:var(--r-pill);font-size:1rem;font-weight:700;text-decoration:none;}
+.ph{background:var(--forest);color:#fff;padding:72px 32px 60px;text-align:center;}
+.ph-lbl{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(160,211,166,.6);margin-bottom:16px;}
+.ph h1{font-family:var(--font-he-d);font-size:clamp(2.5rem,6vw,4.5rem);font-weight:900;line-height:1;margin-bottom:14px;}
+.ph-sub{font-size:1rem;color:rgba(255,255,255,.65);max-width:560px;margin:0 auto;line-height:1.6;}
+footer.pf{background:var(--forest);padding:36px 32px;text-align:center;}
+footer.pf a{display:inline-flex;align-items:center;gap:10px;color:rgba(255,255,255,.7);font-size:.88rem;font-weight:600;text-decoration:none;}
+footer.pf img{height:28px;width:auto;filter:brightness(0) invert(1);}
+@media(max-width:640px){.container{padding:0 20px;}.nav-links{display:none;}.hbg{display:flex;}.ph{padding:56px 24px 44px;}.contact-grid{grid-template-columns:1fr!important;}}
+.en{display:none!important;}.he{display:inline;}body.lang-en .he{display:none!important;}body.lang-en .en{display:block!important;}body.lang-en span.en{display:inline!important;}body.lang-en span.he{display:none!important;}body.lang-en a.en{display:inline-flex!important;}body.lang-en a.he{display:none!important;}</style>
+</head>
+<body>
+<nav id="nav"><a href="index.html" class="nav-logo"><img src="media/logo.avif" alt="יער השירים"></a><ul class="nav-links"><li><a href="artists.html"><span class="he">האמנים</span><span class="en">The Artists</span></a></li><li><a href="songs.html"><span class="he">שירי יער</span><span class="en">Forest Songs</span></a></li><li><a href="tours.html"><span class="he">סיורים</span><span class="en">Tours</span></a></li><li><a href="about.html"><span class="he">אודות</span><span class="en">About</span></a></li><li><a href="mi-anachnu.html"><span class="he">מי אנחנו</span><span class="en">Who We Are</span></a></li><li><a href="gallery.html"><span class="he">גלריה</span><span class="en">Gallery</span></a></li></ul><div style="display:flex;align-items:center;gap:12px;"><button class="lp"><span class="lph">עב</span><span class="lps">|</span><span class="lpe">EN</span></button><button class="hbg" id="hb" aria-label="תפריט" aria-expanded="false"><span></span><span></span><span></span></button></div></nav><div id="bd"></div><div id="mm" role="dialog"><ul class="mnl"><li><a href="artists.html"><span class="he">האמנים</span><span class="en">The Artists</span></a></li><li><a href="songs.html"><span class="he">שירי יער</span><span class="en">Forest Songs</span></a></li><li><a href="tours.html"><span class="he">סיורים</span><span class="en">Tours</span></a></li><li><a href="about.html"><span class="he">אודות</span><span class="en">About</span></a></li><li><a href="mi-anachnu.html"><span class="he">מי אנחנו</span><span class="en">Who We Are</span></a></li><li><a href="gallery.html"><span class="he">גלריה</span><span class="en">Gallery</span></a></li><li><a href="contact.html"><span class="he"><span class="he">צרו קשר</span><span class="en">Contact Us</span></span><span class="en">Contact</span></a></li></ul><a href="tours.html" class="mcta"><span class="he">הזמן סיור ←</span><span class="en">→ Book a Tour</span></a></div></nav><div id="bd"></div><div id="mm" role="dialog"><ul class="mnl"><li><a href="artists.html">האמנים</a></li><li><a href="songs.html">שירי יער</a></li><li><a href="tours.html">סיורים</a></li><li><a href="about.html">אודות</a></li><li><a href="mi-anachnu.html">מי אנחנו</a></li><li><a href="gallery.html">גלריה</a></li><li><a href="contact.html">צרו קשר</a></li></ul><a href="tours.html" class="mcta">הזמן סיור ←</a></div>
+<header class="ph"><p class="ph-lbl">יער השירים</p><h1>צרו קשר</h1><p class="ph-sub"><span class="he">סיורים, הקדשות ואירועים — נשמח לשמוע</span><span class="en">Tours, dedications and events — we'd love to hear from you</span></p></header>
+<main style="padding:72px 0;"><div class="container" style="max-width:800px;">
+  <div class="contact-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:56px;">
+    <div>
+      <h2 style="font-family:var(--font-he-d);font-size:1.5rem;font-weight:700;color:var(--forest);margin-bottom:22px;"><span class="he">יצירת קשר</span><span class="en">Get in Touch</span></h2>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <a href="tel:0546170801" style="display:flex;align-items:center;gap:14px;background:var(--forest);color:#fff;padding:16px 22px;border-radius:14px;font-weight:700;font-size:1.1rem;" dir="ltr">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.33 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          054-617-0801
+        </a>
+        <a href="mailto:info@yaarhashirim.org" style="display:flex;align-items:center;gap:14px;background:rgba(74,124,89,.12);color:var(--forest);padding:14px 22px;border-radius:14px;font-weight:600;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          info@yaarhashirim.org
+        </a>
+      </div>
+      <p style="margin-top:16px;font-size:.83rem;color:rgba(42,26,10,.45);"><span class="he">מענה תוך יום עסקים</span><span class="en">Response within one business day</span></p>
+    </div>
+    <div>
+      <h2 style="font-family:var(--font-he-d);font-size:1.5rem;font-weight:700;color:var(--forest);margin-bottom:22px;"><span class="he">שעות פתיחה</span><span class="en">Opening Hours</span></h2>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);"><span style="color:var(--sage);"><span class="he">ראשון–חמישי</span><span class="en">Sun–Thu</span></span><span style="font-weight:600;">09:00–20:00</span></div>
+        <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);"><span style="color:var(--sage);"><span class="he">שישי</span><span class="en">Fri</span></span><span style="font-weight:600;">09:00–15:00</span></div>
+        <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);"><span style="color:var(--sage);"><span class="he">שבת</span><span class="en">Sat</span></span><span style="font-weight:600;">09:00–18:00</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--cream-warm);border-radius:22px;padding:40px 36px;margin-bottom:40px;">
+    <h2 style="font-family:var(--font-he-d);font-size:1.5rem;font-weight:700;color:var(--forest);margin-bottom:22px;"><span class="he">הגעה ליער</span><span class="en">Getting to the Forest</span></h2>
+    <p style="font-size:.9rem;color:var(--sage);margin-bottom:18px;"><span class="he">פארק הירקון, פתח תקווה — ליד מתחם הרכבת הקלה, מול בית העלמין ירקון</span><span class="en">Yarkon Park, Petah Tikva — near the light rail, opposite Yarkon Cemetery</span></p>
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div><p style="font-weight:700;font-size:.88rem;margin-bottom:3px;"><span class="he">מפתח תקווה:</span><span class="en">From Petah Tikva:</span></p><p style="font-size:.87rem;color:#5a4a3a;line-height:1.65;">פנייה ימינה (בלי רמזור) בצומת הכניסה לבית העלמין ירקון</p></div>
+      <div><p style="font-weight:700;font-size:.88rem;margin-bottom:3px;"><span class="he">ממחלף התקווה:</span><span class="en">From HaTikva Interchange:</span></p><p style="font-size:.87rem;color:#5a4a3a;line-height:1.65;">פנייה ימינה לכיוון בית העלמין, פרסה בכיכר הסמוכה לשער, ברמזור ישר</p></div>
+      <div><p style="font-weight:700;font-size:.88rem;margin-bottom:3px;"><span class="he">תחבורה ציבורית:</span><span class="en">Public transit:</span></p><p style="font-size:.87rem;color:#5a4a3a;"><span class="he">קווי אוטובוס 24, 51, 89 | חניה חינם — 200 מקומות</span><span class="en">Bus lines 24, 51, 89 | Free parking — 200 spots</span></p></div>
+    </div>
+  </div>
+  <div style="text-align:center;"><a href="tours.html" style="display:inline-block;background:var(--forest);color:#fff;font-weight:700;font-size:.9rem;padding:13px 30px;border-radius:9999px;"><span class="he">לדף הסיורים ←</span><span class="en">→ Tours Page</span></a></div>
+</div></main>
+<footer class="pf"><a href="index.html"><img src="media/logo.avif" alt="יער השירים">יער השירים</a></footer>
+<script>
+const ne=document.getElementById('nav');
+window.addEventListener('scroll',()=>ne.classList.toggle('scrolled',window.scrollY>40),{passive:true});
+const b=document.getElementById('hb'),m=document.getElementById('mm'),bd=document.getElementById('bd');
+function cl(){b.classList.remove('open');b.setAttribute('aria-expanded','false');m.classList.remove('open');bd.classList.remove('open');document.body.style.overflow='';}
+b.addEventListener('click',function(){if(b.classList.contains('open')){cl();}else{b.classList.add('open');b.setAttribute('aria-expanded','true');m.classList.add('open');bd.classList.add('open');document.body.style.overflow='hidden';}});
+bd.addEventListener('click',cl);m.querySelectorAll('a').forEach(a=>a.addEventListener('click',cl));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cl();});
+</script>
+<script src="media/audio-bar.js" defer></script>
+<script src="media/lang.js" defer></script>
+</body>
+</html>

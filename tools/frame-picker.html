@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8">
+<title>בחר פריים</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: sans-serif; background: #0f0f0f; color: #eee; padding: 24px; }
+h2 { color: #8bc; margin: 36px 0 12px; font-size: 1rem; letter-spacing: .1em; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; }
+.frame { cursor: pointer; border: 3px solid transparent; border-radius: 6px; overflow: hidden; transition: border-color .15s; }
+.frame:hover { border-color: #68a; }
+.frame.selected { border-color: #4f4; }
+.frame img { width: 160px; height: 95px; object-fit: cover; display: block; }
+.frame p { text-align: center; font-size: 11px; padding: 3px 4px; background: #1a1a1a; color: #aaa; }
+#summary { position: fixed; bottom: 16px; left: 16px; background: #1a3a1a; border: 1px solid #4f4; padding: 12px 16px; border-radius: 8px; font-size: .85rem; line-height: 1.8; display: none; max-width: 340px; }
+#summary h3 { color: #8f8; margin-bottom: 6px; font-size: .85rem; }
+</style>
+</head>
+<body>
+<p style="color:#888;font-size:.85rem;margin-bottom:8px;">לחץ על הפריים שבו השלט ממורכז. כל 0.25 שניות.</p>
+<div id="summary"><h3>בחירות:</h3><div id="picks-text"></div></div>
+
+<h2>שדרת שירים לזכרם</h2>
+<div class="row" id="shaderet"></div>
+
+<h2>חורשת ישראל</h2>
+<div class="row" id="israel"></div>
+
+<h2>חורשת מלחינים</h2>
+<div class="row" id="melachinm"></div>
+
+<h2>חורשת משוררים</h2>
+<div class="row" id="meshorerim"></div>
+
+<h2>חורשת משוררים מלחינים</h2>
+<div class="row" id="meshomelach"></div>
+
+<script>
+const groves = [
+  { id: 'shaderet',    prefix: 'fp-shaderet',    count: 27 },
+  { id: 'israel',      prefix: 'fp-israel',      count: 25 },
+  { id: 'melachinm',   prefix: 'fp-melachinm',   count: 27 },
+  { id: 'meshorerim',  prefix: 'fp-meshorerim',  count: 25 },
+  { id: 'meshomelach', prefix: 'fp-meshomelach', count: 28 },
+];
+
+const picks = {};
+
+groves.forEach(({ id, prefix, count }) => {
+  const row = document.getElementById(id);
+  for (let i = 1; i <= count; i++) {
+    const t = ((i - 1) * 0.25).toFixed(2);
+    const num = String(i).padStart(2, '0');
+    const div = document.createElement('div');
+    div.className = 'frame';
+    div.innerHTML = '<img src="groves/' + prefix + '-' + num + '.jpg" loading="lazy"><p>' + t + 's</p>';
+    div.onclick = () => {
+      row.querySelectorAll('.frame').forEach(f => f.classList.remove('selected'));
+      div.classList.add('selected');
+      picks[id] = { frame: num, time: t };
+      updateSummary();
+    };
+    row.appendChild(div);
+  }
+});
+
+function updateSummary() {
+  const el = document.getElementById('summary');
+  const txt = document.getElementById('picks-text');
+  el.style.display = 'block';
+  txt.innerHTML = Object.entries(picks)
+    .map(([k, v]) => '<div><b>' + k + '</b>: frame ' + v.frame + ' (' + v.time + 's)</div>')
+    .join('');
+  console.log('PICKS:', JSON.stringify(picks, null, 2));
+}
+</script>
+</body>
+</html>

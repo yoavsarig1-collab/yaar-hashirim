@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>היוצרים — יער השירים</title>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;700;900&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#faf6ef;--cream-warm:#f3ede0;--forest:#1e4d2b;--forest-mid:#2a6038;--bark:#2a1a0a;--amber:#c47c2b;--sage:#4a7c59;--line:rgba(42,26,10,.1);--r-pill:9999px;--font-he-d:'Frank Ruhl Libre',serif;--font-he-b:'Heebo',sans-serif;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--bark);font-family:var(--font-he-b);line-height:1.65;overflow-x:hidden;}
+img{display:block;max-width:100%;}a{color:inherit;text-decoration:none;}
+nav{position:sticky;top:0;left:0;right:0;z-index:200;padding:0 36px;height:68px;display:flex;align-items:center;justify-content:space-between;background:var(--forest);transition:background .35s,box-shadow .35s;}
+nav.scrolled{background:rgba(250,246,239,.96);backdrop-filter:blur(18px);box-shadow:0 2px 20px rgba(42,26,10,.06);}
+.nav-logo img{height:36px;width:auto;filter:brightness(0) invert(1);transition:filter .35s;}
+nav.scrolled .nav-logo img{filter:brightness(0);}
+.nav-links{display:flex;align-items:center;gap:20px;list-style:none;}
+.nav-links a{font-size:12.5px;font-weight:600;letter-spacing:.04em;color:rgba(250,246,239,.72);text-decoration:none;transition:color .2s;}
+nav.scrolled .nav-links a{color:rgba(42,26,10,.6);}
+.nav-links a:hover,.nav-links a.active-page{color:#a0d3a6!important;}
+nav.scrolled .nav-links a.active-page{color:var(--forest)!important;font-weight:700;}
+.lang-pill{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3);border-radius:var(--r-pill);padding:.3rem .85rem;cursor:pointer;font-family:inherit;}
+.lp-he{font-size:.78rem;font-weight:700;color:#fff;}.lp-sep{font-size:.72rem;color:rgba(255,255,255,.35);}.lp-en{font-size:.78rem;font-weight:400;color:rgba(255,255,255,.45);}
+nav.scrolled .lp-he{color:var(--forest);}nav.scrolled .lp-sep{color:rgba(30,77,43,.25);}nav.scrolled .lp-en{color:rgba(30,77,43,.4);}
+.nav-hamburger{display:none;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;background:none;border:none;cursor:pointer;padding:0;}
+.nav-hamburger span{display:block;width:22px;height:1.5px;background:#fff;transition:transform .25s ease,opacity .25s ease;transform-origin:center;}
+nav.scrolled .nav-hamburger span{background:var(--bark);}
+.nav-hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.nav-hamburger.open span:nth-child(2){opacity:0;}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+#mobile-menu-backdrop{display:none;position:fixed;inset:0;z-index:198;background:rgba(0,0,0,.38);}
+#mobile-menu-backdrop.open{display:block;}
+#mobile-menu{position:fixed;top:0;bottom:0;right:0;width:min(300px,82vw);z-index:199;background:var(--cream);padding:88px 28px 3rem;overflow-y:auto;transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);box-shadow:-6px 0 40px rgba(42,26,10,.13);pointer-events:none;}
+#mobile-menu.open{transform:translateX(0);pointer-events:auto;}
+.mobile-nav-links{list-style:none;}.mobile-nav-links li{border-bottom:1px solid var(--line);}
+.mobile-nav-links a{display:block;font-family:var(--font-he-d);font-size:1.6rem;font-weight:700;color:var(--forest);padding:.7rem 0;text-decoration:none;transition:color .2s;}
+.mobile-nav-links a:hover{color:var(--amber);}
+.mobile-menu-cta{display:block;margin-top:2rem;text-align:center;background:var(--forest);color:#fff;padding:14px 24px;border-radius:var(--r-pill);font-size:1rem;font-weight:700;text-decoration:none;}
+.page-header{background:var(--forest);color:#fff;padding:72px 32px 56px;text-align:center;}
+.page-header-label{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(160,211,166,.6);margin-bottom:16px;}
+.page-header h1{font-family:var(--font-he-d);font-size:clamp(2.5rem,6vw,4.2rem);font-weight:900;line-height:1;margin-bottom:14px;}
+.page-header-sub{font-size:1rem;color:rgba(255,255,255,.65);max-width:560px;margin:0 auto;line-height:1.6;}
+.grove-tabs{background:var(--cream);border-bottom:2px solid var(--line);position:sticky;top:68px;z-index:50;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.grove-tabs::-webkit-scrollbar{display:none;}
+.grove-tabs-inner{display:flex;min-width:max-content;padding:0 24px;margin:0 auto;width:max-content;}
+.grove-tab{padding:16px 18px;font-size:.88rem;font-weight:700;color:rgba(42,26,10,.42);cursor:pointer;border:none;border-bottom:2.5px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:color .15s,border-color .15s;background:none;font-family:var(--font-he-b);display:flex;align-items:center;gap:8px;}
+.grove-tab .tab-count{font-size:.72rem;background:rgba(42,26,10,.08);border-radius:99px;padding:1px 7px;font-weight:600;transition:background .15s;}
+.grove-tab.active{color:var(--forest);border-bottom-color:var(--forest);}
+.grove-tab.active .tab-count{background:rgba(30,77,43,.12);color:var(--forest);}
+.grove-tab:hover:not(.active){color:var(--bark);}
+.dir-wrap{padding:40px 24px 80px;max-width:1120px;margin:0 auto;}
+.dir-back{display:inline-flex;align-items:center;gap:6px;color:var(--sage);font-size:.85rem;font-weight:700;margin-bottom:28px;}
+.dir-back:hover{color:var(--forest);}
+.artist-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+@media(min-width:560px){.artist-grid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:800px){.artist-grid{grid-template-columns:repeat(4,1fr);}}
+@media(min-width:1060px){.artist-grid{grid-template-columns:repeat(5,1fr);}}
+.artist-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 16px 20px;background:var(--cream-warm);border:1px solid var(--line);border-radius:12px;transition:background .15s,transform .18s,box-shadow .18s;}
+.artist-card:hover{background:#ede3d0;transform:translateY(-3px);box-shadow:0 8px 24px rgba(42,26,10,.1);}
+.artist-card-photo{width:104px;height:104px;border-radius:50%;overflow:hidden;border:2.5px solid rgba(30,77,43,.2);box-shadow:0 2px 12px rgba(0,0,0,.12);margin-bottom:14px;flex-shrink:0;background:var(--cream);}
+.artist-card-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.artist-card-grove{font-size:8px;font-weight:700;letter-spacing:.14em;color:var(--sage);margin-bottom:6px;}
+.artist-card-name{font-family:var(--font-he-d);font-size:1.05rem;font-weight:700;color:var(--forest);line-height:1.2;margin-bottom:4px;}
+.artist-card-years{font-size:.72rem;color:rgba(42,26,10,.4);}
+.dir-empty{padding:60px 0;text-align:center;color:rgba(42,26,10,.35);font-size:.95rem;}
+footer.page-footer{background:var(--forest);padding:36px 32px;text-align:center;}
+footer.page-footer a{display:inline-flex;align-items:center;gap:10px;color:rgba(255,255,255,.7);font-size:.88rem;font-weight:600;text-decoration:none;}
+footer.page-footer img{height:28px;width:auto;filter:brightness(0) invert(1);}
+@media(max-width:640px){.nav-links{display:none;}.nav-hamburger{display:flex;}.page-header{padding:56px 24px 44px;}.artist-card-photo{width:92px;height:92px;}}
+@media(min-width:800px){.artist-card-photo{width:118px;height:118px;}.dir-wrap{padding:48px 32px 80px;}}
+.en{display:none!important;}.he{display:inline;}body.lang-en .he{display:none!important;}body.lang-en .en{display:block!important;}body.lang-en span.en{display:inline!important;}body.lang-en span.he{display:none!important;}body.lang-en a.en{display:inline-flex!important;}body.lang-en a.he{display:none!important;}</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><img src="media/logo.avif" alt="יער השירים"></a>
+  <ul class="nav-links">
+    <li><a href="artists.html" class="active-page">האמנים</a></li>
+    <li><a href="songs.html">שירי יער</a></li>
+    <li><a href="tours.html">סיורים</a></li>
+    <li><a href="about.html">אודות</a></li>
+    <li><a href="mi-anachnu.html">מי אנחנו</a></li>
+    <li><a href="gallery.html">גלריה</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="lang-pill"><span class="lp-he">עב</span><span class="lp-sep">|</span><span class="lp-en">EN</span></button>
+    <button class="nav-hamburger" id="navHamburger" aria-label="תפריט" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mobile-menu-backdrop"></div>
+<div id="mobile-menu" role="dialog">
+  <ul class="mobile-nav-links">
+    <li><a href="artists.html">האמנים</a></li>
+    <li><a href="songs.html">שירי יער</a></li>
+    <li><a href="tours.html">סיורים</a></li>
+    <li><a href="about.html">אודות</a></li>
+    <li><a href="mi-anachnu.html">מי אנחנו</a></li>
+    <li><a href="gallery.html">גלריה</a></li>
+    <li><a href="contact.html">צרו קשר</a></li>
+  </ul>
+  <a href="tours.html" class="mobile-menu-cta">הזמן סיור ←</a>
+</div>
+<header class="page-header">
+  <p class="page-header-label">יער השירים</p>
+  <h1><span class="he">היוצרים</span><span class="en">The Artists</span></h1>
+  <p class="page-header-sub"><span class="he">148 יוצרים ושירים · חמש חורשות</span><span class="en">148 artists and songs · five groves</span></p>
+</header>
+<div style="background:var(--cream);padding:20px 24px 0;max-width:1120px;margin:0 auto;">
+  <input id="artist-search" type="search" placeholder="חיפוש אמן..." dir="rtl"
+    style="width:100%;max-width:380px;padding:11px 18px;border:1.5px solid var(--line);border-radius:9999px;font-family:var(--font-he-b);font-size:.92rem;background:var(--cream-warm);color:var(--bark);outline:none;transition:border-color .2s;"
+    onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'"
+    oninput="filterArtists(this.value)">
+</div>
+<div class="grove-tabs" role="tablist">
+  <div class="grove-tabs-inner">
+    <a class="grove-tab active" href="artists.html" data-grove="all">כל היוצרים <span class="tab-count">148</span></a>
+    <a class="grove-tab" href="israel/" data-grove="israel">חורשת ישראל <span class="tab-count">45</span></a>
+    <a class="grove-tab" href="poets/" data-grove="poets">חורשת המשוררים <span class="tab-count">30</span></a>
+    <a class="grove-tab" href="composers/" data-grove="composers">חורשת המלחינים <span class="tab-count">23</span></a>
+    <a class="grove-tab" href="poets-composers/" data-grove="poets-composers">חורשת המשוררים והמלחינים <span class="tab-count">39</span></a>
+    <a class="grove-tab" href="copy-of-composers/" data-grove="avenue">שדרת שירים לזכרם <span class="tab-count">3</span></a>
+    <a class="grove-tab" href="#songs" data-grove="songs">שירים <span class="tab-count">7</span></a>
+  </div>
+</div>
+<div class="dir-wrap">
+  <div class="artist-grid" id="grid">
+    <a href="artists/אבי-טולדנו/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/אבי-טולדנו.jpg" alt="אבי טולדנו" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">אבי טולדנו</p>
+      <p class="artist-card-years">1948</p>
+    </a>
+    <a href="artists/אבי-קורן/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/אבי-קורן.jpg" alt="אבי קורן" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">אבי קורן</p>
+      <p class="artist-card-years">1945–2021</p>
+    </a>
+    <a href="artists/אביהו-מדינה/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/אביהו-מדינה.jpg" alt="אביהו מדינה" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">אביהו מדינה</p>
+      <p class="artist-card-years">1948</p>
+    </a>
+    <a href="artists/אבנר-גדסי/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/אבנר-גדסי.jpg" alt="אבנר גדסי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">אבנר גדסי</p>
+      <p class="artist-card-years">1952</p>
+    </a>
+    <a href="artists/אבנר-קנר/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/אבנר-קנר.jpg" alt="אבנר קנר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">אבנר קנר</p>
+      <p class="artist-card-years">1952</p>
+    </a>
+    <a href="artists/אברהם-זיגמן-2/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/אברהם-זיגמן-2.jpg" alt="אברהם זיגמן" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">אברהם זיגמן</p>
+      <p class="artist-card-years">1949–2002</p>
+    </a>
+    <a href="artists/אברהם-שלונסקי/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/אברהם-שלונסקי.jpg" alt="אברהם שלונסקי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">אברהם שלונסקי</p>
+      <p class="artist-card-years">1900–1973</p>
+    </a>
+    <a href="artists/אדון-עולם/" class="artist-card" data-grove="songs">
+      <div class="artist-card-photo"><img src="artists/photos/אדון-עולם.jpg" alt="אדון עולם" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">שיר ביער</p>
+      <p class="artist-card-name">אדון עולם</p>
+      <p class="artist-card-years">1976</p>
+    </a>
+    <a href="artists/אהובה-עוזרי/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/אהובה-עוזרי.jpg" alt="אהובה עוזרי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">אהובה עוזרי</p>
+      <p class="artist-card-years">1948–2016</p>
+    </a>
+    <a href="artists/אהוד-מנור/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/אהוד-מנור.jpg" alt="אהוד מנור" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">אהוד מנור</p>
+      <p class="artist-card-years">1941–2005</p>
+    </a>
+    <a href="artists/אהרון-עמרם-/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/אהרון-עמרם-.jpg" alt="אהרון עמרם" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">אהרון עמרם</p>
+      <p class="artist-card-years">1939–2025</p>
+    </a>
+    <a href="artists/אילן-גולדהירש/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/אילן-גולדהירש.jpg" alt="אילן גולדהירש" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">אילן גולדהירש</p>
+      <p class="artist-card-years">1944–2018</p>
+    </a>
+    <a href="artists/אילן-וירצברג/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/אילן-וירצברג.jpg" alt="אילן וירצברג" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">אילן וירצברג</p>
+      <p class="artist-card-years">1951</p>
+    </a>
+    <a href="artists/אלדד-שרים/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/אלדד-שרים.jpg" alt="אלדד שרים" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">אלדד שרים</p>
+      <p class="artist-card-years">1950</p>
+    </a>
+    <a href="artists/אלון-אולארצ׳יק/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/אלון-אולארצ׳יק.jpg" alt="אלון אולארצ׳יק" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">אלון אולארצ׳יק</p>
+      <p class="artist-card-years">1950</p>
+    </a>
+    <a href="artists/אלונה-טוראל/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/אלונה-טוראל.jpg" alt="אלונה טוראל" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">אלונה טוראל</p>
+      <p class="artist-card-years">1944–2019</p>
+    </a>
+    <a href="artists/אליהו-הכהן/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/אליהו-הכהן.jpg" alt="אליהו הכהן" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">אליהו הכהן</p>
+      <p class="artist-card-years">1935–2023</p>
+    </a>
+    <a href="artists/אמיר-גלבוע/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/אמיר-גלבוע.jpg" alt="אמיר גלבוע" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">אמיר גלבוע</p>
+      <p class="artist-card-years">1914–1984</p>
+    </a>
+    <a href="artists/אסתר-שמיר/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/אסתר-שמיר.jpg" alt="אסתר שמיר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">אסתר שמיר</p>
+      <p class="artist-card-years">1955</p>
+    </a>
+    <a href="artists/אפי-נצר/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/אפי-נצר.jpg" alt="אפי נצר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">אפי נצר</p>
+      <p class="artist-card-years">1934</p>
+    </a>
+    <a href="artists/אריאל-זילבר/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/אריאל-זילבר.jpg" alt="אריאל זילבר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">אריאל זילבר</p>
+      <p class="artist-card-years">1943</p>
+    </a>
+    <a href="artists/אריה-לבנון/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/אריה-לבנון.jpg" alt="אריה לבנון" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">אריה לבנון</p>
+      <p class="artist-card-years">1932–2023</p>
+    </a>
+    <a href="artists/אריק-איינשטיין/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/אריק-איינשטיין.jpg" alt="אריק איינשטיין" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">אריק איינשטיין</p>
+      <p class="artist-card-years">1939–2013</p>
+    </a>
+    <a href="artists/את-יודעת/" class="artist-card" data-grove="avenue">
+      <div class="artist-card-photo"><img src="artists/photos/את-יודעת.jpg" alt="את יודעת" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">שדרת שירים לזכרם</p>
+      <p class="artist-card-name">את יודעת</p>
+      <p class="artist-card-years">2024</p>
+    </a>
+    <a href="artists/בני-ברמן/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/בני-ברמן.jpg" alt="בני ברמן" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">בני ברמן</p>
+      <p class="artist-card-years">1938–2002</p>
+    </a>
+    <a href="artists/בעז-שרעבי/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/בעז-שרעבי.jpg" alt="בעז שרעבי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">בעז שרעבי</p>
+      <p class="artist-card-years">1947</p>
+    </a>
+    <a href="artists/ברי-סחרוף/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/ברי-סחרוף.jpg" alt="ברי סחרוף" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">ברי סחרוף</p>
+      <p class="artist-card-years">1957</p>
+    </a>
+    <a href="artists/ג'ו-עמר/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/ג'ו-עמר.jpg" alt="ג&#x27;ו עמר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">ג&#x27;ו עמר</p>
+      <p class="artist-card-years">1930–2009</p>
+    </a>
+    <a href="artists/גיא-מזיג/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/גיא-מזיג.jpg" alt="גיא מזיג" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">גיא מזיג</p>
+      <p class="artist-card-years">1978</p>
+    </a>
+    <a href="artists/גידי-קורן/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/גידי-קורן.jpg" alt="גידי קורן" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">גידי קורן</p>
+      <p class="artist-card-years">1947</p>
+    </a>
+    <a href="artists/גיל-אלדמע/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/גיל-אלדמע.jpg" alt="גיל אלדמע" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">גיל אלדמע</p>
+      <p class="artist-card-years">1928–2014</p>
+    </a>
+    <a href="artists/גרי-אקשטיין/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/גרי-אקשטיין.jpg" alt="גרי אקשטיין" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">גרי אקשטיין</p>
+      <p class="artist-card-years">1948–2021</p>
+    </a>
+    <a href="artists/דובי-זלצר/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/דובי-זלצר.jpg" alt="דובי זלצר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">דובי זלצר</p>
+      <p class="artist-card-years">1932</p>
+    </a>
+    <a href="artists/דוד-זהבי/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/דוד-זהבי.jpg" alt="דוד זהבי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">דוד זהבי</p>
+      <p class="artist-card-years">1910–1977</p>
+    </a>
+    <a href="artists/דוד-קריבושי/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/דוד-קריבושי.jpg" alt="דוד קריבושי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">דוד קריבושי</p>
+      <p class="artist-card-years">1944</p>
+    </a>
+    <a href="artists/דודו-ברק/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/דודו-ברק.jpg" alt="דודו ברק" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">דודו ברק</p>
+      <p class="artist-card-years">1948</p>
+    </a>
+    <a href="artists/דיויד-ברוזה/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/דיויד-ברוזה.jpg" alt="דויד ברוזה" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">דויד ברוזה</p>
+      <p class="artist-card-years">1955</p>
+    </a>
+    <a href="artists/דורון-מדלי/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/דורון-מדלי.jpg" alt="דורון מדלי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">דורון מדלי</p>
+      <p class="artist-card-years">1977</p>
+    </a>
+    <a href="artists/דליה-רביקוביץ׳/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/דליה-רביקוביץ׳.jpg" alt="דליה רביקוביץ׳" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">דליה רביקוביץ׳</p>
+      <p class="artist-card-years">1936–2005</p>
+    </a>
+    <a href="artists/דן-אלמגור/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/דן-אלמגור.jpg" alt="דן אלמגור" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">דן אלמגור</p>
+      <p class="artist-card-years">1935</p>
+    </a>
+    <a href="artists/דני-רובס/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/דני-רובס.jpg" alt="דני רובס" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">דני רובס</p>
+      <p class="artist-card-years">1957</p>
+    </a>
+    <a href="artists/דקלון--יוסי-לוי/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/דקלון--יוסי-לוי.jpg" alt="דקלון- יוסי לוי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">דקלון- יוסי לוי</p>
+      <p class="artist-card-years">1944</p>
+    </a>
+    <a href="artists/דתיה-בן-דור/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/דתיה-בן-דור.jpg" alt="דתיה בן דור" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">דתיה בן דור</p>
+      <p class="artist-card-years">1944</p>
+    </a>
+    <a href="artists/הבה-נגילה/" class="artist-card" data-grove="songs">
+      <div class="artist-card-photo"><img src="artists/photos/הבה-נגילה.jpg" alt="הבה נגילה" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">שיר ביער</p>
+      <p class="artist-card-name">הבה נגילה</p>
+      <p class="artist-card-years">1917</p>
+    </a>
+    <a href="artists/הגבעטרון-/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/הגבעטרון-.jpg" alt="הגבעטרון" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">הגבעטרון</p>
+      <p class="artist-card-years">1948</p>
+    </a>
+    <a href="artists/הו-רב-חובל/" class="artist-card" data-grove="avenue">
+      <div class="artist-card-photo"><img src="artists/photos/הו-רב-חובל.jpg" alt="הו רב חובל" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">שדרת שירים לזכרם</p>
+      <p class="artist-card-name">הו רב חובל</p>
+      <p class="artist-card-years">1996</p>
+    </a>
+    <a href="artists/הליכה-לקיסריה/" class="artist-card" data-grove="songs">
+      <div class="artist-card-photo"><img src="artists/photos/הליכה-לקיסריה.jpg" alt="הליכה לקיסריה" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">שיר ביער</p>
+      <p class="artist-card-name">הליכה לקיסריה</p>
+      <p class="artist-card-years">1942</p>
+    </a>
+    <a href="artists/הללויה/" class="artist-card" data-grove="songs">
+      <div class="artist-card-photo"><img src="artists/photos/הללויה.jpg" alt="הללויה" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">שיר ביער</p>
+      <p class="artist-card-name">הללויה</p>
+      <p class="artist-card-years">1979</p>
+    </a>
+    <a href="artists/הפרח-בגני/" class="artist-card" data-grove="songs">
+      <div class="artist-card-photo"><img src="artists/photos/הפרח-בגני.jpg" alt="הפרח בגני" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">שיר ביער</p>
+      <p class="artist-card-name">הפרח בגני</p>
+      <p class="artist-card-years">1982</p>
+    </a>
+    <a href="artists/הרעות/" class="artist-card" data-grove="songs">
+      <div class="artist-card-photo"><img src="artists/photos/הרעות.jpg" alt="הרעות" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">שיר ביער</p>
+      <p class="artist-card-name">הרעות</p>
+      <p class="artist-card-years">1948</p>
+    </a>
+    <a href="artists/התקווה/" class="artist-card" data-grove="songs">
+      <div class="artist-card-photo"><img src="artists/photos/התקווה.jpg" alt="התקווה" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">שיר ביער</p>
+      <p class="artist-card-name">התקווה</p>
+      <p class="artist-card-years">1878</p>
+    </a>
+    <a href="artists/זאב-ז׳בוטינסקי/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/זאב-ז׳בוטינסקי.jpg" alt="זאב ז׳בוטינסקי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">זאב ז׳בוטינסקי</p>
+      <p class="artist-card-years">1880–1940</p>
+    </a>
+    <a href="artists/חיים-גורי/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/חיים-גורי.jpg" alt="חיים גורי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">חיים גורי</p>
+      <p class="artist-card-years">1923–2018</p>
+    </a>
+    <a href="artists/חיים-חפר/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/חיים-חפר.jpg" alt="חיים חפר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">חיים חפר</p>
+      <p class="artist-card-years">1925–2012</p>
+    </a>
+    <a href="artists/חיים-נחמן-ביאליק/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/חיים-נחמן-ביאליק.jpg" alt="חיים נחמן ביאליק" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">חיים נחמן ביאליק</p>
+      <p class="artist-card-years">1873–1934</p>
+    </a>
+    <a href="artists/חמוטל-בן-זאב-עפרון/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/חמוטל-בן-זאב-עפרון.jpg" alt="חמוטל בן זאב עפרון" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">חמוטל בן זאב עפרון</p>
+      <p class="artist-card-years">1955</p>
+    </a>
+    <a href="artists/חנה-גולדברג/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/חנה-גולדברג.jpg" alt="חנה גולדברג" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">חנה גולדברג</p>
+      <p class="artist-card-years">1954</p>
+    </a>
+    <a href="artists/חנן-יובל/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/חנן-יובל.jpg" alt="חנן יובל" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">חנן יובל</p>
+      <p class="artist-card-years">1946</p>
+    </a>
+    <a href="artists/יאיר-קלינגר/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/יאיר-קלינגר.jpg" alt="יאיר קלינגר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">יאיר קלינגר</p>
+      <p class="artist-card-years">1944</p>
+    </a>
+    <a href="artists/יאיר-רוזנבלום/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/יאיר-רוזנבלום.jpg" alt="יאיר רוזנבלום" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">יאיר רוזנבלום</p>
+      <p class="artist-card-years">1944–1996</p>
+    </a>
+    <a href="artists/יגאל-בשן/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/יגאל-בשן.jpg" alt="יגאל בשן" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">יגאל בשן</p>
+      <p class="artist-card-years">1950–2018</p>
+    </a>
+    <a href="artists/יהודה-הלוי/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/יהודה-הלוי.jpg" alt="יהודה הלוי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">יהודה הלוי</p>
+      <p class="artist-card-years">1080–1141</p>
+    </a>
+    <a href="artists/יהודה-עמיחי/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/יהודה-עמיחי.jpg" alt="יהודה עמיחי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">יהודה עמיחי</p>
+      <p class="artist-card-years">1924–2000</p>
+    </a>
+    <a href="artists/יהודה-פוליקר/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/יהודה-פוליקר.jpg" alt="יהודה פוליקר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">יהודה פוליקר</p>
+      <p class="artist-card-years">1950</p>
+    </a>
+    <a href="artists/יהונתן-גפן/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/יהונתן-גפן.jpg" alt="יהונתן גפן" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">יהונתן גפן</p>
+      <p class="artist-card-years">1947–2023</p>
+    </a>
+    <a href="artists/יהורם-גאון/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/יהורם-גאון.jpg" alt="יהורם גאון" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">יהורם גאון</p>
+      <p class="artist-card-years">1939</p>
+    </a>
+    <a href="artists/יואב-גינאי/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/יואב-גינאי.jpg" alt="יואב גינאי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">יואב גינאי</p>
+      <p class="artist-card-years">1959</p>
+    </a>
+    <a href="artists/יוחנן-זראי/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/יוחנן-זראי.jpg" alt="יוחנן זראי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">יוחנן זראי</p>
+      <p class="artist-card-years">1929–2016</p>
+    </a>
+    <a href="artists/יוני-רועה/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/יוני-רועה.jpg" alt="יוני רועה" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">יוני רועה</p>
+      <p class="artist-card-years">1962</p>
+    </a>
+    <a href="artists/יוסי-גיספן/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/יוסי-גיספן.jpg" alt="יוסי גיספן" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">יוסי גיספן</p>
+      <p class="artist-card-years">1961</p>
+    </a>
+    <a href="artists/יוסי-גמזו/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/יוסי-גמזו.jpg" alt="יוסי גמזו" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">יוסי גמזו</p>
+      <p class="artist-card-years">1938–2020</p>
+    </a>
+    <a href="artists/יוסף-הדר/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/יוסף-הדר.jpg" alt="יוסף הדר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">יוסף הדר</p>
+      <p class="artist-card-years">1926–2006</p>
+    </a>
+    <a href="artists/יורם-טהרלב/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/יורם-טהרלב.jpg" alt="יורם טהרלב" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">יורם טהרלב</p>
+      <p class="artist-card-years">1938–2022</p>
+    </a>
+    <a href="artists/ילדותי-השניה/" class="artist-card" data-grove="avenue">
+      <div class="artist-card-photo"><img src="artists/photos/ילדותי-השניה.jpg" alt="ילדותי השניה" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">שדרת שירים לזכרם</p>
+      <p class="artist-card-name">ילדותי השניה</p>
+      <p class="artist-card-years">1985</p>
+    </a>
+    <a href="artists/יעקב-אורלנד/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/יעקב-אורלנד.jpg" alt="יעקב אורלנד" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">יעקב אורלנד</p>
+      <p class="artist-card-years">1914–2002</p>
+    </a>
+    <a href="artists/יעקב-הולנדר/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/יעקב-הולנדר.jpg" alt="יעקב הולנדר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">יעקב הולנדר</p>
+      <p class="artist-card-years">1928–2014</p>
+    </a>
+    <a href="artists/יפה-ירקוני/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/יפה-ירקוני.jpg" alt="יפה ירקוני" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">יפה ירקוני</p>
+      <p class="artist-card-years">1925–2012</p>
+    </a>
+    <a href="artists/יצחק-קלפטר/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/יצחק-קלפטר.jpg" alt="יצחק קלפטר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">יצחק קלפטר</p>
+      <p class="artist-card-years">1950–2022</p>
+    </a>
+    <a href="artists/לאה-גולדברג/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/לאה-גולדברג.jpg" alt="לאה גולדברג" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">לאה גולדברג</p>
+      <p class="artist-card-years">1911–1970</p>
+    </a>
+    <a href="artists/לאה-נאור/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/לאה-נאור.jpg" alt="לאה נאור" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">לאה נאור</p>
+      <p class="artist-card-years">1935</p>
+    </a>
+    <a href="artists/לאה-שבת/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/לאה-שבת.jpg" alt="לאה שבת" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">לאה שבת</p>
+      <p class="artist-card-years">1957</p>
+    </a>
+    <a href="artists/להקת-גייסות-השריון/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/_placeholder.svg" alt="להקת גייסות השריון" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">להקת גייסות השריון</p>
+    </a>
+    <a href="artists/להקת-הבריגדה-היהודית-(מעין-זה)/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/להקת-הבריגדה-היהודית-(מעין-זה).jpg" alt="להקת הבריגדה היהודית (מעין זה)" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">להקת הבריגדה היהודית (מעין זה)</p>
+      <p class="artist-card-years">1944–1946</p>
+    </a>
+    <a href="artists/להקת-החישטרון/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/_placeholder.svg" alt="להקת החישטרון" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">להקת החישטרון</p>
+      <p class="artist-card-years">1948–1950</p>
+    </a>
+    <a href="artists/להקת-הנח״ל/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/להקת-הנח״ל.jpg" alt="להקת הנח״ל" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">להקת הנח״ל</p>
+      <p class="artist-card-years">1950</p>
+    </a>
+    <a href="artists/להקת-הצ׳יזבטרון/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/להקת-הצ׳יזבטרון.jpg" alt="להקת הצ׳יזבטרון" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">להקת הצ׳יזבטרון</p>
+      <p class="artist-card-years">1948–1950</p>
+    </a>
+    <a href="artists/להקת-חיל-האוויר/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/להקת-חיל-האוויר.jpg" alt="להקת חיל האוויר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">להקת חיל האוויר</p>
+    </a>
+    <a href="artists/להקת-חיל-הים/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/_placeholder.svg" alt="להקת חיל הים" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">להקת חיל הים</p>
+    </a>
+    <a href="artists/להקת-פיקוד-דרום/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/_placeholder.svg" alt="להקת פיקוד דרום" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">להקת פיקוד דרום</p>
+      <p class="artist-card-years">1951–1989</p>
+    </a>
+    <a href="artists/להקת-פיקוד-המרכז/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/_placeholder.svg" alt="להקת פיקוד המרכז" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">להקת פיקוד המרכז</p>
+      <p class="artist-card-years">1953–1987</p>
+    </a>
+    <a href="artists/להקת-פיקוד-הצפון/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/להקת-פיקוד-הצפון.jpg" alt="להקת פיקוד הצפון" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">להקת פיקוד הצפון</p>
+      <p class="artist-card-years">1954–1978</p>
+    </a>
+    <a href="artists/לוין-קיפניס/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/לוין-קיפניס.jpg" alt="לוין קיפניס" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">לוין קיפניס</p>
+      <p class="artist-card-years">1894–1990</p>
+    </a>
+    <a href="artists/מאיר-אריאל/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/מאיר-אריאל.jpg" alt="מאיר אריאל" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">מאיר אריאל</p>
+      <p class="artist-card-years">1942–1999</p>
+    </a>
+    <a href="artists/מאיר-בנאי/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/מאיר-בנאי.jpg" alt="מאיר בנאי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">מאיר בנאי</p>
+      <p class="artist-card-years">1960–2017</p>
+    </a>
+    <a href="artists/מוני-אמריליו/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/מוני-אמריליו.jpg" alt="מוני אמריליו" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">מוני אמריליו</p>
+      <p class="artist-card-years">1932–2025</p>
+    </a>
+    <a href="artists/מיקי-גבריאלוב/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/מיקי-גבריאלוב.jpg" alt="מיקי גבריאלוב" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">מיקי גבריאלוב</p>
+      <p class="artist-card-years">1949</p>
+    </a>
+    <a href="artists/מרדכי-זעירא/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/מרדכי-זעירא.jpg" alt="מרדכי זעירא" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">מרדכי זעירא</p>
+      <p class="artist-card-years">1905–1968</p>
+    </a>
+    <a href="artists/מרים-ילן-שטקליס/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/מרים-ילן-שטקליס.jpg" alt="מרים ילן שטקליס" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">מרים ילן שטקליס</p>
+      <p class="artist-card-years">1900–1984</p>
+    </a>
+    <a href="artists/משה-דור/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/משה-דור.jpg" alt="משה דור" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">משה דור</p>
+      <p class="artist-card-years">1932–2016</p>
+    </a>
+    <a href="artists/משה-וילנסקי/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/משה-וילנסקי.jpg" alt="משה וילנסקי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">משה וילנסקי</p>
+      <p class="artist-card-years">1910–1997</p>
+    </a>
+    <a href="artists/נאוה-סמל/" class="artist-card" data-grove="other">
+      <div class="artist-card-photo"><img src="artists/photos/נאוה-סמל.jpg" alt="נאוה סמל" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">יער השירים</p>
+      <p class="artist-card-name">נאוה סמל</p>
+      <p class="artist-card-years">1954–2017</p>
+    </a>
+    <a href="artists/נורית-הירש/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/נורית-הירש.jpg" alt="נורית הירש" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">נורית הירש</p>
+      <p class="artist-card-years">1942</p>
+    </a>
+    <a href="artists/נורית-זרחי/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/נורית-זרחי.jpg" alt="נורית זרחי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">נורית זרחי</p>
+      <p class="artist-card-years">1941</p>
+    </a>
+    <a href="artists/נחום-היימן/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/נחום-היימן.jpg" alt="נחום היימן" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">נחום היימן</p>
+      <p class="artist-card-years">1934–2016</p>
+    </a>
+    <a href="artists/ניסן-כהן-הברון/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/ניסן-כהן-הברון.jpg" alt="ניסן כהן הברון" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">ניסן כהן הברון</p>
+      <p class="artist-card-years">1937–2019</p>
+    </a>
+    <a href="artists/נעם-חורב/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/נעם-חורב.jpg" alt="נעם חורב" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">נעם חורב</p>
+      <p class="artist-card-years">1983</p>
+    </a>
+    <a href="artists/נעמי-פולני/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/נעמי-פולני.jpg" alt="נעמי פולני" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">נעמי פולני</p>
+      <p class="artist-card-years">1927–2024</p>
+    </a>
+    <a href="artists/נעמי-שמר/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/נעמי-שמר.jpg" alt="נעמי שמר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">נעמי שמר</p>
+      <p class="artist-card-years">1930–2004</p>
+    </a>
+    <a href="artists/נתן-אלתרמן/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/נתן-אלתרמן.jpg" alt="נתן אלתרמן" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">נתן אלתרמן</p>
+      <p class="artist-card-years">1910–1970</p>
+    </a>
+    <a href="artists/נתן-יונתן/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/נתן-יונתן.jpg" alt="נתן יונתן" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">נתן יונתן</p>
+      <p class="artist-card-years">1923–2004</p>
+    </a>
+    <a href="artists/סי-היימן/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/סי-היימן.jpg" alt="סי היימן" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">סי היימן</p>
+      <p class="artist-card-years">1961</p>
+    </a>
+    <a href="artists/סמדר-שיר/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/סמדר-שיר.jpg" alt="סמדר שיר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">סמדר שיר</p>
+      <p class="artist-card-years">1957</p>
+    </a>
+    <a href="artists/סשה-ארגוב/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/סשה-ארגוב.jpg" alt="סשה ארגוב" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">סשה ארגוב</p>
+      <p class="artist-card-years">1914–1995</p>
+    </a>
+    <a href="artists/עברי-לידר/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/עברי-לידר.jpg" alt="עברי לידר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">עברי לידר</p>
+      <p class="artist-card-years">1974</p>
+    </a>
+    <a href="artists/עוזי-חיטמן/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/עוזי-חיטמן.jpg" alt="עוזי חיטמן" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">עוזי חיטמן</p>
+      <p class="artist-card-years">1952–2004</p>
+    </a>
+    <a href="artists/עילי-בוטנר/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/עילי-בוטנר.jpg" alt="עילי בוטנר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">עילי בוטנר</p>
+      <p class="artist-card-years">1978</p>
+    </a>
+    <a href="artists/עמנואל-זמיר/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/עמנואל-זמיר.jpg" alt="עמנואל זמיר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">עמנואל זמיר</p>
+      <p class="artist-card-years">1925–1962</p>
+    </a>
+    <a href="artists/ע׳-הלל/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/ע׳-הלל.jpg" alt="ע׳ הלל" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">ע׳ הלל</p>
+      <p class="artist-card-years">1926–1990</p>
+    </a>
+    <a href="artists/פסטיבל-הזמר-בסגנון-עדות-המזרח/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/_placeholder.svg" alt="פסטיבל הזמר בסגנון עדות המזרח" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">פסטיבל הזמר בסגנון עדות המזרח</p>
+    </a>
+    <a href="artists/פסטיבל-הזמר-החסידי/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/_placeholder.svg" alt="פסטיבל הזמר החסידי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">פסטיבל הזמר החסידי</p>
+    </a>
+    <a href="artists/פסטיבל-הזמר-והפזמון/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/_placeholder.svg" alt="פסטיבל הזמר והפזמון" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">פסטיבל הזמר והפזמון</p>
+    </a>
+    <a href="artists/פסטיבל-שירי-ילדים/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/_placeholder.svg" alt="פסטיבל שירי ילדים" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">פסטיבל שירי ילדים</p>
+    </a>
+    <a href="artists/צביקה-פיק/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/צביקה-פיק.jpg" alt="צביקה פיק" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">צביקה פיק</p>
+      <p class="artist-card-years">1949–2022</p>
+    </a>
+    <a href="artists/צרויה-להב/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/צרויה-להב.jpg" alt="צרויה להב" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">צרויה להב</p>
+      <p class="artist-card-years">1951–2026</p>
+    </a>
+    <a href="artists/קובי-אוז/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/קובי-אוז.jpg" alt="קובי אוז" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">קובי אוז</p>
+      <p class="artist-card-years">1969</p>
+    </a>
+    <a href="artists/קובי-אשרת/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/קובי-אשרת.jpg" alt="קובי אשרת" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">קובי אשרת</p>
+      <p class="artist-card-years">1944</p>
+    </a>
+    <a href="artists/קובי-לוריא/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/קובי-לוריא.jpg" alt="קובי לוריא" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">קובי לוריא</p>
+      <p class="artist-card-years">1949</p>
+    </a>
+    <a href="artists/קרן-פלס/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/_placeholder.svg" alt="קרן פלס" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">קרן פלס</p>
+      <p class="artist-card-years">1979</p>
+    </a>
+    <a href="artists/רוני-וייס/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/רוני-וייס.jpg" alt="רוני וייס" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">רוני וייס</p>
+      <p class="artist-card-years">1953</p>
+    </a>
+    <a href="artists/רוני-סומק/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/רוני-סומק.jpg" alt="רוני סומק" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">רוני סומק</p>
+      <p class="artist-card-years">1951</p>
+    </a>
+    <a href="artists/רחל-(המשוררת)-בלובשטיין-סלע/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/רחל-(המשוררת)-בלובשטיין-סלע.jpg" alt="רחל (המשוררת) בלובשטיין סלע" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">רחל (המשוררת) בלובשטיין סלע</p>
+      <p class="artist-card-years">1890–1931</p>
+    </a>
+    <a href="artists/רחל-שפירא/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/רחל-שפירא.jpg" alt="רחל שפירא" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">רחל שפירא</p>
+      <p class="artist-card-years">1945</p>
+    </a>
+    <a href="artists/ריטה/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/ריטה.jpg" alt="ריטה" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">ריטה</p>
+      <p class="artist-card-years">1962</p>
+    </a>
+    <a href="artists/רמי-קליינשטיין/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/_placeholder.svg" alt="רמי קליינשטיין" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">רמי קליינשטיין</p>
+      <p class="artist-card-years">1962</p>
+    </a>
+    <a href="artists/רפאל-אליעז/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/רפאל-אליעז.jpg" alt="רפאל אליעז" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">רפאל אליעז</p>
+      <p class="artist-card-years">1905–1974</p>
+    </a>
+    <a href="artists/רפאל-קלצ׳קין/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/רפאל-קלצ׳קין.jpg" alt="רפאל קלצ׳קין" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">רפאל קלצ׳קין</p>
+      <p class="artist-card-years">1907–1987</p>
+    </a>
+    <a href="artists/רפי-בן-משה/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/רפי-בן-משה.jpg" alt="רפי בן משה" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">רפי בן משה</p>
+      <p class="artist-card-years">1928–2020</p>
+    </a>
+    <a href="artists/שאול-טשרניחובסקי/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/שאול-טשרניחובסקי.jpg" alt="שאול טשרניחובסקי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">שאול טשרניחובסקי</p>
+      <p class="artist-card-years">1875–1943</p>
+    </a>
+    <a href="artists/שושנה-דמארי/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/שושנה-דמארי.jpg" alt="שושנה דמארי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">שושנה דמארי</p>
+      <p class="artist-card-years">1923–2006</p>
+    </a>
+    <a href="artists/שייקה-פייקוב/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/שייקה-פייקוב.jpg" alt="שייקה פייקוב" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">שייקה פייקוב</p>
+      <p class="artist-card-years">1937–2025</p>
+    </a>
+    <a href="artists/שלום-חנוך/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/שלום-חנוך.jpg" alt="שלום חנוך" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">שלום חנוך</p>
+      <p class="artist-card-years">1946</p>
+    </a>
+    <a href="artists/שלמה-ארצי/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/שלמה-ארצי.jpg" alt="שלמה ארצי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">שלמה ארצי</p>
+      <p class="artist-card-years">1949</p>
+    </a>
+    <a href="artists/שלמה-גרוניך/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/שלמה-גרוניך.jpg" alt="שלמה גרוניך" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">שלמה גרוניך</p>
+      <p class="artist-card-years">1949</p>
+    </a>
+    <a href="artists/שמעון-בוסקילה/" class="artist-card" data-grove="composers">
+      <div class="artist-card-photo"><img src="artists/photos/שמעון-בוסקילה.jpg" alt="שמעון בוסקילה" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המלחינים</p>
+      <p class="artist-card-name">שמעון בוסקילה</p>
+      <p class="artist-card-years">1966</p>
+    </a>
+    <a href="artists/שמרית-אור/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/שמרית-אור.jpg" alt="שמרית אור" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">שמרית אור</p>
+      <p class="artist-card-years">1945</p>
+    </a>
+    <a href="artists/שרה-לוי-תנאי/" class="artist-card" data-grove="israel">
+      <div class="artist-card-photo"><img src="artists/photos/_placeholder.svg" alt="שרה לוי תנאי" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת ישראל</p>
+      <p class="artist-card-name">שרה לוי תנאי</p>
+      <p class="artist-card-years">1910–2005</p>
+    </a>
+    <a href="artists/תלמה-אליגון-רוז/" class="artist-card" data-grove="poets-composers">
+      <div class="artist-card-photo"><img src="artists/photos/תלמה-אליגון-רוז.jpg" alt="תלמה אליגון-רוז" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים והמלחינים</p>
+      <p class="artist-card-name">תלמה אליגון-רוז</p>
+      <p class="artist-card-years">1944</p>
+    </a>
+    <a href="artists/תרצה-אתר/" class="artist-card" data-grove="poets">
+      <div class="artist-card-photo"><img src="artists/photos/תרצה-אתר.jpg" alt="תרצה אתר" loading="lazy" onerror="this.onerror=null;this.src='artists/photos/_placeholder.svg'"></div>
+      <p class="artist-card-grove">חורשת המשוררים</p>
+      <p class="artist-card-name">תרצה אתר</p>
+      <p class="artist-card-years">1941–1977</p>
+    </a>
+  </div>
+  <p class="dir-empty" id="empty" style="display:none;">אין יוצרים בחורשה זו עדיין.</p>
+</div>
+<footer class="page-footer">
+  <a href="index.html"><img src="media/logo.avif" alt="יער השירים">יער השירים</a>
+</footer>
+<script>
+const navEl=document.getElementById('nav');
+window.addEventListener('scroll',()=>navEl.classList.toggle('scrolled',window.scrollY>40),{passive:true});
+const btn=document.getElementById('navHamburger'),menu=document.getElementById('mobile-menu'),backdrop=document.getElementById('mobile-menu-backdrop');
+function closeMenu(){btn.classList.remove('open');btn.setAttribute('aria-expanded','false');menu.classList.remove('open');backdrop.classList.remove('open');document.body.style.overflow='';}
+btn.addEventListener('click',function(){const o=btn.classList.contains('open');if(o){closeMenu();}else{btn.classList.add('open');btn.setAttribute('aria-expanded','true');menu.classList.add('open');backdrop.classList.add('open');document.body.style.overflow='hidden';}});
+backdrop.addEventListener('click',closeMenu);
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+</script>
+<script>
+const tabs=document.querySelectorAll('.grove-tab');
+const cards=Array.from(document.querySelectorAll('.artist-card'));
+const empty=document.getElementById('empty');
+function applyGrove(g){
+  tabs.forEach(t=>t.classList.toggle('active',t.dataset.grove===g));
+  let shown=0;
+  cards.forEach(c=>{const ok=(g==='all'||c.dataset.grove===g);c.style.display=ok?'':'none';if(ok)shown++;});
+  empty.style.display=shown?'none':'block';
+}
+tabs.forEach(t=>t.addEventListener('click',e=>{e.preventDefault();applyGrove(t.dataset.grove);history.replaceState(null,'',t.dataset.grove==='all'?location.pathname:'#'+t.dataset.grove);}));
+const h=location.hash.replace('#','');
+if(h&&document.querySelector('.grove-tab[data-grove="'+h+'"]'))applyGrove(h);
+</script>
+<script>
+function filterArtists(q) {
+  q = q.trim();
+  const all = document.querySelectorAll('.artist-card');
+  const empty = document.getElementById('empty');
+  let shown = 0;
+  if (!q) {
+    // restore grove filter
+    const active = document.querySelector('.grove-tab.active');
+    applyGrove(active ? active.dataset.grove : 'all');
+    document.getElementById('artist-search').value = '';
+    return;
+  }
+  const qn = q.toLowerCase();
+  // reset tabs
+  document.querySelectorAll('.grove-tab').forEach(t => t.classList.remove('active'));
+  all.forEach(c => {
+    const name = c.querySelector('.artist-card-name').textContent.toLowerCase();
+    const ok = name.includes(qn);
+    c.style.display = ok ? '' : 'none';
+    if (ok) shown++;
+  });
+  if (empty) empty.style.display = shown ? 'none' : 'block';
+}
+document.getElementById('artist-search').addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') { this.value = ''; filterArtists(''); }
+});
+</script>
+<script src="media/lang.js" defer></script>
+</body>
+</html>

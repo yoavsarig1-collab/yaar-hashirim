@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>יער השירים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;700;900&family=Heebo:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --cream:      #faf6ef;
+  --cream-warm: #f3ede0;
+  --forest:     #1e4d2b;
+  --forest-mid: #2a6038;
+  --bark:       #2a1a0a;
+  --amber:      #c47c2b;
+  --sage-mist:  #c8d6bc;
+  --sage:       #4a7c59;
+  --gold:       #d4a84b;
+  --ink:        #1a1209;
+  --line:       rgba(42,26,10,.1);
+
+  --font-he-d: 'Frank Ruhl Libre', serif;
+  --font-he-b: 'Heebo', sans-serif;
+  --font-en-d: 'Cormorant Garamond', serif;
+  --font-en-b: 'Manrope', sans-serif;
+
+  --r-pill: 9999px;
+  --r-card: 16px;
+  --sp: 5rem;
+  --wrap: 1260px;
+}
+
+/* ── RESET ───────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--bark);
+  font-family: var(--font-he-b);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+.en{display:none!important;}.he{display:inline;}body.lang-en { font-family: var(--font-en-b); }
+img { display: block; max-width: 100%; }
+
+/* ── BILINGUAL SHOW/HIDE ─────────────────────────────────── */
+.he { display: block; }
+.en { display: none !important; }
+body.lang-en .he { display: none !important; }
+body.lang-en .en { display: block !important; }
+span.he { display: inline; }
+span.en { display: none !important; }
+body.lang-en span.he { display: none !important; }
+body.lang-en span.en { display: inline !important; }
+a.he { display: inline-flex; }
+a.en { display: none !important; }
+body.lang-en a.he { display: none !important; }
+body.lang-en a.en { display: inline-flex !important; }
+
+/* ── LAYOUT ──────────────────────────────────────────────── */
+.container { max-width: var(--wrap); margin: 0 auto; padding: 0 48px; }
+.section-pad { padding: var(--sp) 0; }
+
+/* ── TYPE ────────────────────────────────────────────────── */
+h1, h2, h3, h4 { font-family: var(--font-he-d); line-height: 1.15; }
+body.lang-en h1,
+body.lang-en h2,
+body.lang-en h3,
+body.lang-en h4 { font-family: var(--font-en-d); }
+
+.chapter {
+  font-family: var(--font-he-b);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--sage);
+  display: block;
+}
+body.lang-en .chapter { font-family: var(--font-en-b); letter-spacing: .15em; }
+
+.pull-quote {
+  font-family: var(--font-he-d);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.3;
+  color: var(--forest);
+}
+body.lang-en .pull-quote { font-family: var(--font-en-d); font-style: italic; }
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .72rem 1.7rem;
+  border-radius: var(--r-pill);
+  font-size: .93rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform .18s, background .18s, color .18s;
+  white-space: nowrap;
+  font-family: inherit;
+}
+.btn-forest  { background: var(--forest); color: var(--cream); }
+.btn-forest:hover { background: var(--forest-mid); transform: translateY(-1px); }
+.btn-outline  { background: transparent; color: var(--forest); border: 1.5px solid var(--forest); }
+.btn-outline:hover { background: var(--forest); color: var(--cream); }
+.btn-ghost   { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.45); }
+.btn-ghost:hover { background: rgba(255,255,255,.12); }
+.btn-sm { padding: .5rem 1.15rem; font-size: .83rem; }
+
+/* ── NAV ─────────────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  padding: 0 48px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background .35s, box-shadow .35s;
+}
+nav.scrolled {
+  background: rgba(250,246,239,.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 2px 30px rgba(42,26,10,.06);
+}
+.nav-logo img {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  transition: filter .35s;
+}
+nav.scrolled .nav-logo img { filter: brightness(0); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  color: rgba(250,246,239,.7);
+  text-decoration: none;
+  transition: color .2s;
+}
+nav.scrolled .nav-links a { color: rgba(42,26,10,.6); }
+.nav-links a:hover { color: #a0d3a6 !important; }
+
+/* ── NAV DROPDOWN ── */
+.nav-has-dropdown { position: relative; }
+.nav-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: var(--cream);
+  border: 1px solid rgba(42,26,10,.1);
+  border-radius: 12px;
+  padding: 8px 0;
+  min-width: 210px;
+  box-shadow: 0 12px 40px rgba(42,26,10,.14);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity .18s, transform .18s;
+  z-index: 300;
+}
+.nav-has-dropdown:hover .nav-dropdown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.nav-dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--bark) !important;
+  text-decoration: none;
+  transition: background .14s;
+  white-space: nowrap;
+}
+.nav-dropdown a:hover { background: rgba(30,77,43,.06); color: var(--forest) !important; }
+.nav-dropdown .dd-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--sage);
+  flex-shrink: 0;
+  opacity: .7;
+}
+.nav-dropdown .dd-sep {
+  height: 1px; background: var(--line);
+  margin: 6px 0;
+}
+.nav-dropdown .dd-all {
+  font-weight: 700;
+  color: var(--forest) !important;
+}
+.nav-dropdown .dd-all .dd-dot { background: var(--forest); opacity: 1; }
+
+.nav-right { display: flex; align-items: center; gap: 14px; }
+
+/* Single HE|EN pill toggle */
+.lang-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,.12);
+  border: 1.5px solid rgba(255,255,255,.3);
+  border-radius: var(--r-pill);
+  padding: .3rem .85rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .2s;
+}
+nav.scrolled .lang-pill {
+  background: transparent;
+  border-color: rgba(30,77,43,.22);
+}
+.lp-he {
+  font-size: .78rem;
+  font-weight: 700;
+  color: #fff;
+  transition: color .2s, font-weight .2s;
+}
+.lp-sep { font-size: .72rem; color: rgba(255,255,255,.35); transition: color .2s; }
+.lp-en  {
+  font-size: .78rem;
+  font-weight: 400;
+  color: rgba(255,255,255,.45);
+  transition: color .2s, font-weight .2s;
+}
+nav.scrolled .lp-he  { color: var(--forest); }
+nav.scrolled .lp-sep { color: rgba(30,77,43,.25); }
+nav.scrolled .lp-en  { color: rgba(30,77,43,.4); }
+
+/* In EN mode — flip which label is bold */
+body.lang-en .lp-he  { font-weight: 400; color: rgba(255,255,255,.45); }
+body.lang-en .lp-en  { font-weight: 700; color: #fff; }
+body.lang-en nav.scrolled .lp-he { font-weight: 400; color: rgba(30,77,43,.4); }
+body.lang-en nav.scrolled .lp-en { font-weight: 700; color: var(--forest); }
+
+.nav-cta {
+  background: var(--forest);
+  color: #fff;
+  padding: 10px 26px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+.nav-cta:hover { background: var(--forest-mid); transform: scale(1.04); }
+
+/* ── HAMBURGER ───────────────────────────────────────────── */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px; height: 44px;
+  background: none; border: none;
+  cursor: pointer; padding: 0;
+}
+.nav-hamburger span {
+  display: block; width: 22px; height: 1.5px;
+  background: #fff;
+  transition: transform .25s ease, opacity .25s ease;
+  transform-origin: center;
+}
+nav.scrolled .nav-hamburger span { background: var(--bark); }
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ── MOBILE MENU ─────────────────────────────────────────── */
+/* ── English mode: hamburger drawer from left ── */
+body.lang-en #mobile-menu {
+  right: auto;
+  left: 0;
+  transform: translateX(-100%);
+}
+body.lang-en #mobile-menu.open {
+  transform: translateX(0);
+}
+
+/* ── Mobile menu backdrop ── */
+#mobile-menu-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 198;
+  background: rgba(0,0,0,.38);
+  transition: opacity .28s ease;
+}
+#mobile-menu-backdrop.open { display: block; }
+
+#mobile-menu {
+  position: fixed;
+  top: 0; bottom: 0;
+  right: 0;
+  width: min(300px, 82vw);
+  z-index: 199;
+  background: var(--cream);
+  padding: 88px 28px 3rem;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform .32s cubic-bezier(.4,0,.2,1);
+  box-shadow: -6px 0 40px rgba(42,26,10,.13);
+  pointer-events: none;
+}
+#mobile-menu.open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+.mobile-nav-links { list-style: none; }
+.mobile-nav-links li { border-bottom: 1px solid var(--line); }
+
+/* Language control for mobile menu links */
+.mobile-nav-links a.he,
+.mobile-menu-cta.he { display: block; }
+.mobile-nav-links a.en,
+.mobile-menu-cta.en { display: none; }
+body.lang-en .mobile-nav-links a.he,
+body.lang-en .mobile-menu-cta.he { display: none; }
+body.lang-en .mobile-nav-links a.en,
+body.lang-en .mobile-menu-cta.en { display: block; }
+
+.mobile-nav-links a {
+  font-family: var(--font-he-d);
+  font-size: 1.75rem; font-weight: 700;
+  color: var(--forest);
+  padding: .8rem 0;
+  text-decoration: none;
+  transition: color .2s;
+}
+body.lang-en .mobile-nav-links a { font-family: var(--font-en-d); font-style: italic; }
+.mobile-nav-links a:hover { color: var(--amber); }
+.mobile-menu-cta {
+  margin-top: 2rem; text-align: center;
+  background: var(--forest); color: #fff;
+  padding: 14px 24px; border-radius: var(--r-pill);
+  font-size: 1rem; font-weight: 700; text-decoration: none;
+  transition: background .2s;
+}
+.mobile-menu-cta:hover { background: var(--forest-mid); }
+
+/* ── GROVE ARROW EN FIX ──────────────────────────────────── */
+body.lang-en .grove-arrow { transform: scaleX(-1); }
+
+/* ── DONATE EMAIL ────────────────────────────────────────── */
+.donate-contact-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 1.5rem; flex-wrap: wrap; margin-top: .5rem;
+}
+.donate-email {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(160,211,166,.1);
+  border: 1px solid rgba(160,211,166,.28);
+  border-radius: var(--r-pill);
+  padding: 18px 44px;
+  text-decoration: none;
+  transition: background .22s, border-color .22s;
+  color: rgba(160,211,166,.7); font-size: .82rem;
+  font-weight: 600; letter-spacing: .05em;
+}
+.donate-email:hover { background: rgba(160,211,166,.18); border-color: rgba(160,211,166,.55); color: #fff; }
+
+/* ── HERO ────────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('media/donate-bg.jpg');
+  background-size: cover;
+  background-position: center 40%;
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top,
+    rgba(10,25,10,.92) 0%,
+    rgba(10,25,10,.4)  50%,
+    rgba(10,25,10,.1)  100%);
+}
+.hero-text {
+  position: relative; z-index: 10;
+  width: 100%;
+  padding: 0 48px 80px;
+}
+.hero-chapter {
+  font-family: var(--font-he-b);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: rgba(200,230,180,.7);
+  margin-bottom: 22px;
+}
+body.lang-en .hero-chapter { font-family: var(--font-en-b); letter-spacing: .15em; }
+.hero-h1 {
+  font-family: var(--font-he-d);
+  font-size: clamp(5rem, 14vw, 11rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: .92;
+  letter-spacing: -.02em;
+  margin-bottom: 28px;
+}
+body.lang-en .hero-h1 {
+  font-family: var(--font-en-d);
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-style: italic;
+  font-weight: 600;
+}
+.hero-sub {
+  font-family: var(--font-he-d);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+  color: rgba(255,255,255,.62);
+  max-width: 540px;
+  line-height: 1.55;
+  margin-bottom: 44px;
+}
+body.lang-en .hero-sub { font-family: var(--font-en-d); }
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-wave {
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+}
+
+/* ── STATS ───────────────────────────────────────────────── */
+.stats-strip {
+  background: var(--forest);
+  padding: 0;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.stat-cell {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border-inline-end: 1px solid rgba(200,214,188,.15);
+}
+.stat-cell:last-child { border-inline-end: none; }
+.stat-n {
+  display: block;
+  font-family: var(--font-he-d);
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--sage-mist);
+  line-height: 1;
+}
+body.lang-en .stat-n { font-family: var(--font-en-d); }
+.stat-lbl {
+  display: block;
+  font-size: .78rem;
+  color: rgba(200,214,188,.6);
+  margin-top: .3rem;
+  font-weight: 500;
+}
+
+/* ── STORY ───────────────────────────────────────────────── */
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+.story-img-wrap {
+  position: relative;
+}
+.story-img-inner {
+  border-radius: 4rem 2rem 4rem 2rem;
+  overflow: hidden;
+}
+.story-img-inner img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  display: block;
+}
+.story-stat-card {
+  position: absolute;
+  bottom: -24px;
+  inset-inline-end: -20px;
+  background: var(--cream);
+  border-radius: 2rem;
+  padding: 22px 28px;
+  box-shadow: 0 20px 50px rgba(13,46,18,.13);
+}
+.story-stat-n {
+  font-family: var(--font-he-d);
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--forest);
+  line-height: 1;
+}
+body.lang-en .story-stat-n { font-family: var(--font-en-d); }
+.story-stat-lbl {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--sage);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.story-text { padding-top: 40px; }
+.story-text p {
+  font-size: .98rem;
+  line-height: 1.85;
+  color: #5a4a3a;
+  margin-bottom: 18px;
+}
+.story-mini-stats {
+  display: flex;
+  gap: 36px;
+  margin: 28px 0;
+  padding: 24px 0;
+  border-top: 1px solid rgba(74,124,89,.2);
+  border-bottom: 1px solid rgba(74,124,89,.2);
+}
+.story-mini-n {
+  font-family: var(--font-he-d);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1;
+}
+body.lang-en .story-mini-n { font-family: var(--font-en-d); }
+.story-mini-lbl {
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  color: var(--sage);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.story-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--forest);
+  text-decoration: none;
+  font-size: .9rem;
+  letter-spacing: .05em;
+}
+
+/* ── MAP ─────────────────────────────────────────────────── */
+.map-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+  align-items: start;
+}
+.map-svg-wrap {
+  background: #e6e0d3;
+  border-radius: var(--r-card);
+  overflow: hidden;
+}
+#forest-map { width: 100%; display: block; }
+.grove-zone {
+  cursor: pointer;
+  transition: opacity .2s, filter .2s;
+  opacity: .82;
+}
+.grove-zone:hover { opacity: 1; filter: brightness(1.07); }
+.grove-zone.active { opacity: 1; filter: brightness(1.1); }
+.grove-zone.dimmed { opacity: .35; }
+.trail { fill: none; stroke: rgba(250,246,239,.5); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.map-lbl {
+  font-family: var(--font-he-d);
+  font-size: 9px;
+  font-weight: 700;
+  fill: rgba(250,246,239,.9);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.map-panel {
+  background: var(--cream);
+  border-radius: var(--r-card);
+  border: 1px solid var(--line);
+  padding: 1.75rem;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+.panel-hint {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--sage);
+  gap: .75rem;
+}
+.panel-hint-icon { font-size: 2.2rem; opacity: .35; font-family: var(--font-he-d); }
+.panel-hint-txt  { font-size: .85rem; line-height: 1.6; max-width: 200px; color: rgba(74,124,89,.7); }
+.panel-info { display: none; flex-direction: column; gap: .85rem; }
+.panel-info.show { display: flex; }
+.panel-color { width: 100%; height: 4px; border-radius: 2px; margin-bottom: .1rem; }
+.panel-tag {
+  font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--amber);
+}
+.panel-title {
+  font-family: var(--font-he-d);
+  font-size: 1.5rem; font-weight: 700; color: var(--forest); line-height: 1.2;
+}
+body.lang-en .panel-title { font-family: var(--font-en-d); font-style: italic; }
+.panel-desc { font-size: .9rem; line-height: 1.7; color: var(--bark); flex: 1; }
+.panel-trees {
+  font-size: .8rem; color: var(--sage);
+  border-top: 1px solid var(--line); padding-top: .8rem;
+}
+.panel-cta { align-self: flex-start; margin-top: .2rem; }
+
+/* ── GROVE SECTION TABS ── */
+.groves-tab-bar {
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-bottom: 2px solid rgba(30,77,43,.15);
+  margin-bottom: 36px;
+}
+.groves-tab-bar::-webkit-scrollbar { display: none; }
+.gsec-tab {
+  flex-shrink: 0;
+  padding: 13px 18px;
+  font-size: .85rem;
+  font-weight: 700;
+  color: rgba(30,77,43,.4);
+  background: none;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--font-he-b);
+  transition: color .15s, border-color .15s;
+}
+.gsec-tab.active { color: var(--forest); border-bottom-color: var(--forest); }
+.gsec-tab:hover:not(.active) { color: rgba(30,77,43,.7); }
+.gsec-panel { display: none; }
+.gsec-panel.active { display: block; }
+
+/* ── GROVE ARTIST MINI-GRID ── */
+.gam-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 20px 10px;
+}
+.gam-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  gap: 7px;
+}
+.gam-card img {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(30,77,43,.18);
+  box-shadow: 0 2px 10px rgba(0,0,0,.1);
+  transition: transform .2s, box-shadow .2s;
+}
+.gam-card:hover img { transform: scale(1.07); box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+.gam-card span {
+  font-family: var(--font-he-d);
+  font-size: .8rem;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.2;
+}
+.gsec-coming {
+  padding: 48px 0;
+  text-align: center;
+  font-size: .9rem;
+  color: rgba(30,77,43,.35);
+  font-style: italic;
+  font-family: var(--font-he-d);
+}
+
+/* ── GROVES ──────────────────────────────────────────────── */
+.groves-bento {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16px;
+}
+.grove-card {
+  aspect-ratio: 3/4;
+  grid-column: span 2;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  position: relative;
+  text-decoration: none;
+}
+.grove-card:nth-child(4) { grid-column: 2 / span 2; }
+.grove-card:nth-child(5) { grid-column: 4 / span 2; }
+.grove-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1);
+  will-change: transform;
+  transition: transform 11s ease-in-out;
+}
+
+/* Ken Burns — each card drifts a different direction */
+.grove-card:nth-child(1):hover .grove-card-img { transform: scale(1.08) translateX(-2%); }
+.grove-card:nth-child(2):hover .grove-card-img { transform: scale(1.08) translateY(-2%); }
+.grove-card:nth-child(3):hover .grove-card-img { transform: scale(1.08) translateX(2%); }
+.grove-card:nth-child(4):hover .grove-card-img { transform: scale(1.08) translate(1.5%, -1.5%); }
+.grove-card:nth-child(5):hover .grove-card-img { transform: scale(1.08) translateY(2%); }
+.grove-card-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+  pointer-events: none;
+}
+.grove-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(5,20,8,.88) 0%, transparent 55%);
+}
+.grove-card-body {
+  position: absolute;
+  bottom: 0; inset-inline-start: 0;
+  padding: 32px 36px;
+  color: #fff;
+}
+.grove-card-ch {
+  font-size: 9px; font-weight: 700; letter-spacing: .25em;
+  text-transform: uppercase; margin-bottom: 8px; opacity: .65;
+}
+.grove-card-title {
+  font-family: var(--font-he-d);
+  font-size: 2rem; font-weight: 700; line-height: 1.1;
+}
+body.lang-en .grove-card-title { font-family: var(--font-en-d); font-style: italic; }
+.grove-card-desc {
+  font-family: var(--font-he-d);
+  font-style: italic;
+  font-size: .95rem;
+  color: rgba(255,255,255,.65);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+body.lang-en .grove-card-desc { font-family: var(--font-en-d); }
+.grove-arrow {
+  position: absolute;
+  bottom: 32px;
+  inset-inline-end: 36px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.22);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1rem;
+  transition: background .22s, transform .22s;
+}
+.grove-card:hover .grove-arrow {
+  background: rgba(255,255,255,.26);
+  transform: translateX(-3px);
+}
+
+/* ── SONGS ───────────────────────────────────────────────── */
+.song-section {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.song-bg {
+  position: absolute; inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.lyric-card {
+  padding: 44px 40px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 2.5rem;
+}
+.lyric-line {
+  font-family: var(--font-he-d);
+  font-size: 1.2rem;
+  line-height: 1.9;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.lyric-line:last-child { border-bottom: none; }
+body.lang-en .lyric-line { font-family: var(--font-en-d); font-style: italic; }
+
+/* ── CEREMONY ────────────────────────────────────────────── */
+.ceremony-img {
+  border-radius: 2.5rem;
+  overflow: hidden;
+  height: 400px;
+}
+.ceremony-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: brightness(.88);
+}
+.ceremony-date {
+  position: absolute;
+  bottom: 24px; inset-inline-start: 28px;
+}
+
+/* ── DRONE ───────────────────────────────────────────────── */
+.drone-main-wrap {
+  position: relative;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  margin-bottom: 1.1rem;
+}
+.drone-main-wrap video,
+.drone-main-wrap img.drone-poster {
+  width: 100%;
+  aspect-ratio: 16/7;
+  object-fit: cover;
+  display: block;
+}
+.drone-play-overlay {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.drone-play-ring {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: rgba(250,246,239,.14);
+  border: 2px solid rgba(250,246,239,.45);
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+  transition: all .2s;
+}
+.drone-main-wrap:hover .drone-play-ring {
+  background: rgba(250,246,239,.25);
+  border-color: var(--cream);
+  transform: scale(1.08);
+}
+.play-tri {
+  width: 0; height: 0;
+  border-style: solid;
+  border-width: 11px 0 11px 20px;
+  border-color: transparent transparent transparent #fff;
+  margin-inline-start: 4px;
+}
+.drone-cap {
+  position: absolute;
+  bottom: .85rem; inset-inline-start: 1rem;
+  color: rgba(250,246,239,.75); font-size: .78rem; font-weight: 500;
+}
+.drone-stills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+}
+.drone-still {
+  border-radius: var(--r-card);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  position: relative;
+}
+.drone-still img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .35s ease;
+}
+.drone-still:hover img { transform: scale(1.05); }
+.drone-still-cap {
+  position: absolute; bottom: 0;
+  inset-inline-start: 0; inset-inline-end: 0;
+  padding: 2.5rem 1rem .7rem;
+  background: linear-gradient(to top, rgba(10,18,8,.65), transparent);
+  color: rgba(250,246,239,.8); font-size: .78rem; font-weight: 500;
+}
+
+/* ── VISIT ───────────────────────────────────────────────── */
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.info-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.info-card {
+  background: #fff;
+  border-radius: 2rem;
+  padding: 28px 24px;
+  border: 1px solid rgba(42,26,10,.07);
+}
+.info-card-bar {
+  width: 22px; height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+.info-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 10px;
+}
+.info-card p {
+  font-family: var(--font-he-d);
+  font-size: .95rem;
+  color: #7a5230;
+  line-height: 1.95;
+}
+body.lang-en .info-card p { font-family: var(--font-en-d); }
+.info-card a { color: var(--forest); font-weight: 600; text-decoration: none; }
+
+.shirata-card {
+  background: var(--forest);
+  border-radius: 2rem;
+  overflow: hidden;
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.shirata-card img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: .35;
+}
+.shirata-content {
+  position: relative; z-index: 2;
+  padding: 40px 40px 44px;
+}
+.shirata-tag {
+  font-size: 9px; font-weight: 700; letter-spacing: .28em;
+  text-transform: uppercase; color: rgba(212,168,75,.65); margin-bottom: 14px;
+}
+.shirata-title {
+  font-family: var(--font-he-d);
+  font-size: 2.5rem; font-weight: 900; color: #fff; line-height: 1; margin-bottom: 14px;
+}
+body.lang-en .shirata-title { font-family: var(--font-en-d); font-style: italic; font-size: 2rem; }
+.shirata-desc {
+  font-family: var(--font-he-d);
+  font-style: italic;
+  font-size: 1.1rem; color: rgba(255,255,255,.62); line-height: 1.6; max-width: 300px;
+}
+body.lang-en .shirata-desc { font-family: var(--font-en-d); }
+
+/* Tours row */
+.tours-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+.tour-card {
+  background: #fff;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  transition: transform .22s;
+}
+.tour-card:hover { transform: translateY(-3px); }
+.tour-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.tour-body { padding: 1.25rem 1.35rem; }
+.tour-badge {
+  display: inline-block;
+  padding: .22rem .7rem;
+  border-radius: var(--r-pill);
+  font-size: .7rem; font-weight: 700;
+  background: rgba(74,124,89,.12); color: var(--sage);
+  margin-bottom: .6rem;
+}
+.tour-badge.en-group { background: rgba(196,124,43,.12); color: var(--amber); }
+.tour-title {
+  font-family: var(--font-he-d);
+  font-size: 1.15rem; font-weight: 700; color: var(--forest); margin-bottom: .4rem;
+}
+body.lang-en .tour-title { font-family: var(--font-en-d); }
+.tour-desc { font-size: .87rem; line-height: 1.65; color: var(--bark); margin-bottom: .85rem; }
+.tour-meta {
+  font-size: .78rem; color: var(--sage);
+  border-top: 1px solid var(--line); padding-top: .65rem;
+  display: flex; gap: 1rem;
+}
+
+/* ── DONATION ────────────────────────────────────────────── */
+#donate {
+  background: var(--forest);
+  padding: 120px 0;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.donate-content { max-width: 800px; margin: 0 auto; }
+.donate-h2 {
+  font-family: var(--font-he-d);
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: .92;
+  letter-spacing: -.02em;
+  margin-bottom: 36px;
+}
+body.lang-en .donate-h2 {
+  font-family: var(--font-en-d);
+  font-style: italic;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+}
+.donate-sub {
+  font-family: var(--font-he-d);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  color: rgba(255,255,255,.72);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+body.lang-en .donate-sub { font-family: var(--font-en-d); }
+.donate-body {
+  font-size: .9rem;
+  color: rgba(255,255,255,.4);
+  line-height: 1.75;
+  margin-bottom: 56px;
+}
+.donate-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(160,211,166,.1);
+  border: 1px solid rgba(160,211,166,.28);
+  border-radius: var(--r-pill);
+  padding: 18px 44px;
+  text-decoration: none;
+  transition: background .22s, border-color .22s;
+}
+.donate-phone:hover {
+  background: rgba(160,211,166,.18);
+  border-color: rgba(160,211,166,.55);
+}
+.donate-phone-n {
+  font-family: var(--font-he-d);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .05em;
+}
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+footer {
+  background: var(--bark);
+  padding: 72px 0 36px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 56px;
+  margin-bottom: 52px;
+}
+.footer-logo img {
+  height: 32px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: .65;
+  margin-bottom: 16px;
+}
+.footer-tagline {
+  font-family: var(--font-he-d);
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(255,255,255,.4);
+  line-height: 1.7;
+  max-width: 300px;
+  margin-bottom: 14px;
+}
+body.lang-en .footer-tagline { font-family: var(--font-en-d); }
+.footer-credit {
+  font-size: .72rem;
+  color: rgba(255,255,255,.22);
+}
+.footer-col-ttl {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.28);
+  margin-bottom: 18px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col a {
+  font-size: .87rem;
+  color: rgba(255,255,255,.45);
+  text-decoration: none;
+  transition: color .2s;
+}
+.footer-col a:hover { color: rgba(255,255,255,.85); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.07);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-copy { font-size: .73rem; color: rgba(255,255,255,.22); }
+.footer-partners {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  opacity: .38;
+  filter: brightness(0) invert(1);
+}
+.footer-partners img { height: 26px; object-fit: contain; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media (max-width: 960px) {
+  .container { padding: 0 24px; }
+  nav { padding: 0 24px; }
+  .story-grid { grid-template-columns: 1fr; gap: 60px; }
+  .story-stat-card { display: none; }
+  .map-layout { grid-template-columns: 1fr; }
+  .groves-bento { grid-template-columns: repeat(4, 1fr); }
+  .grove-card { grid-column: span 2; }
+  .grove-card:nth-child(4) { grid-column: 1 / span 2; }
+  .grove-card:nth-child(5) { grid-column: 3 / span 2; }
+  .visit-grid { grid-template-columns: 1fr; }
+  .tours-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .stat-cell:nth-child(2) { border-inline-end: none; }
+}
+@media (max-width: 640px) {
+  :root { --sp: 3rem; }
+  .hero-h1 { font-size: 4rem; line-height: 1; }
+  .hero-sub { font-size: 1rem; }
+  .hero-ctas .btn { padding: .7rem 1.4rem; font-size: .88rem; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .nav-right .nav-cta { display: none; } /* already removed from HTML, belt+suspenders */
+  .groves-bento { grid-template-columns: repeat(2, 1fr); }
+  .grove-card { grid-column: span 1; }
+  .grove-card:nth-child(4) { grid-column: auto; }
+  .grove-card:nth-child(5) { grid-column: auto; }
+  .tours-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .drone-stills { grid-template-columns: 1fr 1fr; }
+  .info-cards { grid-template-columns: 1fr; }
+
+  /* ── Section padding compression ── */
+  #story  { padding-top: 56px !important; }
+  #visit  { padding-top: 40px !important; padding-bottom: 40px !important; }
+  #songs-strip .container > div:last-child { grid-template-columns: repeat(2,1fr) !important; }
+  #artists { padding-top: 36px !important; padding-bottom: 56px !important; }
+  #donate { padding-top: 72px !important; padding-bottom: 72px !important; }
+
+  /* ── Tour strip → vertical stack ── */
+  #tours-strip { padding: 28px 0; }
+  #tours-strip .container > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  #tours-strip .container > div > div:last-child {
+    align-items: flex-start;
+    min-width: unset;
+    width: 100%;
+  }
+  /* Tour strip CTA — language-aware full-width on mobile */
+  #tours-strip .container > div > div:last-child > a.he,
+  body.lang-en #tours-strip .container > div > div:last-child > a.en {
+    display: block !important;
+    text-align: center;
+    width: 100%;
+  }
+  body.lang-en #tours-strip .container > div > div:last-child > a.he,
+  #tours-strip .container > div > div:last-child > a.en {
+    display: none !important;
+  }
+
+  /* ── Story ── */
+  #story > .container > div:first-child { margin-bottom: 36px !important; }
+  .story-img-inner img { height: 240px !important; }
+  .story-text { padding-top: 0 !important; }
+  .story-grid { gap: 32px; }
+  .pull-quote { font-size: 1.45rem; line-height: 1.55; }
+
+  /* ── Map ── */
+  #yfmap { height: 380px !important; }
+
+  /* ── Visit ── */
+  #visit > .container > div:first-child { margin-bottom: 36px !important; }
+  .info-card { padding: 20px 18px; }
+  .shirata-card { min-height: 280px; }
+  .shirata-content { padding: 28px 28px 32px; }
+
+  /* ── Artists ── */
+  .gam-grid { gap: 16px 6px; }
+  .gam-card img { width: 60px; height: 60px; }
+  .gam-card span { font-size: .7rem; }
+
+  /* ── Donate ── */
+  .donate-body { margin-bottom: 32px !important; }
+  .donate-contact-row { flex-direction: column; gap: 12px; align-items: stretch; }
+  .donate-phone, .donate-email {
+    width: 100%;
+    justify-content: center;
+    padding: 16px 20px;
+    box-sizing: border-box;
+  }
+  .donate-phone-n { font-size: 1.35rem; }
+
+  /* ── Footer ── */
+  footer { padding: 52px 0 28px; }
+}
+
+/* ── SCROLL REVEAL ───────────────────────────────────────── */
+.reveal { transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.up { opacity: 1; transform: translateY(0); }
+
+/* ── SONG PLAY BUTTON & EXPAND ──────────────────────────── */
+.song-play-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--forest);
+  color: var(--cream);
+  border: none;
+  border-radius: 9999px;
+  padding: 11px 22px 11px 14px;
+  font-family: var(--font-he-b);
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .18s;
+}
+.song-play-trigger:hover { background: var(--forest-mid); transform: scale(1.03); }
+.song-play-icon {
+  width: 34px; height: 34px;
+  background: rgba(255,255,255,.18);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1), background .2s;
+}
+.song-play-trigger:hover .song-play-icon { background: rgba(255,255,255,.28); }
+.song-play-trigger.open .song-play-icon {
+  transform: rotate(90deg);
+  background: rgba(255,255,255,.25);
+}
+.song-expand {
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: max-height .65s cubic-bezier(.4,0,.2,1), opacity .4s ease, margin-top .4s ease;
+  margin-top: 0;
+}
+.song-expand.open { max-height: 700px; opacity: 1; margin-top: 18px; }
+.song-expand-inner {
+  background: rgba(30,77,43,.04);
+  border: 1px solid rgba(30,77,43,.12);
+  border-radius: 18px;
+  padding: 26px 24px;
+}
+.song-expand-head { margin-bottom: 18px; }
+.song-expand-title {
+  font-family: var(--font-he-d);
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--forest);
+  margin-bottom: 4px;
+}
+.song-expand-sub {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+.song-lyric {
+  padding: 13px 0;
+  border-top: 1px solid rgba(42,26,10,.07);
+  font-family: var(--font-he-d);
+  font-size: .95rem;
+  line-height: 1.85;
+  color: var(--bark);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.song-lyric.visible { opacity: 1; transform: translateY(0); }
+.song-lyric-last { font-weight: 700; color: var(--forest); }
+.song-lyric-sub { color: rgba(42,26,10,.45); }
+
+/* ── SCROLL-SPY NAV ─────────────────────────────────────── */
+.nav-links a.spy-active { color: #a0d3a6 !important; }
+nav.scrolled .nav-links a.spy-active { color: var(--forest) !important; }
+
+/* ── SECTION PROGRESS DOTS ──────────────────────────────── */
+.section-dots {
+  position: fixed;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.section-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(30,77,43,.2);
+  cursor: pointer;
+  transition: background .25s, transform .25s, height .25s;
+  display: block;
+  text-decoration: none;
+}
+.section-dot:hover { background: rgba(30,77,43,.5); transform: scale(1.4); }
+.section-dot.active { background: var(--forest); transform: scale(1.5); height: 14px; border-radius: 3px; }
+@media (max-width: 720px) { .section-dots { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════════════════ -->
+<nav id="nav">
+  <a href="https://www.yaarhashirim.org" class="nav-logo">
+    <img src="media/logo.avif"
+         alt="יער השירים" id="nav-logo-img">
+  </a>
+  <ul class="nav-links">
+    <li><a href="artists.html"><span class="he">האמנים</span><span class="en">The Artists</span></a></li>
+    <li><a href="songs.html"><span class="he">שירי יער</span><span class="en">Songs</span></a></li>
+    <li><a href="tours.html"><span class="he">סיורים</span><span class="en">Tours</span></a></li>
+    <li><a href="about.html"><span class="he">אודות</span><span class="en">About</span></a></li>
+    <li><a href="mi-anachnu.html"><span class="he">מי אנחנו</span><span class="en">Who We Are</span></a></li>
+    <li><a href="gallery.html"><span class="he">גלריה</span><span class="en">Gallery</span></a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="lang-pill" id="langToggle" aria-label="Switch language">
+      <span class="lp-he">עב</span>
+      <span class="lp-sep">|</span>
+      <span class="lp-en">EN</span>
+    </button>
+    <button class="nav-hamburger" id="navHamburger" aria-label="תפריט" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div id="mobile-menu-backdrop"></div>
+<div id="mobile-menu" role="dialog" aria-modal="true" aria-label="תפריט ניווט">
+  <ul class="mobile-nav-links">
+    <li><a href="artists.html" class="he">האמנים</a><a href="artists.html" class="en">The Artists</a></li>
+    <li><a href="songs.html" class="he">שירי יער</a><a href="songs.html" class="en">Songs</a></li>
+    <li><a href="tours.html" class="he">סיורים</a><a href="tours.html" class="en">Tours</a></li>
+    <li><a href="about.html" class="he">אודות</a><a href="about.html" class="en">About</a></li>
+    <li><a href="mi-anachnu.html" class="he">מי אנחנו</a><a href="mi-anachnu.html" class="en">Who We Are</a></li>
+    <li><a href="gallery.html" class="he">גלריה</a><a href="gallery.html" class="en">Gallery</a></li>
+    <li><a href="contact.html" class="he">צרו קשר</a><a href="contact.html" class="en">Contact</a></li>
+  </ul>
+  <a href="tours.html" class="mobile-menu-cta he">הזמן סיור ←</a>
+  <a href="tours.html" class="mobile-menu-cta en">→ Book a Tour</a>
+</div>
+
+<!-- ══ HERO ══════════════════════════════════════════════════ -->
+<section id="hero" style="background:#0f2a16;">
+  <video class="hero-bg" autoplay muted loop playsinline
+    style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+    <source src="media/forest-drone-compressed.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <!-- top gradient so logo always readable -->
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55) 0%,transparent 22%);pointer-events:none;"></div>
+  <div class="hero-text">
+    <p class="hero-chapter he">פארק הירקון · פתח תקווה</p>
+    <p class="hero-chapter en">Yarkon Park · Petah Tikva</p>
+    <h1 class="hero-h1 he">יער<br/>השירים</h1>
+    <h1 class="hero-h1 en">Forest<br/>of Songs</h1>
+    <p class="hero-sub he">240 עצים מוקדשים ליוצרים ישראליים —<br/>כל שביל שיר, כל עלה זיכרון.</p>
+    <p class="hero-sub en">240 trees dedicated to the creators of Israeli music —<br/>every path a song, every leaf a memory.</p>
+    <div class="hero-ctas">
+      <a href="#visit" class="btn btn-forest he">הזמן סיור ←</a>
+      <a href="#visit" class="btn btn-forest en">Book a Tour →</a>
+      <a href="#donate" class="btn btn-ghost he">הקדש עץ</a>
+      <a href="#donate" class="btn btn-ghost en">Dedicate a Tree</a>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" style="display:block;width:100%;height:80px;">
+      <path d="M0,80 Q360,20 720,50 Q1080,80 1440,30 L1440,80 Z" fill="#faf6ef"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══ TOUR STRIP ══════════════════════════════════════════════ -->
+<section id="tours-strip" style="background:var(--forest);padding:36px 0;">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:32px;">
+      <div style="flex:1;">
+        <p style="font-family:var(--font-he-d);font-size:1.55rem;font-weight:700;color:#fff;line-height:1.2;margin-bottom:6px;" class="he">סיורים מודרכים</p>
+        <p style="font-family:var(--font-en-d);font-size:1.35rem;font-weight:600;color:#fff;line-height:1.2;margin-bottom:6px;font-style:italic;" class="en">Guided Tours</p>
+        <p style="font-size:.88rem;color:rgba(255,255,255,.65);font-family:var(--font-he-b);" class="he">מתנ״סים · בתי ספר · בתי אבות · קבוצות פרטיות</p>
+        <p style="font-size:.88rem;color:rgba(255,255,255,.65);font-family:var(--font-he-b);" class="en">Community centers · Schools · Senior homes · Private groups</p>
+      </div>
+      <div style="display:flex;gap:40px;align-items:center;flex-shrink:0;">
+        <div style="text-align:center;">
+          <p style="font-size:2rem;font-weight:900;color:#a0d3a6;font-family:var(--font-he-d);line-height:1;">3</p>
+          <p style="font-size:.78rem;color:rgba(255,255,255,.6);font-family:var(--font-he-b);"><span class="he">מסלולי סיור</span><span class="en">Tour Routes</span></p>
+        </div>
+        <div style="text-align:center;">
+          <p style="font-size:.95rem;font-weight:700;color:#a0d3a6;font-family:var(--font-he-b);line-height:1.3;"><span class="he">עב׳ / אנג׳</span><span class="en">Heb / Eng</span></p>
+          <p style="font-size:.72rem;color:rgba(255,255,255,.55);font-family:var(--font-he-b);margin-top:3px;"><span class="he">שפות הסיור</span><span class="en">Tour languages</span></p>
+        </div>
+      </div>
+      <div style="flex-shrink:0;">
+        <a href="tours.html" style="background:#a0d3a6;color:var(--forest);font-family:var(--font-he-b);font-size:.9rem;font-weight:700;padding:12px 28px;border-radius:9999px;text-decoration:none;white-space:nowrap;" class="he">לדף הסיורים ←</a>
+        <a href="tours.html" style="background:#a0d3a6;color:var(--forest);font-family:var(--font-he-b);font-size:.9rem;font-weight:700;padding:12px 28px;border-radius:9999px;text-decoration:none;white-space:nowrap;" class="en">→ Tour Info</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS ══════════════════════════════════════════════════ -->
+
+<!-- ══ STORY ══════════════════════════════════════════════════ -->
+<section id="story" style="background:var(--cream);padding:100px 0 0;">
+  <div class="container">
+    <div class="reveal" style="max-width:900px;margin:0 auto 80px;text-align:center;">
+      <p class="pull-quote he">"כל עץ ביער נושא שם של יוצר — וקולו ממשיך לחיות בין הענפים."</p>
+      <p class="pull-quote en">"Every tree in the forest carries a creator's name — and their voice lives on among the branches."</p>
+    </div>
+    <div class="story-grid reveal">
+      <div class="story-img-wrap">
+        <div class="story-img-inner">
+          <img src="media/sign-poster.jpg" alt="שלט יער השירים" style="width:100%;height:100%;object-fit:cover;display:block;">
+        </div>
+        <div class="story-stat-card">
+          <p class="story-stat-n">240</p>
+          <p class="story-stat-lbl he">עצים מוקדשים</p>
+          <p class="story-stat-lbl en">Dedicated Trees</p>
+        </div>
+      </div>
+      <div class="story-text">
+        <h2 class="he" style="font-family:var(--font-he-d);font-size:clamp(2.2rem,4vw,3rem);font-weight:700;color:var(--forest);line-height:1.2;margin-bottom:24px;">יער השירים של המוסיקה הישראלית</h2>
+        <h2 class="en" style="font-family:var(--font-en-d);font-size:clamp(2rem,3.5vw,2.8rem);font-weight:600;color:var(--forest);line-height:1.2;margin-bottom:24px;font-style:italic;">The Forest of Israeli Song</h2>
+        <p class="he">יער השירים הוא פרויקט ייחודי ומקורי אשר יכלול 240 עצים, המוקדשים ליוצרים ישראליים, שבאמצעות שילוט יציגו למבקרים את אותם היוצרים, ויפנו את המבקרים אל העמודים המתאימים באתר האינטרנט של יער השירים.</p>
+        <p class="en">The Forest of Songs is a unique and original project — 240 trees, each dedicated to an Israeli music creator, bearing plaques that present visitors with information about the artist and their songs.</p>
+        <p class="he" style="margin-top:16px;">יער השירים נחנך לצד בריכת החורף של פארק הירקון בפתח תקווה — מיזם מרתק המהווה חלק מהפארק המטרופוליני הגדול של הירקון, שישתרע על לא פחות מ-10 אלף דונם.</p>
+        <p class="en" style="margin-top:16px;">The forest was inaugurated alongside the Yarkon winter pool in Petah Tikva — a remarkable project forming part of the great Yarkon Metropolitan Park, spanning over 10,000 dunams.</p>
+
+        <!-- כפתור Play + לירקות מתפרשות -->
+        <div id="songs" style="margin-top:28px;">
+          <button class="song-play-trigger" id="songPlayBtn" onclick="toggleSongPanel()">
+            <span class="song-play-icon">
+              <svg width="12" height="14" viewBox="0 0 12 14" fill="white"><path d="M0 0l12 7-12 7V0z"/></svg>
+            </span>
+            <span class="he">בוא שיר עברי — שיר הנושא</span>
+            <span class="en">Bo Shir Ivri — Shir HaNose'a</span>
+          </button>
+          <div class="song-expand" id="songExpand">
+            <div class="song-expand-inner">
+              <div class="song-expand-head">
+                <div class="song-expand-title he">בּוֹא שִׁיר עִבְרִי</div>
+                <div class="song-expand-title en" style="font-family:var(--font-en-d);font-style:italic;">Bo Shir Ivri</div>
+                <div class="song-expand-sub he">מילים ולחן: קובי לוריא</div>
+                <div class="song-expand-sub en">Words &amp; Music: Kobi Luria</div>
+              </div>
+              <div class="song-lyric">
+                <span class="he">בּוֹא, שִׁיר עִבְרִי, מִן הַגַּיְא, מִן הָעֵמֶק,<br><span class="song-lyric-sub">וְהָבֵא אִתְּךָ אֶת טַעַם הַנִּגּוּן הַיָּשָׁן.</span></span>
+                <span class="en">Come, Hebrew song, from the valley, from the ravine,<br><span class="song-lyric-sub">and bring with you the taste of the old melody.</span></span>
+              </div>
+              <div class="song-lyric">
+                <span class="he">בַּדָּרוֹם פּוֹרֵחַ רֶגֶב בַּצָּפוֹן נָמֵס הַשֶּׁלֶג,<br><span class="song-lyric-sub">חֲזֹר, שִׁיר עִבְרִי, אַל תִּהְיֶה בַּיְשָׁן.</span></span>
+                <span class="en">In the south the clod blooms, in the north the snow melts,<br><span class="song-lyric-sub">return, Hebrew song, do not be shy.</span></span>
+              </div>
+              <div class="song-lyric">
+                <span class="he">מָה יָפֶה הַשָּׁנָה, אִכָּרִים יוֹצְאִים לַדֶּרֶךְ,<br><span class="song-lyric-sub">וְקוֹצְרִים בְּרִנָּה אֶת תְּבוּאַת הַקָּצִיר.</span></span>
+                <span class="en">How beautiful the year, farmers set out on the road,<br><span class="song-lyric-sub">and harvest with joy the yield of the harvest.</span></span>
+              </div>
+              <div class="song-lyric song-lyric-last">
+                <span class="he">אֲבָל שִׁיר עִבְרִי, הוּא עוֹד כָּאן,<br>הוּא עוֹדֶנּוּ, הוּא אֵינֶנּוּ מְוַתֵּר.</span>
+                <span class="en">But the Hebrew song is still here,<br>it endures, it does not give up.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Botanical wave transition -->
+  <div style="margin-top:40px;height:120px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--cream) 0%,#e8f0e0 100%);">
+    <svg viewBox="0 0 1440 160" style="position:absolute;bottom:0;left:0;width:100%;height:160px;" fill="none" preserveAspectRatio="none">
+      <path d="M0,160 L0,80 Q360,20 720,60 Q1080,100 1440,40 L1440,160 Z" fill="#e8f0e0"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══ MAP ════════════════════════════════════════════════════ -->
+<section id="map" style="background:#e8f0e0;padding:28px 0 0;">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:24px;">
+      <p class="chapter he" style="margin-bottom:10px;">המפה האינטראקטיבית</p>
+      <p class="chapter en" style="margin-bottom:10px;">Interactive Map</p>
+      <h2 class="he" style="font-family:var(--font-he-d);font-size:clamp(2.2rem,6vw,4rem);font-weight:900;color:var(--forest);line-height:1;">החורשות</h2>
+      <h2 class="en" style="font-family:var(--font-en-d);font-size:clamp(2rem,5vw,3.5rem);font-weight:600;color:var(--forest);line-height:1;font-style:italic;">The Groves</h2>
+      <p class="he" style="font-family:var(--font-he-d);font-style:italic;font-size:1.05rem;color:#5a7050;margin-top:8px;">לחצו על עץ כדי לפגוש את האומן</p>
+      <p class="en" style="font-family:var(--font-en-d);font-style:italic;font-size:1.05rem;color:#5a7050;margin-top:8px;">Click a tree to meet the artist</p>
+    </div>
+  </div>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <style>
+  #yfmap { width:100%; height:580px; position:relative; }
+  .yfm-loading {
+    position:absolute;inset:0;background:rgba(232,240,224,.97);
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:12px;z-index:2000;
+  }
+  .yfm-loading.hide { display:none; }
+  .yfm-spinner {
+    border:4px solid rgba(30,77,43,.15);border-top:4px solid #2a6038;
+    border-radius:50%;width:44px;height:44px;
+    animation:yfmspin 1s linear infinite;
+  }
+  @keyframes yfmspin { to { transform:rotate(360deg); } }
+  .yfm-loading p { font-size:13px;color:#2a6038; }
+  .yfm-search {
+    position:absolute;top:10px;right:10px;z-index:1000;
+    background:white;padding:6px 8px;border-radius:6px;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+    width:calc(100% - 20px);max-width:160px;
+  }
+  .yfm-search h3 { margin:0 0 4px;font-size:10px;font-weight:700;color:#333; }
+  .yfm-search-wrap { position:relative; }
+  .yfm-input {
+    width:100%;padding:4px 22px 4px 6px;
+    border:1px solid #ddd;border-radius:4px;
+    font-size:10px;outline:none;font-family:inherit;
+  }
+  .yfm-input:focus { border-color:#4CAF50; }
+  .yfm-clear {
+    position:absolute;left:4px;top:50%;transform:translateY(-50%);
+    background:none;border:none;color:#999;font-size:13px;
+    cursor:pointer;width:16px;height:16px;
+    display:none;align-items:center;justify-content:center;
+  }
+  .yfm-results {
+    margin-top:4px;max-height:120px;overflow-y:auto;
+    display:none;background:#f9f9f9;border-radius:4px;border:1px solid #eee;
+  }
+  .yfm-results.show { display:block; }
+  .yfm-result-item { padding:4px 6px;cursor:pointer;border-bottom:1px solid #eee;font-size:9px; }
+  .yfm-result-item:hover { background:#e3f2fd; }
+  .yfm-result-name { font-weight:700;color:#1a3a1e; }
+  .yfm-result-grove { color:#666;font-size:8px; }
+  .yfm-locate {
+    position:absolute;bottom:40px;right:10px;z-index:1000;
+  }
+  .yfm-locate-btn {
+    background:white;border:2px solid #ddd;border-radius:8px;
+    width:36px;height:36px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    color:#2196F3;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:all .2s;
+  }
+  .yfm-locate-btn:hover { background:#2196F3;color:white;border-color:#2196F3; }
+  .yfm-legend-box { position:absolute;bottom:10px;left:10px;z-index:1000; }
+  .yfm-legend {
+    background:white;padding:6px 8px;border-radius:6px;
+    box-shadow:0 2px 8px rgba(0,0,0,.25);
+  }
+  .yfm-legend h4 { margin:0 0 4px;font-size:9px;font-weight:700;color:#333; }
+  .yfm-legend-item { display:flex;align-items:center;gap:4px;margin:2px 0;font-size:8px;color:#444; }
+  .yfm-legend-dot { width:10px;height:10px;border-radius:50%;border:1.5px solid white;flex-shrink:0;box-shadow:0 0 0 1px rgba(0,0,0,.15); }
+  .yfm-tree-marker {
+    border:2px solid white;border-radius:50%;
+    width:20px;height:20px;
+    box-shadow:0 2px 6px rgba(0,0,0,.3);
+    cursor:pointer;transition:transform .2s;
+  }
+  .yfm-tree-marker:hover { transform:scale(1.35); }
+  .yfm-tree-marker.highlighted { animation:yfmpulse 1.5s infinite;box-shadow:0 0 16px rgba(255,0,0,.7); }
+  @keyframes yfmpulse { 0%,100%{transform:scale(1.4)} 50%{transform:scale(1.65)} }
+  .yfm-user-marker {
+    background:#2196F3;border:3px solid white;border-radius:50%;
+    width:16px;height:16px;animation:yfmuserpulse 2s infinite;
+  }
+  @keyframes yfmuserpulse { 0%,100%{box-shadow:0 0 8px rgba(33,150,243,.8)} 50%{box-shadow:0 0 20px rgba(33,150,243,1)} }
+  .yfm-popup { padding:10px 12px;min-width:120px;max-width:200px;direction:rtl; }
+  .yfm-popup-name { font-size:13px;font-weight:700;color:#1a3a1e;margin:0 0 3px;line-height:1.3; }
+  .yfm-popup-grove { font-size:10px;color:#666;margin:0 0 8px; }
+  .yfm-popup-link {
+    display:inline-block;padding:4px 10px;
+    background:#1e4d2b;color:white;
+    text-decoration:none;border-radius:4px;
+    font-size:10px;font-weight:700;transition:background .15s;
+  }
+  .yfm-popup-link:hover { background:#2a6038; }
+  .yfm-popup-link.ext { background:#555; }
+  .yfm-popup-link.ext:hover { background:#333; }
+  </style>
+
+  <div id="yfmap">
+    <div class="yfm-loading" id="yfmLoading">
+      <div class="yfm-spinner"></div>
+      <p>טוען מפה...</p>
+    </div>
+    <div class="yfm-search">
+      <h3>חיפוש עץ</h3>
+      <div class="yfm-search-wrap">
+        <input type="text" class="yfm-input" placeholder="שם אומן..." id="yfmSearchInput" autocomplete="off">
+        <button class="yfm-clear" id="yfmClearBtn" onclick="yfmClearSearch()">✕</button>
+      </div>
+      <div class="yfm-results" id="yfmResults"></div>
+    </div>
+    <div class="yfm-locate">
+      <button class="yfm-locate-btn" id="yfmLocateBtn" onclick="yfmLocateUser()" title="המיקום שלי">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
+          <line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/>
+          <line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="yfm-legend-box">
+      <div class="yfm-legend" id="yfmLegend"><h4>חורשות</h4></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script>
+  (function(){
+    const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTAWVX9daIY6OcR8tkQRZ_Ww8Rqxn1Q7NCXWXww4NnhetkUWRXWqeuqPFEL_aCn2BFHH4DjB3EveB-2/pub?gid=0&single=true&output=csv';
+    const LOCAL_PAGES = {
+      'אביהו מדינה':    'artists/אביהו-מדינה/',
+      'אברהם שלונסקי':  'artists/אברהם-שלונסקי/',
+      'ח.נ. ביאליק':    'artists/חיים-נחמן-ביאליק/',
+      'חיים נחמן ביאליק':'artists/חיים-נחמן-ביאליק/',
+      'דליה רביקוביץ':  'artists/דליה-רביקוביץ׳/',
+      'דליה רביקוביץ׳': 'artists/דליה-רביקוביץ׳/',
+      'דובי זלצר':      'artists/דובי-זלצר/',
+      'אהוד מנור':      'artists/אהוד-מנור/',
+      'גיל אלדמע':      'artists/גיל-אלדמע/',
+      'חיים גורי':      'artists/חיים-גורי/',
+      'חיים חפר':       'artists/חיים-חפר/',
+      'לאה גולדברג':    'artists/לאה-גולדברג/',
+      'מאיר אריאל':     'artists/מאיר-אריאל/',
+      'מרים ילן-שטיקליס':'artists/מרים-ילן-שטקליס/',
+      'משה וילנסקי':    'artists/משה-וילנסקי/',
+      'נתן יונתן':      'artists/נתן-יונתן/',
+      'נורית הירש':     'artists/נורית-הירש/',
+      'נורית זרחי':     'artists/נורית-זרחי/',
+      'שלום חנוך':      'artists/שלום-חנוך/',
+      'יעקב אורלנד':    'artists/יעקב-אורלנד/',
+      'יפה ירקוני':     'artists/יפה-ירקוני/',
+      'יאיר רוזנבלום':  'artists/יאיר-רוזנבלום/',
+      'יהונתן גפן':     'artists/יהונתן-גפן/',
+      'יהורם גאון':     'artists/יהורם-גאון/',
+    };
+    const GROVE_COLORS = {
+      'חורשת ישראל':'#2196F3','חורשת מלחינים':'#FF9800',
+      'חורשת משוררים':'#9C27B0','חורשת משוררים-מלחינים':'#2E7D32','שדרת שירים לזכרם':'#E91E63',
+    };
+    const AUTO_COLORS=['#F44336','#00BCD4','#CDDC39','#FF5722','#3F51B5','#009688','#FFC107','#795548'];
+    let yfmMap, yfmMarkers=[], yfmMarkerEls=[], yfmTrees=[], yfmGroveColors={};
+    let yfmUserMarker=null, yfmUserCircle=null;
+
+    async function yfmLoad() {
+      const res = await fetch(SHEET_URL);
+      const csv = await res.text();
+      const parsed = Papa.parse(csv, {header:true,skipEmptyLines:true});
+      const colorMap = new Map();
+      yfmTrees = parsed.data.map((row,idx) => {
+        const k=Object.keys(row);
+        const name=(row[k[0]]||'').trim(), grove=(row[k[1]]||'').trim();
+        const lat=parseFloat(row[k[2]]), lng=parseFloat(row[k[3]]);
+        const link=(row[k[4]]||'').trim(), custom=(row[k[5]]||'').trim();
+        if(!name||isNaN(lat)||isNaN(lng)) return null;
+        let color = (custom&&custom!=='#VALUE!') ? custom
+          : GROVE_COLORS[grove] || (colorMap.has(grove)?colorMap.get(grove):AUTO_COLORS[colorMap.size%AUTO_COLORS.length]);
+        if(grove&&!colorMap.has(grove)) colorMap.set(grove,color);
+        return {id:idx+1,name,grove,lat,lng,link,color};
+      }).filter(Boolean);
+      yfmGroveColors = Object.fromEntries(colorMap);
+    }
+
+    async function yfmInit() {
+      await yfmLoad();
+      const forestBounds = L.latLngBounds([32.10800,34.86710],[32.10980,34.86930]);
+      const imageBounds  = L.latLngBounds([32.10813889,34.86722222],[32.10963889,34.86916667]);
+
+      yfmMap = L.map('yfmap', {
+        center: forestBounds.getCenter(), zoom:20, minZoom:19, maxZoom:21,
+        scrollWheelZoom: false,
+        maxBounds: forestBounds.pad(0.15), maxBoundsViscosity: 0.9,
+      });
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(yfmMap);
+      L.imageOverlay('https://i.imgur.com/0tfhJyL.jpeg', imageBounds, {opacity:0.88}).addTo(yfmMap);
+      yfmMap.fitBounds(imageBounds, {padding:[20,20]});
+
+      yfmTrees.forEach((tree,idx) => {
+        const icon = L.divIcon({
+          className:'',
+          html:`<div class="yfm-tree-marker" data-id="${idx}" style="background:${tree.color}"></div>`,
+          iconSize:[20,20], iconAnchor:[10,10],
+        });
+        const marker = L.marker([tree.lat,tree.lng],{icon}).addTo(yfmMap);
+        const local=LOCAL_PAGES[tree.name], href=local||tree.link, isExt=!local&&tree.link;
+        marker.bindPopup(`<div class="yfm-popup">
+          <p class="yfm-popup-name">${tree.name}</p>
+          <p class="yfm-popup-grove">${tree.grove}</p>
+          ${href?`<a href="${href}" class="yfm-popup-link${isExt?' ext':''}" ${isExt?'target="_blank" rel="noopener"':''}>${local?'לדף האמן ←':'לאתר ←'}</a>`:''}
+        </div>`,{maxWidth:220,minWidth:130});
+        yfmMarkers.push(marker);
+      });
+
+      setTimeout(()=>{ yfmMarkerEls=document.querySelectorAll('.yfm-tree-marker'); },100);
+      yfmBuildLegend();
+      yfmSetupSearch();
+      document.getElementById('yfmLoading').classList.add('hide');
+    }
+
+    function yfmBuildLegend() {
+      let html='<h4>חורשות</h4>';
+      Object.entries(yfmGroveColors).forEach(([g,c])=>{
+        html+=`<div class="yfm-legend-item"><div class="yfm-legend-dot" style="background:${c}"></div><span>${g}</span></div>`;
+      });
+      document.getElementById('yfmLegend').innerHTML=html;
+    }
+
+    function yfmSetupSearch() {
+      const input=document.getElementById('yfmSearchInput');
+      const results=document.getElementById('yfmResults');
+      const clr=document.getElementById('yfmClearBtn');
+      input.addEventListener('input',function(){
+        const q=this.value.trim().toLowerCase();
+        clr.style.display=q.length>0?'flex':'none';
+        if(q.length<2){results.classList.remove('show');return;}
+        const found=yfmTrees.filter(t=>t.name.toLowerCase().includes(q)||t.grove.toLowerCase().includes(q));
+        results.innerHTML=found.length===0
+          ?'<div style="padding:8px;text-align:center;font-size:11px;color:#999">לא נמצא</div>'
+          :found.map(t=>`<div class="yfm-result-item" onclick="yfmHighlight(${yfmTrees.indexOf(t)})">
+              <div class="yfm-result-name">${t.name}</div>
+              <div class="yfm-result-grove">${t.grove}</div>
+            </div>`).join('');
+        results.classList.add('show');
+      });
+      yfmMap.on('movestart click',()=>results.classList.remove('show'));
+    }
+
+    window.yfmHighlight = function(idx) {
+      document.getElementById('yfmResults').classList.remove('show');
+      yfmMarkerEls.forEach(e=>e.classList.remove('highlighted'));
+      yfmMarkerEls.forEach(e=>{if(e.getAttribute('data-id')==idx)e.classList.add('highlighted');});
+      yfmMap.setView([yfmTrees[idx].lat,yfmTrees[idx].lng],19,{animate:true});
+      setTimeout(()=>yfmMarkers[idx].openPopup(),500);
+    };
+
+    window.yfmClearSearch = function() {
+      document.getElementById('yfmSearchInput').value='';
+      document.getElementById('yfmResults').classList.remove('show');
+      document.getElementById('yfmClearBtn').style.display='none';
+    };
+
+    window.yfmLocateUser = function() {
+      const btn=document.getElementById('yfmLocateBtn');
+      if(!navigator.geolocation){alert('הדפדפן לא תומך במיקום');return;}
+      btn.disabled=true;
+      navigator.geolocation.getCurrentPosition(pos=>{
+        const {latitude:lat,longitude:lng,accuracy}=pos.coords;
+        if(yfmUserCircle)yfmMap.removeLayer(yfmUserCircle);
+        if(yfmUserMarker)yfmMap.removeLayer(yfmUserMarker);
+        yfmUserCircle=L.circle([lat,lng],{radius:accuracy,fillColor:'#2196F3',fillOpacity:.1,color:'#2196F3',weight:2}).addTo(yfmMap);
+        yfmUserMarker=L.marker([lat,lng],{icon:L.divIcon({className:'',html:'<div class="yfm-user-marker"></div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(yfmMap);
+        yfmUserMarker.bindPopup('<div class="yfm-popup"><p class="yfm-popup-name">📍 המיקום שלי</p></div>').openPopup();
+        yfmMap.setView([lat,lng],19);
+        btn.disabled=false;
+      },err=>{
+        alert(err.code===1?'יש לאשר גישה למיקום':'לא ניתן למצוא את המיקום');
+        btn.disabled=false;
+      },{enableHighAccuracy:true,timeout:10000,maximumAge:0});
+    };
+
+    yfmInit().catch(console.error);
+  })();
+  </script>
+</section>
+
+<!-- ══ GROVES + ARTISTS ══════════════════════════════════════════ -->
+<section id="artists" style="background:#e8f0e0;padding:60px 0 100px;">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:32px;text-align:center;">
+      <p class="chapter"><span class="he">יוצרי הזמר העברי</span><span class="en">The Artists</span></p>
+      <h2 class="he" style="font-family:var(--font-he-d);font-size:clamp(3rem,7vw,5.5rem);font-weight:900;color:var(--forest);line-height:.95;">האמנים</h2>
+      <h2 class="en" style="font-family:var(--font-en-d);font-style:italic;font-size:clamp(2.2rem,5vw,4rem);font-weight:600;color:var(--forest);line-height:1;">The Artists</h2>
+    </div>
+
+    <!-- אמנים -->
+    <div id="gsec-all">
+      <div class="gam-grid">
+        <a href="artists/אביהו-מדינה/" class="gam-card"><img src="artists/photos/avihu-medina.jpg" alt="אביהו מדינה" loading="lazy"><span>אביהו מדינה</span></a>
+        <a href="artists/אברהם-שלונסקי/" class="gam-card"><img src="artists/photos/avraham-shlonsky.jpg" alt="אברהם שלונסקי" loading="lazy"><span>אברהם שלונסקי</span></a>
+        <a href="artists/אהוד-מנור/" class="gam-card"><img src="artists/photos/ehud-manor.jpg" alt="אהוד מנור" loading="lazy"><span>אהוד מנור</span></a>
+        <a href="artists/גיל-אלדמע/" class="gam-card"><img src="artists/photos/gil-aldema.jpg" alt="גיל אלדמע" loading="lazy"><span>גיל אלדמע</span></a>
+        <a href="artists/דליה-רביקוביץ׳/" class="gam-card"><img src="artists/photos/dalia-ravikovitch.jpg" alt="דליה רביקוביץ׳" loading="lazy"><span>דליה רביקוביץ׳</span></a>
+        <a href="artists/דובי-זלצר/" class="gam-card"><img src="artists/photos/dubi-zeltzer.jpg" alt="דובי זלצר" loading="lazy"><span>דובי זלצר</span></a>
+        <a href="artists/חיים-נחמן-ביאליק/" class="gam-card"><img src="artists/photos/bialik.jpg" alt="ח.נ. ביאליק" loading="lazy"><span>ח.נ. ביאליק</span></a>
+        <a href="artists/חיים-גורי/" class="gam-card"><img src="artists/photos/haim-gouri.jpg" alt="חיים גורי" loading="lazy"><span>חיים גורי</span></a>
+        <a href="artists/חיים-חפר/" class="gam-card"><img src="artists/photos/haim-hefer.jpg" alt="חיים חפר" loading="lazy"><span>חיים חפר</span></a>
+        <a href="artists/יהונתן-גפן/" class="gam-card"><img src="artists/photos/yehonatan-gefen.jpg" alt="יהונתן גפן" loading="lazy"><span>יהונתן גפן</span></a>
+        <a href="artists/יהורם-גאון/" class="gam-card"><img src="artists/photos/yehoram-gaon.jpg" alt="יהורם גאון" loading="lazy"><span>יהורם גאון</span></a>
+        <a href="artists/יעקב-אורלנד/" class="gam-card"><img src="artists/photos/yaakov-orland.jpg" alt="יעקב אורלנד" loading="lazy"><span>יעקב אורלנד</span></a>
+        <a href="artists/יפה-ירקוני/" class="gam-card"><img src="artists/photos/yaffa-yarkoni.jpg" alt="יפה ירקוני" loading="lazy"><span>יפה ירקוני</span></a>
+        <a href="artists/יאיר-רוזנבלום/" class="gam-card"><img src="artists/photos/yair-rozenblum.jpg" alt="יאיר רוזנבלום" loading="lazy"><span>יאיר רוזנבלום</span></a>
+        <a href="artists/לאה-גולדברג/" class="gam-card"><img src="artists/photos/lea-goldberg.jpg" alt="לאה גולדברג" loading="lazy"><span>לאה גולדברג</span></a>
+        <a href="artists/מאיר-אריאל/" class="gam-card"><img src="artists/photos/meir-ariel.jpg" alt="מאיר אריאל" loading="lazy"><span>מאיר אריאל</span></a>
+        <a href="artists/מרים-ילן-שטקליס/" class="gam-card"><img src="artists/photos/miriam-yalan-stekelis.jpg" alt="מרים ילן-שטיקליס" loading="lazy"><span>מרים ילן-שטיקליס</span></a>
+        <a href="artists/משה-וילנסקי/" class="gam-card"><img src="artists/photos/moshe-wilensky.jpg" alt="משה וילנסקי" loading="lazy"><span>משה וילנסקי</span></a>
+        <a href="artists/נתן-יונתן/" class="gam-card"><img src="artists/photos/natan-yonatan.jpg" alt="נתן יונתן" loading="lazy"><span>נתן יונתן</span></a>
+        <a href="artists/נורית-הירש/" class="gam-card"><img src="artists/photos/nurit-hirsh.jpg" alt="נורית הירש" loading="lazy"><span>נורית הירש</span></a>
+        <a href="artists/נורית-זרחי/" class="gam-card"><img src="artists/photos/nurit-zarhi.jpg" alt="נורית זרחי" loading="lazy"><span>נורית זרחי</span></a>
+        <a href="artists/שלום-חנוך/" class="gam-card"><img src="artists/photos/shalom-hanoch.jpg" alt="שלום חנוך" loading="lazy"><span>שלום חנוך</span></a>
+        <a href="artists/אריק-איינשטיין/" class="gam-card"><img src="artists/photos/אריק-איינשטיין.jpg" alt="אריק איינשטיין" loading="lazy"><span>אריק איינשטיין</span></a>
+        <a href="artists/יהודה-עמיחי/" class="gam-card"><img src="artists/photos/יהודה-עמיחי.jpg" alt="יהודה עמיחי" loading="lazy"><span>יהודה עמיחי</span></a>
+        <a href="artists/דן-אלמגור/" class="gam-card"><img src="artists/photos/דן-אלמגור.jpg" alt="דן אלמגור" loading="lazy"><span>דן אלמגור</span></a>
+        <a href="artists/יורם-טהרלב/" class="gam-card"><img src="artists/photos/יורם-טהרלב.jpg" alt="יורם טהרלב" loading="lazy"><span>יורם טהרלב</span></a>
+        <a href="artists/אמיר-גלבוע/" class="gam-card"><img src="artists/photos/אמיר-גלבוע.jpg" alt="אמיר גלבוע" loading="lazy"><span>אמיר גלבוע</span></a>
+        <a href="artists/יהודה-הלוי/" class="gam-card"><img src="artists/photos/יהודה-הלוי.jpg" alt="יהודה הלוי" loading="lazy"><span>יהודה הלוי</span></a>
+        <a href="artists/זאב-ז׳בוטינסקי/" class="gam-card"><img src="artists/photos/זאב-ז׳בוטינסקי.jpg" alt="זאב ז׳בוטינסקי" loading="lazy"><span>זאב ז׳בוטינסקי</span></a>
+        <a href="artists/דוד-זהבי/" class="gam-card"><img src="artists/photos/דוד-זהבי.jpg" alt="דוד זהבי" loading="lazy"><span>דוד זהבי</span></a>
+        <a href="artists/נעמי-שמר/" class="gam-card"><img src="artists/photos/נעמי-שמר.jpg" alt="נעמי שמר" loading="lazy"><span>נעמי שמר</span></a>
+        <a href="artists/נתן-אלתרמן/" class="gam-card"><img src="artists/photos/נתן-אלתרמן.jpg" alt="נתן אלתרמן" loading="lazy"><span>נתן אלתרמן</span></a>
+        <a href="artists/רחל-(המשוררת)-בלובשטיין-סלע/" class="gam-card"><img src="artists/photos/רחל-(המשוררת)-בלובשטיין-סלע.jpg" alt="רחל המשוררת" loading="lazy"><span>רחל המשוררת</span></a>
+        <a href="artists/שלמה-ארצי/" class="gam-card"><img src="artists/photos/שלמה-ארצי.jpg" alt="שלמה ארצי" loading="lazy"><span>שלמה ארצי</span></a>
+        <a href="artists/יהודה-פוליקר/" class="gam-card"><img src="artists/photos/יהודה-פוליקר.jpg" alt="יהודה פוליקר" loading="lazy"><span>יהודה פוליקר</span></a>
+        <a href="artists/צביקה-פיק/" class="gam-card"><img src="artists/photos/צביקה-פיק.jpg" alt="צביקה פיק" loading="lazy"><span>צביקה פיק</span></a>
+        <a href="artists/שושנה-דמארי/" class="gam-card"><img src="artists/photos/שושנה-דמארי.jpg" alt="שושנה דמארי" loading="lazy"><span>שושנה דמארי</span></a>
+        <a href="artists/מאיר-בנאי/" class="gam-card"><img src="artists/photos/מאיר-בנאי.jpg" alt="מאיר בנאי" loading="lazy"><span>מאיר בנאי</span></a>
+      </div>
+      <div style="text-align:center;margin-top:40px;">
+        <a href="artists.html" style="display:inline-flex;align-items:center;gap:10px;background:var(--forest);color:var(--cream);font-family:var(--font-he-b);font-size:.95rem;font-weight:700;padding:14px 28px;border-radius:9999px;text-decoration:none;">
+          <span class="he">לדפי האמנים המלאים ←</span><span class="en">Full Artist Pages →</span>
+        </a>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<!-- ══ SONGS STRIP ══════════════════════════════════════════════ -->
+<section id="songs-strip" style="background:var(--bark);padding:52px 0;">
+  <div class="container">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <p style="font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(160,211,166,.45);margin-bottom:6px;" class="he">שירי יער</p>
+        <p style="font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(160,211,166,.45);margin-bottom:6px;" class="en">Forest Songs</p>
+        <h2 style="font-family:var(--font-he-d);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;color:#fff;line-height:1;" class="he">שירי יער השירים</h2>
+        <h2 style="font-family:var(--font-en-d);font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;color:#fff;line-height:1.1;font-style:italic;" class="en">Songs of the Forest</h2>
+      </div>
+      <a href="songs.html" style="display:inline-flex;align-items:center;gap:8px;color:rgba(160,211,166,.7);font-size:.88rem;font-weight:600;text-decoration:none;white-space:nowrap;" class="he">לכל שירי היער ←</a>
+      <a href="songs.html" style="display:inline-flex;align-items:center;gap:8px;color:rgba(160,211,166,.7);font-size:.88rem;font-weight:600;text-decoration:none;white-space:nowrap;" class="en">All Songs →</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;">
+      <a href="songs/הפרח-בגני/index.html" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:20px 18px;text-decoration:none;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.1)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
+        <p style="font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;"><span class="he">שיר</span><span class="en">Song</span></p>
+        <p style="font-family:var(--font-he-d);font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:4px;"><span class="he">הפרח בגני</span><span class="en">HaPerach BeGani</span></p>
+        <p style="font-size:.78rem;color:rgba(255,255,255,.4);"><span class="he">זוהר ארגוב · 1982</span><span class="en">Zohar Argov · 1982</span></p>
+      </a>
+      <a href="songs/הליכה-לקיסריה/index.html" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:20px 18px;text-decoration:none;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.1)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
+        <p style="font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;"><span class="he">שיר</span><span class="en">Song</span></p>
+        <p style="font-family:var(--font-he-d);font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:4px;"><span class="he">הליכה לקיסריה</span><span class="en">Halicha L'Kesariya</span></p>
+        <p style="font-size:.78rem;color:rgba(255,255,255,.4);"><span class="he">חנה סנש · דוד זהבי</span><span class="en">Hana Senesh · David Zahavi</span></p>
+      </a>
+      <a href="songs/הרעות/index.html" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:20px 18px;text-decoration:none;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.1)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
+        <p style="font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;"><span class="he">שיר</span><span class="en">Song</span></p>
+        <p style="font-family:var(--font-he-d);font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:4px;"><span class="he">הרעות</span><span class="en">HaRe'ut</span></p>
+        <p style="font-size:.78rem;color:rgba(255,255,255,.4);"><span class="he">חיים גורי · שמואל זרחין</span><span class="en">Haim Gouri · Shmuel Zarchin</span></p>
+      </a>
+      <a href="songs/התקווה/index.html" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:20px 18px;text-decoration:none;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.1)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
+        <p style="font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;"><span class="he">שיר</span><span class="en">Song</span></p>
+        <p style="font-family:var(--font-he-d);font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:4px;"><span class="he">התקווה</span><span class="en">HaTikvah</span></p>
+        <p style="font-size:.78rem;color:rgba(255,255,255,.4);"><span class="he">נפתלי הרץ אימבר · שמואל כהן</span><span class="en">N.H. Imber · Shmuel Cohen</span></p>
+      </a>
+      <a href="songs/הללויה/index.html" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:20px 18px;text-decoration:none;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.1)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
+        <p style="font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;"><span class="he">שיר</span><span class="en">Song</span></p>
+        <p style="font-family:var(--font-he-d);font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:4px;"><span class="he">הללויה</span><span class="en">Halleluyah</span></p>
+        <p style="font-size:.78rem;color:rgba(255,255,255,.4);"><span class="he">אבא גפן · קובי אושרת</span><span class="en">Aba Gefen · Kobi Oshrat</span></p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VISIT ═══════════════════════════════════════════════════ -->
+<section id="visit" style="background:var(--cream);padding:60px 0;position:relative;overflow:hidden;">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:40px;">
+      <p class="chapter" style="color:var(--sage);margin-bottom:14px;"><span class="he">בואו לבקר</span><span class="en">Plan Your Visit</span></p>
+      <h2 style="font-size:clamp(3rem,7vw,5.5rem);font-weight:900;color:var(--forest);line-height:.92;margin-bottom:18px;">
+        <span class="he" style="font-family:var(--font-he-d);">יער השירים<br/>פתוח לכולם</span>
+        <span class="en" style="font-family:var(--font-en-d);font-style:italic;font-size:clamp(2.5rem,6vw,4.5rem);">The Forest<br/>is Open to All</span>
+      </h2>
+      <p style="font-family:var(--font-he-d);font-style:italic;font-size:1.25rem;color:var(--sage);max-width:480px;margin:0 auto;line-height:1.65;">
+        <span class="he">שבילי הפארק, שיר בין העצים — מרחב לכל הגילאים ולכל הנשמות</span>
+        <span class="en">Park paths, song among the trees — a space for all ages and all souls</span>
+      </p>
+    </div>
+    <div class="visit-grid reveal">
+      <div class="info-cards">
+        <!-- Hours -->
+        <div class="info-card">
+          <div class="info-card-bar"></div>
+          <h3><span class="he">שעות פתיחה</span><span class="en">Opening Hours</span></h3>
+          <p class="he">ראשון–חמישי 09:00–20:00<br/>שישי 09:00–15:00<br/>שבת 09:00–18:00</p>
+          <p class="en">Sun–Thu 09:00–20:00<br/>Fri 09:00–15:00<br/>Sat 09:00–18:00</p>
+        </div>
+        <!-- Getting here -->
+        <div class="info-card">
+          <div class="info-card-bar"></div>
+          <h3><span class="he">איך מגיעים</span><span class="en">Getting Here</span></h3>
+          <p class="he">פארק הירקון, פתח תקווה<br/>10 דקות ממרכז העיר<br/>קווי אוטובוס 24, 51, 89<br/>חניה חינם — 200 מקומות</p>
+          <p class="en">Yarkon Park, Petah Tikva<br/>10 min from city center<br/>Bus lines 24, 51, 89<br/>Free parking — 200 spaces</p>
+        </div>
+        <!-- Families -->
+        <div class="info-card">
+          <div class="info-card-bar"></div>
+          <h3><span class="he">משפחות ובתי ספר</span><span class="en">Families &amp; Schools</span></h3>
+          <p class="he">סיורים מודרכים בעברית ובאנגלית<br/>תכניות חינוכיות<br/>שבילים נגישים לכולם<br/>דשאים לפיקניק</p>
+          <p class="en">Guided tours (Heb / Eng)<br/>Educational programs<br/>Accessible paths for all<br/>Picnic lawns</p>
+        </div>
+        <!-- Contact -->
+        <div class="info-card">
+          <div class="info-card-bar"></div>
+          <h3><span class="he">צרו קשר</span><span class="en">Contact</span></h3>
+          <p class="he"><a href="tel:0546170801">054-617-0801</a><br/>הקדשות ותרומות<br/>מענה תוך יום עסקים</p>
+          <p class="en"><a href="tel:+972546170801">+972-54-617-0801</a><br/>Dedications &amp; donations<br/>Response within one business day</p>
+        </div>
+      </div>
+      <!-- שירתה -->
+      <div class="shirata-card">
+        <video src="media/gifs/shirata-compressed.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+        <div class="shirata-content">
+          <p class="shirata-tag he">בתוך היער</p>
+          <p class="shirata-tag en">Inside the Forest</p>
+          <h3 class="shirata-title he">שירתה</h3>
+          <h3 class="shirata-title en">Shirata Café</h3>
+          <p class="shirata-desc he">עגלת קפה ייחודית בלב הפארק — שבה שירה, קפה ואוויר של יער נפגשים ברגע אחד.</p>
+          <p class="shirata-desc en">A unique coffee cart in the heart of the park — where song, coffee and forest air meet in one moment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DONATION ════════════════════════════════════════════════ -->
+<section id="donate">
+  <div class="container">
+    <div class="donate-content reveal">
+      <p class="chapter" style="color:rgba(160,211,166,.5);margin-bottom:22px;"><span class="he">צמיחה משותפת</span><span class="en">Grow Together</span></p>
+      <h2 class="donate-h2 he">הקדש<br/>עץ ביער</h2>
+      <h2 class="donate-h2 en">Dedicate<br/>a Tree</h2>
+      <p class="donate-sub he">ניתן לתרום עץ על שם בני משפחה,<br/>ארגון או מישהו יקר ללבכם.</p>
+      <p class="donate-sub en">You can dedicate a tree in the name of a family member,<br/>an organization, or someone dear to your heart.</p>
+      <p class="donate-body he">כל עץ נושא שלט הקדשה — זיכרון ירוק שיחיה בפארק לדורות.</p>
+      <p class="donate-body en">Every tree bears a dedication plaque — a living memory that will endure in the park for generations.</p>
+      <p style="font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(160,211,166,.45);margin-bottom:18px;">
+        <span class="he">למידע ויצירת קשר</span>
+        <span class="en">For information &amp; contact</span>
+      </p>
+      <div class="donate-contact-row">
+        <a href="tel:0546170801" dir="ltr" class="donate-phone">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a0d3a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.33 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span class="donate-phone-n">054-617-0801</span>
+        </a>
+        <a href="mailto:info@yaarhashirim.org" class="donate-email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          info@yaarhashirim.org
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="media/logo.avif"
+               alt="יער השירים">
+        </div>
+        <p class="footer-tagline he">240 עצים מוקדשים ליוצרי המוזיקה הישראלית, שתולים בפארק הירקון, פתח תקווה.</p>
+        <p class="footer-tagline en">240 trees dedicated to Israeli music creators, planted in Yarkon Park, Petah Tikva.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-ttl he">ניווט</p>
+        <p class="footer-col-ttl en">Navigation</p>
+        <ul>
+          <li><a href="#story"><span class="he">הסיפור</span><span class="en">Our Story</span></a></li>
+          <li><a href="#artists"><span class="he">האמנים</span><span class="en">The Artists</span></a></li>
+          <li><a href="#songs"><span class="he">שירים</span><span class="en">Songs</span></a></li>
+          <li><a href="#visit"><span class="he">ביקור</span><span class="en">Visit</span></a></li>
+          <li><a href="#donate"><span class="he">הקדש עץ</span><span class="en">Dedicate a Tree</span></a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-col-ttl he">צרו קשר</p>
+        <p class="footer-col-ttl en">Contact</p>
+        <ul>
+          <li><a href="https://www.instagram.com/yaarhashirim">Instagram</a></li>
+          <li><a href="https://www.facebook.com/yaarhashirim">Facebook</a></li>
+          <li><a href="https://www.yaarhashirim.org/contact"><span class="he">יצירת קשר</span><span class="en">Contact Us</span></a></li>
+          <li><a href="tel:0546170801">054-617-0801</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 יער השירים. כל הזכויות שמורות.</p>
+      <div class="footer-partners">
+        <img src="https://static.wixstatic.com/media/05d229_c84dd81e7a5e437da6c4b231df7bfde4~mv2.png/v1/fill/w_160,h_60,al_c,q_85,usm_0.33_1.00_0.00,enc_auto/05d229_c84dd81e7a5e437da6c4b231df7bfde4~mv2.png" alt="אקו״ם">
+        <img src="https://static.wixstatic.com/media/05d229_3e7dff2abd574c02a7a11c0e0b3cfbe3~mv2.png/v1/fill/w_160,h_60,al_c,q_85,usm_0.33_1.00_0.00,enc_auto/05d229_3e7dff2abd574c02a7a11c0e0b3cfbe3~mv2.png" alt="מקפת">
+        <img src="https://static.wixstatic.com/media/05d229_f9ad6a72fb9d414a820fca10df73f571~mv2.png/v1/fill/w_160,h_60,al_c,q_85,usm_0.33_1.00_0.00,enc_auto/05d229_f9ad6a72fb9d414a820fca10df73f571~mv2.png" alt="פתח תקווה">
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ JS ══════════════════════════════════════════════════════ -->
+<script>
+/* ── Nav scroll ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ── Hamburger ── */
+(function() {
+  const btn      = document.getElementById('navHamburger');
+  const menu     = document.getElementById('mobile-menu');
+  const backdrop = document.getElementById('mobile-menu-backdrop');
+  if (!btn || !menu) return;
+  function close() {
+    btn.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+    menu.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  btn.addEventListener('click', function() {
+    const isOpen = btn.classList.contains('open');
+    if (isOpen) { close(); } else {
+      btn.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      menu.classList.add('open');
+      if (backdrop) backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  });
+  if (backdrop) backdrop.addEventListener('click', close);
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+
+/* ── Language toggle ── */
+const body  = document.body;
+const html  = document.documentElement;
+const toggle = document.getElementById('langToggle');
+
+function setLang(lang) {
+  if (lang === 'en') {
+    body.classList.add('lang-en');
+    html.setAttribute('lang', 'en');
+    html.setAttribute('dir', 'ltr');
+  } else {
+    body.classList.remove('lang-en');
+    html.setAttribute('lang', 'he');
+    html.setAttribute('dir', 'rtl');
+  }
+  localStorage.setItem('yh-lang', lang);
+  updateMapPanel();
+}
+
+toggle.addEventListener('click', () => {
+  setLang(body.classList.contains('lang-en') ? 'he' : 'en');
+});
+
+const saved = localStorage.getItem('yh-lang');
+if (saved === 'en') setLang('en');
+
+/* ── Interactive Map ── */
+const groveData = {
+  pc: {
+    color: '#A6BC9C',
+    he: { tag: 'חורשה 01', title: 'חורשת משוררים מלחינים', desc: 'חורשת המלחינים והמשוררים היא חלקת אלוהים קטנה שחוגגת מוזיקאים כישרוניים במיוחד: יוצרים שהצליחו לחבר מילים ומנגינה לכדי יצירה יהודית-ישראלית שלמה; אבן דרך חשובה בפסקול חיינו, שכולנו אוהבים.', trees: 'עצים מוקדשים למשוררים-מלחינים', cta: 'לחורשה' },
+    en: { tag: 'Grove 01', title: 'Poets & Composers Grove', desc: 'The grove celebrates exceptionally talented musicians — creators who succeeded in weaving words and melody into a complete Jewish-Israeli work; an important milestone in the soundtrack of our lives, that we all love.', trees: 'Trees for poet-composers', cta: 'Explore Grove' }
+  },
+  il: {
+    color: '#7A9B6E',
+    he: { tag: 'חורשה 02', title: 'חורשת ישראל', desc: 'חורשת ישראל נותנת מקום של כבוד ליוצרות ויוצרי הזמר העברי והשירה העברית לדורותיהם. עצי החורשה מייצגים כלות וחתני פרס ישראל ויחידי סגולה על-זמניים שנבחרו בקפידה: פזמונאים, משוררים, מלחינים, מבצעים, חוקרי מוזיקה ואנשי הגות ורוח. יצירותיהם, שהפכו עם השנים לנכסי צאן ברזל, מרכיבות יחד את פסקול חיינו: פסקול הרוח הישראלית האמיתית.', trees: 'עצים לזמרי ישראל לדורותיהם', cta: 'לחורשת ישראל' },
+    en: { tag: 'Grove 02', title: 'Israel Grove', desc: 'Israel Grove honors the creators of Hebrew song and poetry across the generations — Israel Prize laureates and timeless masters: lyricists, poets, composers, performers, and scholars whose works have become irreplaceable cornerstones, weaving together the soundtrack of the true Israeli spirit.', trees: 'Trees for Israeli artists across generations', cta: 'Explore Grove' }
+  },
+  av: {
+    color: '#355E3B',
+    he: { tag: 'שדרה מרכזית', title: 'שדרת שירים לזכרם', desc: 'שיר ישראלי הוא השיר שלי, שיר אהבה ושיר תפילה, שיר זיכרון ושיר תקוה. שיר הוא לא רק מילים, הוא צליל ונשמה, הוא עץ ושורשים, חיים שלעד נמשכים. בשדרת לזיכרם העץ צומח השיר נמשך וכך זכר אהובינו לעד. — מלכה שבדרון', trees: 'עצים לזכר יוצרים שנפטרו', cta: 'לשדרה' },
+    en: { tag: 'Central Avenue', title: 'Avenue of Memorial Songs', desc: 'An Israeli song is my song — a song of love and a song of prayer, a song of memory and a song of hope. A song is not just words; it is sound and soul, a tree and roots, a life that goes on forever. In the Avenue of Memorial Songs, the tree grows, the song continues, and so the memory of our loved ones lives on forever. — Malka Shvedron', trees: 'Memorial trees for departed creators', cta: 'Walk the Avenue' }
+  },
+  co: {
+    color: '#6B8E5E',
+    he: { tag: 'חורשה 04', title: 'חורשת מלחינים', desc: 'חורשת המלחינים הוקמה כדי להכיר תודה ליחידי סגולה שהמציאו את המוזיקה הישראלית. יוצרות ויוצרים מוכשרים, שהצליחו ברגישות ובתבונה להפוך צלילים ותווים לזיכרונות ורגשות הרמוני שמחברים אותנו למיטב החוויה הישראלית על כל מינעד יופיה ומורכבותה.', trees: 'עצים למלחינים', cta: 'לחורשה' },
+    en: { tag: 'Grove 04', title: 'Composers Grove', desc: 'Composers Grove was established to honor the singular individuals who invented Israeli music — talented creators who, with sensitivity and wisdom, succeeded in transforming sounds and notes into harmonious memories and emotions that connect us to the very best of the Israeli experience.', trees: 'Trees for composers', cta: 'Explore Grove' }
+  },
+  po: {
+    color: '#8FA582',
+    he: { tag: 'חורשה 05', title: 'חורשת משוררים', desc: 'חורשת המשוררים מוקדשת באהבה ובהערכה ליוצרים גיבורי-תרבות עליהם גדלנו: משוררים ופזמונאים, שמילותיהם הולחנו ובוצעו על ידי מיטב הזמרים והזמרות בישראל. שירתם ייצגה, כל אחת בדרכה, את המנעד הסגנוני הרחב של שירת העם היהודי, זהותו הלאומית והתרבותית העשירה והלך רוחו לאורך דפי ההיסטוריה.', trees: 'עצים למשוררים', cta: 'לחורשה' },
+    en: { tag: 'Grove 05', title: 'Poets Grove', desc: 'Poets Grove is dedicated with love and appreciation to the cultural heroes on whose work we were raised — poets and lyricists whose words were set to music and performed by the finest Israeli singers. Their poetry represented, each in its own way, the broad stylistic range of Jewish folk song, its rich national and cultural identity, and its spirit throughout the pages of history.', trees: 'Trees for poets', cta: 'Explore Grove' }
+  }
+};
+
+let activeGrove = null;
+
+function updateMapPanel() {
+  if (!activeGrove) return;
+  const lang = body.classList.contains('lang-en') ? 'en' : 'he';
+  const d = groveData[activeGrove][lang];
+  document.getElementById('panelColor').style.background = groveData[activeGrove].color;
+  document.getElementById('panelTag').textContent   = d.tag;
+  document.getElementById('panelTitle').textContent = d.title;
+  document.getElementById('panelDesc').textContent  = d.desc;
+  document.getElementById('panelTrees').textContent = d.trees;
+  document.getElementById('panelCta').textContent   = d.cta;
+}
+
+document.querySelectorAll('.grove-zone').forEach(zone => {
+  zone.addEventListener('click', () => {
+    const id = zone.dataset.grove;
+    activeGrove = id;
+    document.querySelectorAll('.grove-zone').forEach(z => {
+      z.classList.remove('active', 'dimmed');
+      z.classList.add(z.dataset.grove === id ? 'active' : 'dimmed');
+    });
+    document.getElementById('panelHint').style.display = 'none';
+    document.getElementById('panelInfo').classList.add('show');
+    updateMapPanel();
+  });
+});
+
+/* ── Scroll reveal ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('up'); observer.unobserve(e.target); } });
+}, { threshold: 0.05 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ── Song panel toggle ── */
+function toggleSongPanel() {
+  const btn = document.getElementById('songPlayBtn');
+  const panel = document.getElementById('songExpand');
+  const lyrics = panel.querySelectorAll('.song-lyric');
+  const isOpen = panel.classList.contains('open');
+  if (isOpen) {
+    panel.classList.remove('open');
+    btn.classList.remove('open');
+    lyrics.forEach(l => l.classList.remove('visible'));
+  } else {
+    panel.classList.add('open');
+    btn.classList.add('open');
+    lyrics.forEach((l, i) => {
+      setTimeout(() => l.classList.add('visible'), 280 + i * 130);
+    });
+  }
+}
+
+/* ── Scroll-spy: active nav link ── */
+(function() {
+  const spySections = ['story','map','artists','songs','visit','donate'];
+  const navLinks = {};
+  spySections.forEach(id => {
+    const a = document.querySelector(`.nav-links a[href="#${id}"]`);
+    if (a) navLinks[id] = a;
+  });
+
+  function updateSpy() {
+    let active = null;
+    for (const id of spySections) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (el.getBoundingClientRect().top <= 90) active = id;
+    }
+    Object.entries(navLinks).forEach(([id, a]) => {
+      a.classList.toggle('spy-active', id === active);
+    });
+    // map → groves link
+    if (active === 'map' && navLinks['groves']) {
+      navLinks['groves'].classList.add('spy-active');
+    }
+  }
+
+  window.addEventListener('scroll', updateSpy, { passive: true });
+  updateSpy();
+})();
+
+/* ── Section progress dots ── */
+(function() {
+  const dotSections = [
+    { id: 'story',   label: 'הסיפור' },
+    { id: 'map',     label: 'המפה' },
+    { id: 'artists', label: 'האמנים' },
+    { id: 'songs',   label: 'שירים' },
+    { id: 'visit',   label: 'ביקור' },
+    { id: 'donate',  label: 'הקדשה' },
+  ];
+
+  const container = document.createElement('nav');
+  container.className = 'section-dots';
+  container.setAttribute('aria-label', 'ניווט מהיר');
+
+  const dots = dotSections.map(s => {
+    const a = document.createElement('a');
+    a.href = '#' + s.id;
+    a.className = 'section-dot';
+    a.title = s.label;
+    a.setAttribute('aria-label', s.label);
+    container.appendChild(a);
+    return { el: a, id: s.id };
+  });
+
+  document.body.appendChild(container);
+
+  function updateDots() {
+    let active = null;
+    for (const { id } of dotSections) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (el.getBoundingClientRect().top <= 90) active = id;
+    }
+    dots.forEach(d => d.el.classList.toggle('active', d.id === active));
+  }
+
+  window.addEventListener('scroll', updateDots, { passive: true });
+  updateDots();
+})();
+
+</script>
+<script>
+/* Grove card hover videos — video IS the static image when paused */
+document.querySelectorAll('.grove-card').forEach(card => {
+  const video = card.querySelector('.grove-card-video');
+  if (!video) return;
+
+  /* show first frame as soon as metadata loads */
+  video.addEventListener('loadeddata', () => { video.currentTime = 0; }, { once: true });
+
+  card.addEventListener('mouseenter', () => {
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  });
+
+  card.addEventListener('mouseleave', () => {
+    video.pause();
+    video.currentTime = 0;
+  });
+
+  /* when ended — stay on last frame (sign centered), then reset after a beat */
+  video.addEventListener('ended', () => {
+    setTimeout(() => { video.currentTime = 0; }, 1200);
+  });
+});
+</script>
+<script src="media/audio-bar.js" defer></script>
+</body>
+</html>

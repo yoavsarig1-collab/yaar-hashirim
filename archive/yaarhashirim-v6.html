@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>יער השירים</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Epilogue:wght@200;300;400;700;800;900&family=Frank+Ruhl+Libre:wght@300;400;500;700;900&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root {
+  --cream:   #faf6ef;
+  --bark:    #2a1a0a;
+  --forest:  #0d2e12;
+  --sage:    #4a7c59;
+  --moss:    #1e4d2b;
+  --petal:   #e8c4a0;
+  --amber:   #c47c2b;
+  --gold:    #d4a84b;
+  --blush:   #f2e0d0;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--bark);
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── Typography ── */
+.font-cormorant { font-family: 'Cormorant Garamond', serif; }
+.font-epilogue   { font-family: 'Epilogue', sans-serif; }
+.font-frank      { font-family: 'Frank Ruhl Libre', serif; }
+
+/* ── Animations ── */
+@keyframes sway-flower {
+  0%,100% { transform: rotate(-4deg) translateX(-2px); transform-origin: bottom center; }
+  50%     { transform: rotate(4deg)  translateX(2px);  transform-origin: bottom center; }
+}
+@keyframes petal-fall {
+  0%   { transform: translate(0,-10px) rotate(0deg); opacity:0; }
+  8%   { opacity:.9; }
+  92%  { opacity:.6; }
+  100% { transform: translate(var(--dx,40px), 105vh) rotate(var(--rot,300deg)); opacity:0; }
+}
+@keyframes stem-grow {
+  from { stroke-dashoffset: 800; opacity:.3; }
+  to   { stroke-dashoffset: 0;   opacity:.7; }
+}
+@keyframes float-up {
+  from { opacity:0; transform: translateY(40px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+@keyframes drift {
+  0%,100% { transform: translateY(0)   rotate(0deg); }
+  33%     { transform: translateY(-8px) rotate(2deg); }
+  66%     { transform: translateY(4px)  rotate(-1deg); }
+}
+@keyframes shimmer-gold {
+  0%   { background-position: -300% center; }
+  100% { background-position:  300% center; }
+}
+@keyframes wavebar {
+  0%,100% { height: 3px; }
+  50%     { height: var(--h, 18px); }
+}
+@keyframes lyric-rise {
+  from { opacity:0; transform: translateY(20px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+@keyframes note-float {
+  0%   { transform: translateY(0) scale(1);   opacity:.7; }
+  100% { transform: translateY(-110px) scale(.3); opacity:0; }
+}
+@keyframes firefly-glow {
+  0%,100% { opacity:0; box-shadow:0 0 4px 2px rgba(176,255,120,.4); }
+  50%      { opacity:1; box-shadow:0 0 12px 5px rgba(176,255,120,.7); transform:translate(var(--fx,15px),var(--fy,-12px)); }
+}
+
+/* ── Gold shimmer text ── */
+.gold-shimmer {
+  background: linear-gradient(90deg, var(--amber) 0%, var(--gold) 35%, #fff8e1 50%, var(--gold) 65%, var(--amber) 100%);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-gold 5s linear infinite;
+}
+
+/* ── Organic divider ── */
+.organic-top { margin-top:-2px; display:block; width:100%; overflow:hidden; line-height:0; }
+.organic-bot { margin-bottom:-2px; display:block; width:100%; overflow:hidden; line-height:0; }
+
+/* ── Swaying botanical ── */
+.sway { animation: sway-flower 4s ease-in-out infinite; transform-origin: 50% 100%; }
+.sway-slow { animation: sway-flower 6s ease-in-out infinite; transform-origin: 50% 100%; }
+.sway-fast { animation: sway-flower 2.8s ease-in-out infinite; transform-origin: 50% 100%; }
+.drift { animation: drift 6s ease-in-out infinite; }
+
+/* ── Reveal ── */
+.reveal { opacity:0; transform:translateY(36px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.up { opacity:1; transform:translateY(0); }
+
+/* ── Lyric ── */
+.lyric-line { opacity:0; }
+.lyric-line.vis { animation: lyric-rise .6s ease forwards; }
+
+/* ── Nav ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 18px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background .4s, box-shadow .4s;
+}
+nav.scrolled {
+  background: rgba(250,246,239,.92);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 2px 40px rgba(42,26,10,.06);
+}
+.nav-link {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: rgba(42,26,10,.6);
+  text-decoration: none;
+  transition: color .2s;
+}
+.nav-link:hover { color: var(--moss); }
+.nav-cta {
+  background: var(--moss);
+  color: #fff;
+  padding: 10px 26px;
+  border-radius: 100px;
+  font-family: 'Epilogue', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+.nav-cta:hover { background: var(--forest); transform: scale(1.04); }
+
+/* ── Hero ── */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+/* ── Botanical SVG wildflower ── */
+.wildflower-wrap {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: bottom center;
+}
+
+/* ── Section flow ── */
+section { position: relative; }
+
+/* ── Pull quote ── */
+.pull-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.2;
+  color: var(--forest);
+}
+
+/* ── Chapter label ── */
+.chapter {
+  font-family: 'Epilogue', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+
+/* ── Immersive lyric section ── */
+.lyric-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Forest-input for dark sections */
+.field {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,.25);
+  color: #fff;
+  padding: 12px 0;
+  width: 100%;
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color .3s;
+}
+.field::placeholder { color: rgba(255,255,255,.38); font-family: 'Manrope', sans-serif; font-size:.9rem; }
+.field:focus { border-bottom-color: var(--gold); }
+.field option { background: #1a3d22; }
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <a href="#" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+      <path d="M15,28 L15,10 M15,10 C11,6 5,4 2,1 M15,10 C19,6 25,4 28,1 M15,17 C10,14 4,13 1,10 M15,17 C20,14 26,13 29,10" stroke="#1e4d2b" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span style="font-family:'Frank Ruhl Libre',serif;font-size:1.15rem;font-weight:700;color:var(--forest);">יער השירים</span>
+  </a>
+  <div style="display:flex;align-items:center;gap:36px;">
+    <a class="nav-link" href="#story">הסיפור</a>
+    <a class="nav-link" href="#groves">החורשות</a>
+    <a class="nav-link" href="#songs">שירים</a>
+    <a class="nav-link" href="#donate">הקדש עץ</a>
+  </div>
+  <a class="nav-cta" href="#donate">הקדש עץ ✦</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <!-- Video -->
+  <video style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
+         autoplay muted loop playsinline
+         poster="https://static.wixstatic.com/media/05d229_c9984a92633c43239f0fb000089e31eff000.jpg/v1/fill/w_1920,h_1080,al_c,q_85,usm_0.33_1.00_0.00,enc_auto/05d229_c9984a92633c43239f0fb000089e31eff000.jpg">
+    <source src="https://video.wixstatic.com/video/05d229_c9984a92633c43239f0fb000089e31ef/1080p/mp4/file.mp4" type="video/mp4"/>
+  </video>
+
+  <!-- Tinted overlay — dark at bottom for text, lighter at top -->
+  <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(10,25,10,.95) 0%,rgba(10,25,10,.45) 45%,rgba(10,25,10,.15) 100%);"></div>
+
+  <!-- Falling petals -->
+  <div id="petals" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+
+  <!-- Botanical wildflowers — foreground decorative layer -->
+  <!-- Left cluster -->
+  <div class="wildflower-wrap sway" style="left:3%;bottom:0;height:55vh;">
+    <svg viewBox="0 0 120 480" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Stem -->
+      <path d="M60,480 Q58,380 55,300 Q52,220 60,160" stroke="#3a6b42" stroke-width="3" stroke-linecap="round"/>
+      <!-- Side stems -->
+      <path d="M57,340 Q40,310 25,295" stroke="#3a6b42" stroke-width="2" stroke-linecap="round"/>
+      <path d="M58,270 Q75,240 90,220" stroke="#3a6b42" stroke-width="2" stroke-linecap="round"/>
+      <!-- Leaves -->
+      <ellipse cx="20" cy="292" rx="14" ry="7" fill="#4a7c59" transform="rotate(-30 20 292)" opacity=".8"/>
+      <ellipse cx="92" cy="218" rx="12" ry="6" fill="#4a7c59" transform="rotate(25 92 218)" opacity=".8"/>
+      <!-- Main flower head — anemone style -->
+      <circle cx="60" cy="148" r="28" fill="#c8a0d8" opacity=".72"/>
+      <circle cx="60" cy="148" r="13" fill="#3a1a4a" opacity=".85"/>
+      <!-- Petals (6) -->
+      <ellipse cx="60" cy="118" rx="9" ry="16" fill="#d4aadf" opacity=".8"/>
+      <ellipse cx="60" cy="118" rx="9" ry="16" fill="#d4aadf" opacity=".8" transform="rotate(60 60 148)"/>
+      <ellipse cx="60" cy="118" rx="9" ry="16" fill="#d4aadf" opacity=".8" transform="rotate(120 60 148)"/>
+      <ellipse cx="60" cy="118" rx="9" ry="16" fill="#d4aadf" opacity=".75" transform="rotate(180 60 148)"/>
+      <ellipse cx="60" cy="118" rx="9" ry="16" fill="#d4aadf" opacity=".75" transform="rotate(240 60 148)"/>
+      <ellipse cx="60" cy="118" rx="9" ry="16" fill="#d4aadf" opacity=".75" transform="rotate(300 60 148)"/>
+      <!-- Small side flower -->
+      <circle cx="24" cy="280" r="10" fill="#e8b0c8" opacity=".7"/>
+      <circle cx="24" cy="280" r="4"  fill="#6a2040" opacity=".8"/>
+    </svg>
+  </div>
+
+  <!-- Right cluster -->
+  <div class="wildflower-wrap sway-slow" style="right:5%;bottom:0;height:65vh;animation-delay:.8s;">
+    <svg viewBox="0 0 140 540" height="100%" fill="none">
+      <path d="M70,540 Q68,430 65,350 Q62,265 70,200 Q75,150 68,100" stroke="#3a6b42" stroke-width="3" stroke-linecap="round"/>
+      <path d="M67,380 Q45,350 28,335" stroke="#3a6b42" stroke-width="2" stroke-linecap="round"/>
+      <path d="M68,290 Q90,260 108,245" stroke="#3a6b42" stroke-width="2" stroke-linecap="round"/>
+      <path d="M69,200 Q50,175 35,162" stroke="#3a6b42" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="26" cy="332" rx="13" ry="6" fill="#4a7c59" transform="rotate(-25 26 332)" opacity=".8"/>
+      <ellipse cx="110" cy="242" rx="11" ry="5" fill="#4a7c59" transform="rotate(20 110 242)" opacity=".8"/>
+      <ellipse cx="33" cy="160" rx="11" ry="5" fill="#4a7c59" transform="rotate(-35 33 160)" opacity=".7"/>
+      <!-- Tall flower — sunflower-ish -->
+      <circle cx="68" cy="88" r="24" fill="#d4a84b" opacity=".8"/>
+      <circle cx="68" cy="88" r="11" fill="#7a4010" opacity=".9"/>
+      <ellipse cx="68" cy="62" rx="8" ry="14" fill="#e8c060" opacity=".75"/>
+      <ellipse cx="68" cy="62" rx="8" ry="14" fill="#e8c060" opacity=".75" transform="rotate(51.4 68 88)"/>
+      <ellipse cx="68" cy="62" rx="8" ry="14" fill="#e8c060" opacity=".75" transform="rotate(102.8 68 88)"/>
+      <ellipse cx="68" cy="62" rx="8" ry="14" fill="#e8c060" opacity=".7"  transform="rotate(154.2 68 88)"/>
+      <ellipse cx="68" cy="62" rx="8" ry="14" fill="#e8c060" opacity=".7"  transform="rotate(205.6 68 88)"/>
+      <ellipse cx="68" cy="62" rx="8" ry="14" fill="#e8c060" opacity=".7"  transform="rotate(257 68 88)"/>
+      <ellipse cx="68" cy="62" rx="8" ry="14" fill="#e8c060" opacity=".7"  transform="rotate(308.4 68 88)"/>
+      <!-- Small side -->
+      <circle cx="27" cy="320" r="9" fill="#f0a0b8" opacity=".75"/>
+      <circle cx="27" cy="320" r="3.5" fill="#6a2040" opacity=".9"/>
+    </svg>
+  </div>
+
+  <!-- Far-right thin stems -->
+  <div class="wildflower-wrap sway-fast" style="right:18%;bottom:0;height:42vh;animation-delay:1.2s;">
+    <svg viewBox="0 0 60 360" height="100%" fill="none">
+      <path d="M30,360 Q28,280 30,200 Q31,150 28,100" stroke="#3a6b42" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M29,240 Q15,215 8,200" stroke="#3a6b42" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="28" cy="90" r="18" fill="#b8d4a8" opacity=".65"/>
+      <circle cx="28" cy="90" r="7"  fill="#2d5a1a" opacity=".8"/>
+      <ellipse cx="28" cy="70" rx="6" ry="11" fill="#c8e0b4" opacity=".7"/>
+      <ellipse cx="28" cy="70" rx="6" ry="11" fill="#c8e0b4" opacity=".7" transform="rotate(72 28 90)"/>
+      <ellipse cx="28" cy="70" rx="6" ry="11" fill="#c8e0b4" opacity=".7" transform="rotate(144 28 90)"/>
+      <ellipse cx="28" cy="70" rx="6" ry="11" fill="#c8e0b4" opacity=".65" transform="rotate(216 28 90)"/>
+      <ellipse cx="28" cy="70" rx="6" ry="11" fill="#c8e0b4" opacity=".65" transform="rotate(288 28 90)"/>
+      <circle cx="7" cy="198" r="7" fill="#e8c4d8" opacity=".75"/>
+      <circle cx="7" cy="198" r="3" fill="#7a2050" opacity=".85"/>
+    </svg>
+  </div>
+
+  <!-- Hero text -->
+  <div style="position:relative;z-index:10;width:100%;max-width:1400px;margin:0 auto;padding:0 48px 80px;">
+    <p class="chapter" style="color:rgba(200,230,180,.7);margin-bottom:24px;">פארק הירקון · פתח תקווה</p>
+    <h1 class="font-frank" style="font-size:clamp(5rem,14vw,12rem);font-weight:900;color:#fff;line-height:.92;letter-spacing:-.02em;margin-bottom:32px;">
+      יער<br/><span class="gold-shimmer">השירים</span>
+    </h1>
+    <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.2rem,2.5vw,1.8rem);color:rgba(255,255,255,.65);max-width:520px;line-height:1.55;margin-bottom:48px;">
+      240 עצים שתולים ביד, כל אחד נושא שם של יוצר. כל שביל — שיר. כל עלה — זיכרון.
+    </p>
+    <!-- Audio pill + waveform -->
+    <div style="display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,.1);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18);border-radius:100px;padding:12px 22px;margin-bottom:36px;">
+      <div id="hero-waveform" style="display:flex;align-items:flex-end;gap:3px;height:22px;"></div>
+      <span style="font-family:Manrope,sans-serif;font-size:.8rem;color:rgba(255,255,255,.7);">מנגן כעת · בוא שיר עברי</span>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="#donate" style="background:linear-gradient(135deg,#1e4d2b,#0d2e12);color:#fff;padding:16px 38px;border-radius:100px;font-family:Epilogue,sans-serif;font-weight:700;font-size:1.05rem;text-decoration:none;transition:transform .2s;box-shadow:0 12px 40px rgba(13,46,18,.45);"
+         onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+        הקדש עץ ←
+      </a>
+      <a href="#story" style="color:rgba(255,255,255,.75);padding:16px 32px;border-radius:100px;font-family:Epilogue,sans-serif;font-weight:600;font-size:1rem;text-decoration:none;border:1px solid rgba(255,255,255,.22);transition:background .2s;"
+         onmouseover="this.style.background='rgba(255,255,255,.1)'" onmouseout="this.style.background='transparent'">
+        גלה את הסיפור
+      </a>
+    </div>
+  </div>
+
+  <!-- Organic curve to cream -->
+  <div class="organic-bot" style="position:absolute;bottom:-1px;left:0;right:0;">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:80px;">
+      <path d="M0,80 Q360,20 720,50 Q1080,80 1440,30 L1440,80 Z" fill="#faf6ef"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══ STORY — editorial flow ══ -->
+<section id="story" style="background:var(--cream);padding:100px 0 0;">
+  <div style="max-width:1300px;margin:0 auto;padding:0 48px;">
+
+    <!-- Big pull quote -->
+    <div class="reveal" style="max-width:900px;margin:0 auto 80px;text-align:center;">
+      <p class="pull-quote" style="font-size:clamp(2.2rem,5vw,4.2rem);">
+        "כל עץ ביער נושא שם של יוצר — וקולו ממשיך לחיות בין הענפים."
+      </p>
+    </div>
+
+    <!-- Two-column editorial -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;" class="reveal">
+
+      <!-- Image with botanical overlay -->
+      <div style="position:relative;">
+        <div style="border-radius:4rem 2rem 4rem 2rem;overflow:hidden;box-shadow:0 40px 80px rgba(13,46,18,.18);">
+          <img src="https://static.wixstatic.com/media/2d179f_9f367050bb644254a51a65165a06c1ae~mv2.jpeg/v1/fill/w_1200,h_800,al_c,q_85,usm_0.33_1.00_0.00,enc_auto/2d179f_9f367050bb644254a51a65165a06c1ae~mv2.jpeg"
+               style="width:100%;height:520px;object-fit:cover;display:block;" alt="שדרת שירים"/>
+        </div>
+        <!-- Floating botanical decoration -->
+        <div class="sway drift" style="position:absolute;top:-60px;left:-40px;width:120px;opacity:.75;">
+          <svg viewBox="0 0 100 180" fill="none">
+            <path d="M50,180 Q48,130 50,80 Q52,50 48,20" stroke="#4a7c59" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M49,110 Q35,90 25,82" stroke="#4a7c59" stroke-width="1.8" stroke-linecap="round"/>
+            <ellipse cx="23" cy="80" rx="11" ry="5" fill="#4a7c59" transform="rotate(-30 23 80)" opacity=".7"/>
+            <circle cx="48" cy="16" r="16" fill="#d4b8e8" opacity=".75"/>
+            <circle cx="48" cy="16" r="6"  fill="#4a1a5a" opacity=".8"/>
+            <ellipse cx="48" cy="-2" rx="6" ry="10" fill="#dcc4ec" opacity=".7"/>
+            <ellipse cx="48" cy="-2" rx="6" ry="10" fill="#dcc4ec" opacity=".7" transform="rotate(72 48 16)"/>
+            <ellipse cx="48" cy="-2" rx="6" ry="10" fill="#dcc4ec" opacity=".7" transform="rotate(144 48 16)"/>
+            <ellipse cx="48" cy="-2" rx="6" ry="10" fill="#dcc4ec" opacity=".65" transform="rotate(216 48 16)"/>
+            <ellipse cx="48" cy="-2" rx="6" ry="10" fill="#dcc4ec" opacity=".65" transform="rotate(288 48 16)"/>
+          </svg>
+        </div>
+        <!-- Stat floating card — minimal -->
+        <div style="position:absolute;bottom:-24px;right:-20px;background:var(--cream);border-radius:2rem;padding:24px 30px;box-shadow:0 20px 50px rgba(13,46,18,.15);">
+          <p class="font-frank" style="font-size:3.2rem;font-weight:900;color:var(--forest);line-height:1;">240</p>
+          <p style="font-size:.8rem;font-weight:600;letter-spacing:.1em;color:var(--sage);text-transform:uppercase;margin-top:4px;">עצים מוקדשים</p>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div style="padding-top:40px;">
+        <p class="chapter" style="margin-bottom:20px;">הסיפור</p>
+        <h2 class="font-frank" style="font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;color:var(--forest);line-height:1.2;margin-bottom:28px;">
+          ארכיון חי לנשמה הישראלית
+        </h2>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.25rem;color:#5a4a3a;line-height:1.8;margin-bottom:20px;">
+          יער השירים הוא פרויקט ייחודי בפארק הירקון בפתח תקווה — שילוב בין אקולוגיה ומורשת מוזיקלית ישראלית.
+        </p>
+        <p style="font-family:Manrope,sans-serif;font-size:.95rem;color:#7a6a5a;line-height:1.85;margin-bottom:32px;">
+          כל עץ מוקדש לאמן, מלחין, או יוצר שתרם לשירה הישראלית. הפרויקט הוקם מתוך חזון לשלב בין שמירת הטבע לבין הנחלת המורשת — כך שכל מבקר יוכל לחוות את ההיסטוריה המוזיקלית בלב הטבע.
+        </p>
+        <!-- Inline stats — no boxes, just typography -->
+        <div style="display:flex;gap:40px;margin-bottom:40px;padding:28px 0;border-top:1px solid rgba(74,124,89,.2);border-bottom:1px solid rgba(74,124,89,.2);">
+          <div>
+            <p class="font-frank" style="font-size:2rem;font-weight:700;color:var(--forest);">5</p>
+            <p style="font-size:.75rem;font-weight:600;letter-spacing:.1em;color:var(--sage);text-transform:uppercase;">חורשות</p>
+          </div>
+          <div>
+            <p class="font-frank" style="font-size:2rem;font-weight:700;color:var(--forest);">30+</p>
+            <p style="font-size:.75rem;font-weight:600;letter-spacing:.1em;color:var(--sage);text-transform:uppercase;">שנות מורשת</p>
+          </div>
+          <div>
+            <p class="font-frank" style="font-size:2rem;font-weight:700;color:var(--forest);">∞</p>
+            <p style="font-size:.75rem;font-weight:600;letter-spacing:.1em;color:var(--sage);text-transform:uppercase;">אמנים</p>
+          </div>
+        </div>
+        <a href="#groves" style="font-family:Epilogue,sans-serif;font-weight:700;color:var(--forest);text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:.9rem;letter-spacing:.05em;">
+          ← לחורשות
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Full-bleed botanical strip — organic transition -->
+  <div style="margin-top:100px;position:relative;overflow:hidden;height:200px;background:linear-gradient(180deg,var(--cream) 0%,#e8f0e0 100%);">
+    <!-- Botanical border — repeating wildflowers -->
+    <svg viewBox="0 0 1440 200" style="position:absolute;bottom:0;left:0;width:100%;height:200px;" fill="none" preserveAspectRatio="xMidYMax slice">
+      <!-- Ground line -->
+      <path d="M0,180 Q240,160 480,175 Q720,190 960,170 Q1200,155 1440,172 L1440,200 L0,200 Z" fill="#c8dab8" opacity=".4"/>
+      <!-- Repeat wildflowers along bottom -->
+      <!-- flower 1 -->
+      <g transform="translate(80,60)">
+        <line x1="0" y1="120" x2="0" y2="40" stroke="#4a7c59" stroke-width="2"/>
+        <circle cx="0" cy="32" r="14" fill="#d4b8e8" opacity=".7"/>
+        <circle cx="0" cy="32" r="5" fill="#3a1a4a" opacity=".8"/>
+      </g>
+      <!-- flower 2 -->
+      <g transform="translate(210,40)" class="sway-fast">
+        <line x1="0" y1="140" x2="0" y2="50" stroke="#4a7c59" stroke-width="2.5"/>
+        <circle cx="0" cy="40" r="18" fill="#d4a84b" opacity=".65"/>
+        <circle cx="0" cy="40" r="7"  fill="#7a4010" opacity=".8"/>
+      </g>
+      <!-- flower 3 -->
+      <g transform="translate(390,50)">
+        <line x1="0" y1="130" x2="0" y2="48" stroke="#4a7c59" stroke-width="2"/>
+        <circle cx="0" cy="38" r="13" fill="#e8b0c8" opacity=".7"/>
+        <circle cx="0" cy="38" r="5"  fill="#6a2040" opacity=".8"/>
+      </g>
+      <!-- flower 4 -->
+      <g transform="translate(560,35)">
+        <line x1="0" y1="145" x2="0" y2="45" stroke="#3a6b42" stroke-width="2"/>
+        <circle cx="0" cy="33" r="17" fill="#b8d4a8" opacity=".72"/>
+        <circle cx="0" cy="33" r="6"  fill="#2d5a1a" opacity=".85"/>
+      </g>
+      <!-- flower 5 -->
+      <g transform="translate(720,55)">
+        <line x1="0" y1="125" x2="0" y2="42" stroke="#4a7c59" stroke-width="2"/>
+        <circle cx="0" cy="32" r="14" fill="#c8a0d8" opacity=".68"/>
+        <circle cx="0" cy="32" r="5" fill="#3a1a4a" opacity=".8"/>
+      </g>
+      <!-- flower 6 -->
+      <g transform="translate(880,38)">
+        <line x1="0" y1="142" x2="0" y2="48" stroke="#3a6b42" stroke-width="2.5"/>
+        <circle cx="0" cy="36" r="17" fill="#e8c878" opacity=".65"/>
+        <circle cx="0" cy="36" r="7"  fill="#7a4010" opacity=".8"/>
+      </g>
+      <!-- flower 7 -->
+      <g transform="translate(1050,48)">
+        <line x1="0" y1="132" x2="0" y2="44" stroke="#4a7c59" stroke-width="2"/>
+        <circle cx="0" cy="34" r="14" fill="#f0b8d0" opacity=".72"/>
+        <circle cx="0" cy="34" r="5"  fill="#6a2040" opacity=".8"/>
+      </g>
+      <!-- flower 8 -->
+      <g transform="translate(1210,42)">
+        <line x1="0" y1="138" x2="0" y2="46" stroke="#3a6b42" stroke-width="2.5"/>
+        <circle cx="0" cy="34" r="16" fill="#b8d4a8" opacity=".7"/>
+        <circle cx="0" cy="34" r="6"  fill="#2d5a1a" opacity=".85"/>
+      </g>
+      <!-- flower 9 -->
+      <g transform="translate(1370,52)">
+        <line x1="0" y1="128" x2="0" y2="42" stroke="#4a7c59" stroke-width="2"/>
+        <circle cx="0" cy="30" r="13" fill="#d4b8e8" opacity=".7"/>
+        <circle cx="0" cy="30" r="5"  fill="#4a1a5a" opacity=".8"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- ══ GROVES — immersive editorial ══ -->
+<section id="groves" style="background:#e8f0e0;padding:100px 0;">
+  <div style="max-width:1300px;margin:0 auto;padding:0 48px;">
+    <div class="reveal" style="text-align:center;margin-bottom:72px;">
+      <p class="chapter" style="margin-bottom:16px;">לב הפרויקט</p>
+      <h2 class="font-frank" style="font-size:clamp(3rem,7vw,6rem);font-weight:900;color:var(--forest);line-height:.95;letter-spacing:-.02em;">
+        החורשות
+      </h2>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:#5a7050;margin-top:16px;">
+        חמישה מרחבים, חמישה קולות, יער אחד
+      </p>
+    </div>
+
+    <!-- Grove 1 — large hero -->
+    <div class="reveal" style="position:relative;border-radius:4rem;overflow:hidden;height:560px;margin-bottom:24px;">
+      <img src="https://static.wixstatic.com/media/2d179f_9f367050bb644254a51a65165a06c1ae~mv2.jpeg/v1/fill/w_1600,h_900,al_c,q_85,usm_0.33_1.00_0.00,enc_auto/2d179f_9f367050bb644254a51a65165a06c1ae~mv2.jpeg"
+           style="width:100%;height:100%;object-fit:cover;transition:transform .8s ease;" alt="שדרת שירים"
+           onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"/>
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(5,20,8,.88) 0%,rgba(5,20,8,.1) 60%);"></div>
+      <!-- Botanical corner decoration -->
+      <div class="sway" style="position:absolute;bottom:0;right:60px;height:60%;opacity:.5;pointer-events:none;">
+        <svg viewBox="0 0 80 300" height="100%" fill="none">
+          <path d="M40,300 Q38,220 40,155 Q42,110 38,70" stroke="#a0d090" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M39,200 Q24,175 15,165" stroke="#a0d090" stroke-width="1.8" stroke-linecap="round"/>
+          <ellipse cx="13" cy="163" rx="10" ry="5" fill="#a0d090" transform="rotate(-25 13 163)" opacity=".7"/>
+          <circle cx="38" cy="58" r="18" fill="#e8e080" opacity=".8"/>
+          <circle cx="38" cy="58" r="7"  fill="#6a5010" opacity=".8"/>
+        </svg>
+      </div>
+      <div style="position:absolute;bottom:0;left:0;padding:48px 56px;color:#fff;">
+        <p class="chapter" style="color:rgba(200,230,160,.7);margin-bottom:12px;">שדרה ראשית</p>
+        <h3 class="font-frank" style="font-size:3.5rem;font-weight:900;line-height:.95;margin-bottom:16px;">שדרת שירים</h3>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:rgba(255,255,255,.7);max-width:440px;line-height:1.6;">
+          המרחב המרכזי — השדרה הראשית המוקדשת ליוצרי שירת הנוף הישראלי
+        </p>
+      </div>
+    </div>
+
+    <!-- Groves 2+3 side by side -->
+    <div style="display:grid;grid-template-columns:5fr 4fr;gap:24px;margin-bottom:24px;">
+      <div class="reveal" style="position:relative;border-radius:3rem;overflow:hidden;height:420px;">
+        <img src="https://static.wixstatic.com/media/05d229_f613c2e216ce436f9f3f8891f3447c07~mv2.jpg/v1/fill/w_900,h_700,al_c,q_85,usm_0.33_1.00_0.00,enc_auto/05d229_f613c2e216ce436f9f3f8891f3447c07~mv2.jpg"
+             style="width:100%;height:100%;object-fit:cover;transition:transform .8s;" alt="חורשת מלחינים"
+             onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(5,20,8,.88) 0%,transparent 55%);"></div>
+        <div style="position:absolute;bottom:36px;left:40px;color:#fff;">
+          <p class="chapter" style="color:rgba(200,230,160,.65);margin-bottom:8px;">חורשה</p>
+          <h3 class="font-frank" style="font-size:2.4rem;font-weight:700;">חורשת מלחינים</h3>
+        </div>
+      </div>
+      <div class="reveal" style="background:var(--forest);border-radius:3rem;padding:48px;display:flex;flex-direction:column;justify-content:space-between;min-height:420px;position:relative;overflow:hidden;" style="transition-delay:.1s">
+        <!-- Growing branch animation in card -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.12;pointer-events:none;" viewBox="0 0 300 420" fill="none">
+          <path d="M150,420 Q148,320 150,240 Q152,180 148,120 M148,240 Q120,210 90,195 M150,300 Q180,265 210,250" stroke="#a0d3a6" stroke-width="3" stroke-linecap="round" stroke-dasharray="800" style="animation:stem-grow 4s ease-out forwards;"/>
+        </svg>
+        <div>
+          <p class="chapter" style="color:rgba(160,211,166,.6);margin-bottom:16px;">חורשה</p>
+          <h3 class="font-frank" style="font-size:2.4rem;font-weight:700;color:#fff;line-height:1.1;margin-bottom:16px;">חורשת שרים</h3>
+          <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:rgba(255,255,255,.6);line-height:1.65;">
+            הקולות שעיצבו את הזהות הישראלית לדורות.
+          </p>
+        </div>
+        <a href="#" style="font-family:Epilogue,sans-serif;font-weight:700;color:rgba(160,211,166,.9);font-size:.85rem;letter-spacing:.08em;text-decoration:none;">
+          ← גלה עוד
+        </a>
+      </div>
+    </div>
+
+    <!-- Groves 4+5 -->
+    <div style="display:grid;grid-template-columns:3fr 5fr;gap:24px;">
+      <div class="reveal" style="background:#d4c4a8;border-radius:3rem;padding:48px;display:flex;flex-direction:column;justify-content:space-between;min-height:340px;">
+        <div>
+          <p class="chapter" style="margin-bottom:14px;">חורשה</p>
+          <h3 class="font-frank" style="font-size:2.2rem;font-weight:700;color:var(--forest);margin-bottom:12px;">חורשת מילים</h3>
+          <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:#5a4a3a;line-height:1.7;">
+            המשוררים שנתנו קול לנוף.
+          </p>
+        </div>
+        <!-- mini flower -->
+        <svg viewBox="0 0 60 80" width="60" style="opacity:.6;">
+          <line x1="30" y1="80" x2="30" y2="30" stroke="#4a7c59" stroke-width="2"/>
+          <circle cx="30" cy="22" r="12" fill="#d4b8e8" opacity=".8"/>
+          <circle cx="30" cy="22" r="4.5" fill="#3a1a4a" opacity=".85"/>
+        </svg>
+      </div>
+      <div class="reveal" style="position:relative;border-radius:3rem;overflow:hidden;height:340px;" style="transition-delay:.1s">
+        <img src="https://static.wixstatic.com/media/05d229_c9984a92633c43239f0fb000089e31eff000.jpg/v1/fill/w_1100,h_600,al_c,q_85,usm_0.33_1.00_0.00,enc_auto/05d229_c9984a92633c43239f0fb000089e31eff000.jpg"
+             style="width:100%;height:100%;object-fit:cover;transition:transform .8s;" alt="חורשת נגנים"
+             onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'"/>
+        <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(5,20,8,.88) 0%,transparent 50%);"></div>
+        <div style="position:absolute;bottom:32px;left:36px;color:#fff;">
+          <p class="chapter" style="color:rgba(200,230,160,.65);margin-bottom:8px;">חורשה</p>
+          <h3 class="font-frank" style="font-size:2.2rem;font-weight:700;">חורשת נגנים</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transition with botanical strip going dark -->
+  <div style="margin-top:100px;position:relative;height:160px;overflow:hidden;">
+    <svg viewBox="0 0 1440 160" style="position:absolute;bottom:0;left:0;width:100%;height:160px;" fill="none" preserveAspectRatio="none">
+      <path d="M0,160 L0,80 Q360,20 720,60 Q1080,100 1440,40 L1440,160 Z" fill="#091a06"/>
+    </svg>
+    <!-- flowers at the seam -->
+    <svg viewBox="0 0 1440 160" style="position:absolute;bottom:0;left:0;width:100%;height:160px;" fill="none" preserveAspectRatio="xMidYMax meet">
+      <g transform="translate(160,30)"><line x1="0" y1="120" x2="0" y2="50" stroke="#4a7c59" stroke-width="2"/><circle cx="0" cy="38" r="14" fill="#d4b8e8" opacity=".5"/></g>
+      <g transform="translate(380,20)"><line x1="0" y1="130" x2="0" y2="48" stroke="#4a7c59" stroke-width="2"/><circle cx="0" cy="36" r="16" fill="#e8c878" opacity=".45"/></g>
+      <g transform="translate(640,35)"><line x1="0" y1="115" x2="0" y2="44" stroke="#3a6b42" stroke-width="2"/><circle cx="0" cy="32" r="13" fill="#b8d4a8" opacity=".5"/></g>
+      <g transform="translate(900,18)"><line x1="0" y1="132" x2="0" y2="46" stroke="#4a7c59" stroke-width="2"/><circle cx="0" cy="34" r="15" fill="#f0b8d0" opacity=".5"/></g>
+      <g transform="translate(1150,28)"><line x1="0" y1="122" x2="0" y2="45" stroke="#3a6b42" stroke-width="2"/><circle cx="0" cy="33" r="13" fill="#d4a84b" opacity=".45"/></g>
+      <g transform="translate(1340,22)"><line x1="0" y1="128" x2="0" y2="46" stroke="#4a7c59" stroke-width="2"/><circle cx="0" cy="34" r="14" fill="#c8a0d8" opacity=".5"/></g>
+    </svg>
+  </div>
+</section>
+
+<!-- ══ SONG 1 — immersive dark forest ══ -->
+<section id="songs" class="lyric-section" style="background:#091a06;min-height:100vh;">
+  <!-- BG photo -->
+  <div style="position:absolute;inset:0;">
+    <img src="https://static.wixstatic.com/media/05d229_f613c2e216ce436f9f3f8891f3447c07~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_85,usm_0.33_1.00_0.00,enc_auto/05d229_f613c2e216ce436f9f3f8891f3447c07~mv2.jpg"
+         style="width:100%;height:100%;object-fit:cover;opacity:.22;" alt="יער"/>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(40,80,30,.4) 0%,rgba(9,26,6,.95) 70%);"></div>
+  </div>
+
+  <!-- Wildflowers framing the text — right side -->
+  <div class="wildflower-wrap sway" style="position:absolute;left:6%;bottom:0;height:70%;opacity:.35;pointer-events:none;">
+    <svg viewBox="0 0 100 400" height="100%" fill="none">
+      <path d="M50,400 Q48,300 50,210 Q52,160 48,100" stroke="#4a8c5c" stroke-width="3" stroke-linecap="round"/>
+      <path d="M49,280 Q30,250 18,240" stroke="#4a8c5c" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="16" cy="238" rx="12" ry="5" fill="#4a8c5c" transform="rotate(-28 16 238)" opacity=".7"/>
+      <circle cx="48" cy="88" r="22" fill="#a0c890" opacity=".7"/>
+      <circle cx="48" cy="88" r="8"  fill="#2d5a1a" opacity=".85"/>
+      <ellipse cx="48" cy="64" rx="7" ry="13" fill="#b8d8a4" opacity=".7"/>
+      <ellipse cx="48" cy="64" rx="7" ry="13" fill="#b8d8a4" opacity=".7" transform="rotate(72 48 88)"/>
+      <ellipse cx="48" cy="64" rx="7" ry="13" fill="#b8d8a4" opacity=".65" transform="rotate(144 48 88)"/>
+      <ellipse cx="48" cy="64" rx="7" ry="13" fill="#b8d8a4" opacity=".65" transform="rotate(216 48 88)"/>
+      <ellipse cx="48" cy="64" rx="7" ry="13" fill="#b8d8a4" opacity=".6"  transform="rotate(288 48 88)"/>
+      <circle cx="17" cy="226" r="9" fill="#c0f080" opacity=".55"/>
+      <circle cx="17" cy="226" r="3.5" fill="#2a5010" opacity=".8"/>
+    </svg>
+  </div>
+
+  <!-- Fireflies -->
+  <div id="fireflies" style="position:absolute;inset:0;pointer-events:none;"></div>
+
+  <div style="position:relative;z-index:10;width:100%;max-width:1300px;margin:0 auto;padding:100px 48px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;">
+
+      <div class="reveal">
+        <p class="chapter" style="color:rgba(160,211,100,.6);margin-bottom:20px;">שיר הרשמי</p>
+        <h2 class="font-frank" style="font-size:clamp(3rem,7vw,6rem);font-weight:900;color:#fff;line-height:.95;margin-bottom:28px;">
+          בוא שיר<br/><em style="font-style:italic;color:#a0d3a6;">עברי</em>
+        </h2>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:rgba(255,255,255,.5);line-height:1.7;margin-bottom:36px;max-width:380px;">
+          קריאה לשיר העברי לשוב אל הטבע, אל האדמה, אל השורשים שממנו צמח.
+        </p>
+        <div id="waveform-s1" style="display:flex;align-items:flex-end;gap:3px;height:60px;"></div>
+      </div>
+
+      <div id="lyrics-1" style="padding:48px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:3rem;">
+        <div class="lyric-line font-frank" style="font-size:1.4rem;color:rgba(255,255,255,.9);padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);">בוא שיר עברי, בוא שיר עברי</div>
+        <div class="lyric-line font-frank" style="font-size:1.3rem;color:rgba(255,255,255,.72);padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);">בוא מן הכרמל ומגבעות הגליל</div>
+        <div class="lyric-line font-frank" style="font-size:1.3rem;color:rgba(255,255,255,.62);padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);">בוא מן הנגב ומחול ים הגליל</div>
+        <div class="lyric-line font-frank" style="font-size:1.3rem;color:rgba(255,255,255,.72);padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);">בוא ממקום שהשמש שוקעת בלהבה</div>
+        <div class="lyric-line font-frank" style="font-size:1.3rem;color:rgba(255,255,255,.58);padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);">ומן המקום שממנו היא עולה</div>
+        <div class="lyric-line font-frank" style="font-size:1.3rem;color:rgba(255,255,255,.88);padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);">שיר עברי, שיר עברי</div>
+        <div class="lyric-line font-frank" style="font-size:1.3rem;color:rgba(255,255,255,.6);padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);">מילים של אדמה, מנגינה של רוח</div>
+        <div class="lyric-line font-frank" style="font-size:1.5rem;font-weight:700;color:#a0d3a6;padding:16px 0;">בוא, בוא, בוא...</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ SONG 2 — amber warmth ══ -->
+<section class="lyric-section" style="background:#1a0c00;min-height:100vh;">
+  <div style="position:absolute;inset:0;pointer-events:none;">
+    <div style="position:absolute;top:20%;left:25%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,75,.18),transparent);"></div>
+    <div style="position:absolute;bottom:25%;right:20%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(200,80,40,.14),transparent);"></div>
+  </div>
+  <div id="notes-layer" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+
+  <!-- Botanical silhouettes — warm tones -->
+  <div class="wildflower-wrap sway-slow" style="position:absolute;right:4%;bottom:0;height:65%;opacity:.3;pointer-events:none;">
+    <svg viewBox="0 0 110 420" height="100%" fill="none">
+      <path d="M55,420 Q53,320 55,240 Q57,185 53,130 Q50,90 55,50" stroke="#8a5c20" stroke-width="3" stroke-linecap="round"/>
+      <path d="M54,300 Q35,272 22,260" stroke="#8a5c20" stroke-width="2" stroke-linecap="round"/>
+      <path d="M54,210 Q72,182 88,170" stroke="#8a5c20" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="20" cy="258" rx="12" ry="5" fill="#8a5c20" transform="rotate(-25 20 258)" opacity=".7"/>
+      <ellipse cx="90" cy="168" rx="10" ry="5" fill="#8a5c20" transform="rotate(20 90 168)" opacity=".7"/>
+      <circle cx="55" cy="38" r="22" fill="#d4a84b" opacity=".75"/>
+      <circle cx="55" cy="38" r="9"  fill="#7a4010" opacity=".85"/>
+      <ellipse cx="55" cy="14" rx="8" ry="13" fill="#e8c060" opacity=".7"/>
+      <ellipse cx="55" cy="14" rx="8" ry="13" fill="#e8c060" opacity=".7" transform="rotate(51.4 55 38)"/>
+      <ellipse cx="55" cy="14" rx="8" ry="13" fill="#e8c060" opacity=".65" transform="rotate(102.8 55 38)"/>
+      <ellipse cx="55" cy="14" rx="8" ry="13" fill="#e8c060" opacity=".65" transform="rotate(154.2 55 38)"/>
+      <ellipse cx="55" cy="14" rx="8" ry="13" fill="#e8c060" opacity=".6"  transform="rotate(205.6 55 38)"/>
+      <ellipse cx="55" cy="14" rx="8" ry="13" fill="#e8c060" opacity=".6"  transform="rotate(257 55 38)"/>
+      <ellipse cx="55" cy="14" rx="8" ry="13" fill="#e8c060" opacity=".55" transform="rotate(308.4 55 38)"/>
+    </svg>
+  </div>
+
+  <div style="position:relative;z-index:10;width:100%;max-width:1300px;margin:0 auto;padding:100px 48px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;">
+
+      <div class="reveal">
+        <p class="chapter" style="color:rgba(212,168,75,.65);margin-bottom:20px;">שיר הלל</p>
+        <h2 class="font-frank" style="font-size:clamp(3.5rem,9vw,7.5rem);font-weight:900;line-height:.9;letter-spacing:-.02em;margin-bottom:32px;" style="color:#f5d89a;">
+          <span style="color:#f5d89a;">הללו</span><br/>
+          <span class="gold-shimmer">הללויה</span>
+        </h2>
+        <div class="font-frank" style="font-size:1.5rem;line-height:2;color:rgba(245,216,154,.8);">
+          <p>הַלְלוּ אֶת-ה' כָּל-גּוֹיִם</p>
+          <p>שַׁבְּחוּהוּ כָּל-הָאֻמִּים</p>
+          <p style="font-size:1.7rem;font-weight:700;color:#f5d89a;margin-top:8px;">כִּי גָבַר עָלֵינוּ חַסְדּוֹ</p>
+          <p style="font-size:1.7rem;font-weight:700;color:#f5d89a;">הַלְלוּיָהּ</p>
+        </div>
+      </div>
+
+      <div id="lyrics-2" style="display:flex;flex-direction:column;gap:20px;">
+        <div class="lyric-line" style="padding:28px 32px;border-radius:2rem;background:rgba(255,255,255,.04);border:1px solid rgba(245,216,154,.12);">
+          <p class="font-frank" style="font-size:1.15rem;line-height:1.8;color:rgba(245,216,154,.75);">
+            בִּשְׂדֵה קָצִיר, בֵּין שִׁבֳּלִים<br/>קוֹל שִׁיר עוֹלֶה מִן הָעֲמָקִים<br/>מֵחָרִישׁ הַלֵּב עַד רִנַּת הַשְּׂפָתַיִם
+          </p>
+        </div>
+        <div class="lyric-line" style="padding:28px 32px;border-radius:2rem;background:rgba(255,255,255,.04);border:1px solid rgba(245,216,154,.12);">
+          <p class="font-frank" style="font-size:1.15rem;line-height:1.8;color:rgba(245,216,154,.68);">
+            גֶּשֶׁם יוֹרֵד עַל הֶהָרִים<br/>מְצַחְצֵחַ אֶת הָאֲבָנִים<br/>וְאֶת הַנֶּפֶשׁ — גַּם אוֹתָהּ מְטַהֵר
+          </p>
+        </div>
+        <div class="lyric-line" style="padding:28px 32px;border-radius:2rem;background:rgba(245,216,154,.07);border:1px solid rgba(245,216,154,.22);">
+          <p class="font-frank" style="font-size:1.3rem;font-weight:700;line-height:1.7;color:#f5d89a;">
+            הַלְלוּ, הַלְלוּ<br/>מִן הַמִּזְרָח וּמִן הַמַּעֲרָב<br/>הַלְלוּיָהּ — קוֹל אֶחָד לָעוֹלָם
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ DONATION — earth / botanical ══ -->
+<section id="donate" style="background:var(--forest);padding:120px 0;position:relative;overflow:hidden;">
+
+  <!-- Botanical framing left & right -->
+  <div class="wildflower-wrap sway" style="position:absolute;left:0;bottom:0;height:80%;opacity:.18;pointer-events:none;">
+    <svg viewBox="0 0 160 520" height="100%" fill="none">
+      <path d="M80,520 Q78,400 80,300 Q82,230 78,160 Q74,110 80,60" stroke="#a0d3a6" stroke-width="3" stroke-linecap="round"/>
+      <path d="M79,370 Q50,335 28,320" stroke="#a0d3a6" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M79,270 Q108,238 128,222" stroke="#a0d3a6" stroke-width="2.5" stroke-linecap="round"/>
+      <ellipse cx="26" cy="318" rx="14" ry="6" fill="#a0d3a6" transform="rotate(-24 26 318)" opacity=".7"/>
+      <ellipse cx="130" cy="220" rx="12" ry="5" fill="#a0d3a6" transform="rotate(18 130 220)" opacity=".7"/>
+      <circle cx="80" cy="48" r="28" fill="#ccebc2" opacity=".65"/>
+      <circle cx="80" cy="48" r="10" fill="#1e4d2b" opacity=".85"/>
+      <ellipse cx="80" cy="18" rx="9" ry="16" fill="#d8f0c8" opacity=".7"/>
+      <ellipse cx="80" cy="18" rx="9" ry="16" fill="#d8f0c8" opacity=".68" transform="rotate(60 80 48)"/>
+      <ellipse cx="80" cy="18" rx="9" ry="16" fill="#d8f0c8" opacity=".65" transform="rotate(120 80 48)"/>
+      <ellipse cx="80" cy="18" rx="9" ry="16" fill="#d8f0c8" opacity=".62" transform="rotate(180 80 48)"/>
+      <ellipse cx="80" cy="18" rx="9" ry="16" fill="#d8f0c8" opacity=".6"  transform="rotate(240 80 48)"/>
+      <ellipse cx="80" cy="18" rx="9" ry="16" fill="#d8f0c8" opacity=".58" transform="rotate(300 80 48)"/>
+    </svg>
+  </div>
+
+  <div style="position:relative;z-index:10;max-width:1300px;margin:0 auto;padding:0 48px;">
+
+    <!-- Header -->
+    <div class="reveal" style="text-align:center;margin-bottom:80px;">
+      <p class="chapter" style="color:rgba(160,211,166,.55);margin-bottom:20px;">צמיחה משותפת</p>
+      <h2 class="font-frank" style="font-size:clamp(3rem,8vw,7rem);font-weight:900;color:#fff;line-height:.92;letter-spacing:-.02em;margin-bottom:24px;">
+        הקדש<br/><span class="gold-shimmer">עץ ביער</span>
+      </h2>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:rgba(255,255,255,.55);max-width:520px;margin:0 auto;line-height:1.6;">
+        הפוך ליוצר של המורשת הירוקה — הקדש עץ לאהוב, לזיכרון, או לרעיון שחשוב לך.
+      </p>
+    </div>
+
+    <!-- Tiers — editorial style, not boxes -->
+    <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin-bottom:72px;">
+
+      <div style="border-top:2px solid rgba(160,211,166,.25);padding:40px 0;">
+        <p class="chapter" style="color:rgba(160,211,166,.5);margin-bottom:16px;">מסלול א</p>
+        <h3 class="font-frank" style="font-size:2rem;font-weight:700;color:#fff;margin-bottom:12px;">עץ שירים</h3>
+        <p style="font-family:Manrope,sans-serif;font-size:.88rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:28px;">
+          שלט הקדשה דיגיטלי · תעודה · כניסה לאירוע שנתי
+        </p>
+        <button style="background:transparent;border:1px solid rgba(160,211,166,.35);color:rgba(160,211,166,.85);padding:12px 28px;border-radius:100px;font-family:Epilogue,sans-serif;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .2s;"
+                onmouseover="this.style.background='rgba(160,211,166,.12)'" onmouseout="this.style.background='transparent'">
+          בחר מסלול
+        </button>
+      </div>
+
+      <div style="border-top:2px solid #a0d3a6;padding:40px 0;">
+        <div style="display:inline-block;background:rgba(160,211,166,.15);color:#a0d3a6;font-family:Epilogue,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:5px 14px;border-radius:100px;margin-bottom:14px;">הכי פופולרי</div>
+        <h3 class="font-frank" style="font-size:2rem;font-weight:700;color:#fff;margin-bottom:12px;">עץ זיכרון</h3>
+        <p style="font-family:Manrope,sans-serif;font-size:.88rem;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:28px;">
+          שלט פיזי ביער · QR קוד · טקס נטיעה · כל הטבות עץ שירים
+        </p>
+        <button style="background:#a0d3a6;border:none;color:var(--forest);padding:14px 32px;border-radius:100px;font-family:Epilogue,sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .2s;box-shadow:0 8px 30px rgba(160,211,166,.25);"
+                onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+          בחר מסלול
+        </button>
+      </div>
+
+      <div style="border-top:2px solid rgba(160,211,166,.25);padding:40px 0;">
+        <p class="chapter" style="color:rgba(160,211,166,.5);margin-bottom:16px;">מסלול ג</p>
+        <h3 class="font-frank" style="font-size:2rem;font-weight:700;color:#fff;margin-bottom:12px;">עץ חיים</h3>
+        <p style="font-family:Manrope,sans-serif;font-size:.88rem;color:rgba(255,255,255,.5);line-height:1.8;margin-bottom:28px;">
+          ספסל מוקדש · קיר הכבוד · הזמנות VIP · כל הטבות עץ זיכרון
+        </p>
+        <button style="background:transparent;border:1px solid rgba(160,211,166,.35);color:rgba(160,211,166,.85);padding:12px 28px;border-radius:100px;font-family:Epilogue,sans-serif;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .2s;"
+                onmouseover="this.style.background='rgba(160,211,166,.12)'" onmouseout="this.style.background='transparent'">
+          בחר מסלול
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Dedication form — two column -->
+    <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid rgba(160,211,166,.15);border-radius:3rem;overflow:hidden;">
+
+      <div style="padding:60px;">
+        <h3 class="font-frank" style="font-size:2.2rem;font-weight:700;color:#fff;margin-bottom:40px;">פרטי ההקדשה</h3>
+        <form style="display:flex;flex-direction:column;gap:32px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+            <div>
+              <label style="display:block;font-size:.7rem;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.35);text-transform:uppercase;margin-bottom:10px;">שם המוקדש לו</label>
+              <input type="text" placeholder="שם מלא" class="field"/>
+            </div>
+            <div>
+              <label style="display:block;font-size:.7rem;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.35);text-transform:uppercase;margin-bottom:10px;">שם המקדיש</label>
+              <input type="text" placeholder="שמך" class="field"/>
+            </div>
+          </div>
+          <div>
+            <label style="display:block;font-size:.7rem;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.35);text-transform:uppercase;margin-bottom:10px;">קטגוריה</label>
+            <select class="field">
+              <option>לזכר אמן / יוצר</option>
+              <option>לכבוד אדם אהוב</option>
+              <option>לציון אירוע מיוחד</option>
+              <option>לזכרון נצחי</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:.7rem;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.35);text-transform:uppercase;margin-bottom:10px;">הקדשה אישית</label>
+            <textarea placeholder="כתוב את המסר שלך..." rows="3" class="field" style="resize:none;"></textarea>
+          </div>
+          <div>
+            <label style="display:block;font-size:.7rem;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.35);text-transform:uppercase;margin-bottom:10px;">דוא"ל</label>
+            <input type="email" placeholder="your@email.com" class="field" dir="ltr"/>
+          </div>
+          <button type="submit" style="background:linear-gradient(135deg,#a0d3a6,#4a8c5c);border:none;color:var(--forest);padding:18px;border-radius:2rem;font-family:Epilogue,sans-serif;font-weight:700;font-size:1.05rem;cursor:pointer;transition:opacity .2s;box-shadow:0 12px 40px rgba(160,211,166,.2);"
+                  onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">
+            הקדש את העץ ✦
+          </button>
+        </form>
+      </div>
+
+      <!-- Plaque preview -->
+      <div style="background:rgba(255,255,255,.03);border-right:1px solid rgba(160,211,166,.12);padding:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;">
+        <p style="font-size:.7rem;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.3);text-transform:uppercase;text-align:center;">תצוגה מקדימה</p>
+        <div style="width:100%;max-width:260px;background:rgba(255,255,255,.06);border:1px solid rgba(160,211,166,.18);border-radius:2rem;padding:32px;text-align:center;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:20px;">
+            <svg width="20" height="20" viewBox="0 0 30 30" fill="none">
+              <path d="M15,28 L15,10 M15,10 C11,6 5,4 2,1 M15,10 C19,6 25,4 28,1 M15,17 C10,14 4,13 1,10 M15,17 C20,14 26,13 29,10" stroke="#a0d3a6" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="font-frank" style="color:#fff;font-weight:700;">יער השירים</span>
+          </div>
+          <div style="width:72px;height:72px;background:rgba(255,255,255,.08);border-radius:12px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1" fill="rgba(255,255,255,.4)"/><rect x="14" y="3" width="7" height="7" rx="1" fill="rgba(255,255,255,.4)"/><rect x="3" y="14" width="7" height="7" rx="1" fill="rgba(255,255,255,.4)"/><rect x="14" y="14" width="3" height="3" rx=".5" fill="rgba(255,255,255,.4)"/><rect x="19" y="14" width="2" height="2" rx=".5" fill="rgba(255,255,255,.35)"/><rect x="14" y="19" width="2" height="2" rx=".5" fill="rgba(255,255,255,.35)"/></svg>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,.1);padding-top:16px;">
+            <p class="font-frank" style="color:#fff;font-size:1.2rem;font-weight:700;margin-bottom:8px;">שם המוקדש</p>
+            <p style="font-family:'Cormorant Garamond',serif;font-style:italic;color:rgba(255,255,255,.45);font-size:.9rem;line-height:1.5;">הקדשה אישית תופיע כאן</p>
+          </div>
+        </div>
+        <p style="font-family:Manrope,sans-serif;font-size:.75rem;color:rgba(255,255,255,.25);text-align:center;max-width:200px;line-height:1.6;">
+          QR קוד יוביל לדף הקדשה אישי ביער
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer style="background:var(--bark);padding:80px 0 40px;position:relative;overflow:hidden;">
+  <div style="max-width:1300px;margin:0 auto;padding:0 48px;">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;margin-bottom:60px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+          <svg width="28" height="28" viewBox="0 0 30 30" fill="none">
+            <path d="M15,28 L15,10 M15,10 C11,6 5,4 2,1 M15,10 C19,6 25,4 28,1 M15,17 C10,14 4,13 1,10 M15,17 C20,14 26,13 29,10" stroke="#a0d3a6" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="font-frank" style="font-size:1.2rem;font-weight:700;color:#fff;">יער השירים</span>
+        </div>
+        <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:rgba(255,255,255,.42);line-height:1.7;max-width:320px;margin-bottom:16px;">
+          240 עצים לכבוד יוצרי המוזיקה הישראלית, שתולים בפארק הירקון, פתח תקווה.
+        </p>
+        <p style="font-family:Manrope,sans-serif;font-size:.75rem;color:rgba(255,255,255,.25);">עיצוב: Dalit Levy · [D]ror Design</p>
+      </div>
+      <div>
+        <p style="font-size:.7rem;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.3);text-transform:uppercase;margin-bottom:20px;">ניווט</p>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <a href="#story"   style="font-family:Manrope,sans-serif;color:rgba(255,255,255,.48);font-size:.88rem;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='rgba(255,255,255,.85)'" onmouseout="this.style.color='rgba(255,255,255,.48)'">אודות</a>
+          <a href="#groves"  style="font-family:Manrope,sans-serif;color:rgba(255,255,255,.48);font-size:.88rem;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='rgba(255,255,255,.85)'" onmouseout="this.style.color='rgba(255,255,255,.48)'">החורשות</a>
+          <a href="#songs"   style="font-family:Manrope,sans-serif;color:rgba(255,255,255,.48);font-size:.88rem;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='rgba(255,255,255,.85)'" onmouseout="this.style.color='rgba(255,255,255,.48)'">שירים</a>
+          <a href="#donate"  style="font-family:Manrope,sans-serif;color:rgba(255,255,255,.48);font-size:.88rem;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='rgba(255,255,255,.85)'" onmouseout="this.style.color='rgba(255,255,255,.48)'">הקדש עץ</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:.7rem;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.3);text-transform:uppercase;margin-bottom:20px;">צרו קשר</p>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <a href="#" style="font-family:Manrope,sans-serif;color:rgba(255,255,255,.48);font-size:.88rem;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='rgba(255,255,255,.85)'" onmouseout="this.style.color='rgba(255,255,255,.48)'">אינסטגרם</a>
+          <a href="#" style="font-family:Manrope,sans-serif;color:rgba(255,255,255,.48);font-size:.88rem;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='rgba(255,255,255,.85)'" onmouseout="this.style.color='rgba(255,255,255,.48)'">פייסבוק</a>
+          <a href="mailto:info@yaarhashirim.org" dir="ltr" style="font-family:Manrope,sans-serif;color:rgba(255,255,255,.48);font-size:.88rem;text-decoration:none;transition:color .2s;" onmouseover="this.style.color='rgba(255,255,255,.85)'" onmouseout="this.style.color='rgba(255,255,255,.48)'">info@yaarhashirim.org</a>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,.08);padding-top:28px;display:flex;justify-content:space-between;align-items:center;">
+      <p style="font-family:Manrope,sans-serif;font-size:.75rem;color:rgba(255,255,255,.25);">© 2024 יער השירים. כל הזכויות שמורות.</p>
+      <!-- partner logos -->
+      <div style="display:flex;gap:24px;align-items:center;opacity:.4;filter:brightness(0) invert(1);">
+        <img src="https://static.wixstatic.com/media/05d229_c84dd81e7a5e437da6c4b231df7bfde4~mv2.png/v1/fill/w_160,h_60,al_c,q_85,usm_0.33_1.00_0.00,enc_auto/05d229_c84dd81e7a5e437da6c4b231df7bfde4~mv2.png" style="height:28px;object-fit:contain;" alt="אקו״ם"/>
+        <img src="https://static.wixstatic.com/media/05d229_3e7dff2abd574c02a7a11c0e0b3cfbe3~mv2.png/v1/fill/w_160,h_60,al_c,q_85,usm_0.33_1.00_0.00,enc_auto/05d229_3e7dff2abd574c02a7a11c0e0b3cfbe3~mv2.png" style="height:28px;object-fit:contain;" alt="מקפת"/>
+        <img src="https://static.wixstatic.com/media/05d229_f9ad6a72fb9d414a820fca10df73f571~mv2.png/v1/fill/w_160,h_60,al_c,q_85,usm_0.33_1.00_0.00,enc_auto/05d229_f9ad6a72fb9d414a820fca10df73f571~mv2.png" style="height:28px;object-fit:contain;" alt="פתח תקווה"/>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── Nav scroll ── */
+window.addEventListener('scroll', function(){
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+/* ── Hero waveform ── */
+(function(){
+  const c = document.getElementById('hero-waveform');
+  for (let i=0;i<24;i++){
+    const b=document.createElement('div');
+    const h=Math.floor(Math.random()*16)+4;
+    Object.assign(b.style,{width:'3px',height:'4px',borderRadius:'2px',background:'rgba(255,255,255,.72)',flexShrink:'0',
+      animation:`wavebar ${(Math.random()*.8+.4).toFixed(2)}s ease-in-out infinite`,
+      animationDelay:`${(i*.06).toFixed(2)}s`,'--h':h+'px'});
+    b.style.setProperty('--h',h+'px');
+    c.appendChild(b);
+  }
+})();
+
+/* ── Song 1 waveform ── */
+(function(){
+  const c=document.getElementById('waveform-s1');
+  for(let i=0;i<32;i++){
+    const b=document.createElement('div');
+    const h=Math.floor(Math.random()*48)+8;
+    Object.assign(b.style,{width:'4px',height:'4px',borderRadius:'3px',background:'rgba(160,211,166,.7)',flexShrink:'0',
+      animation:`wavebar ${(Math.random()*.9+.4).toFixed(2)}s ease-in-out infinite`,animationDelay:`${(i*.05).toFixed(2)}s`});
+    b.style.setProperty('--h',h+'px');
+    c.appendChild(b);
+  }
+})();
+
+/* ── Falling petals ── */
+(function(){
+  const c=document.getElementById('petals');
+  const colors=['#d4b8e8','#e8c4a0','#f0b8d0','#b8d4a8','#e8c878','#c8a0d8'];
+  for(let i=0;i<22;i++){
+    const p=document.createElement('div');
+    const sz=Math.random()*12+6;
+    const left=Math.random()*100;
+    const dur=(Math.random()*10+8).toFixed(1);
+    const delay=(Math.random()*15).toFixed(1);
+    const dx=(Math.random()*140-70).toFixed(0);
+    const rot=(Math.random()*720-360).toFixed(0);
+    const col=colors[Math.floor(Math.random()*colors.length)];
+    Object.assign(p.style,{position:'absolute',left:left+'%',top:'-20px',
+      width:sz+'px',height:(sz*.6)+'px',background:col,
+      borderRadius:'60% 40% 60% 40%',opacity:'0',
+      animation:`petal-fall ${dur}s ease-in ${delay}s infinite`,
+      transformOrigin:'center'});
+    p.style.setProperty('--dx',dx+'px');
+    p.style.setProperty('--rot',rot+'deg');
+    c.appendChild(p);
+  }
+})();
+
+/* ── Fireflies ── */
+(function(){
+  const c=document.getElementById('fireflies');
+  for(let i=0;i<20;i++){
+    const f=document.createElement('div');
+    const x=Math.random()*100, y=Math.random()*100;
+    const fx=(Math.random()*50-25).toFixed(0);
+    const fy=(Math.random()*50-25).toFixed(0);
+    const dur=(Math.random()*3+2).toFixed(1);
+    const delay=(Math.random()*6).toFixed(1);
+    Object.assign(f.style,{position:'absolute',left:x+'%',top:y+'%',
+      width:'5px',height:'5px',borderRadius:'50%',background:'#b0ff78',
+      animation:`firefly-glow ${dur}s ease-in-out ${delay}s infinite`});
+    f.style.setProperty('--fx',fx+'px');
+    f.style.setProperty('--fy',fy+'px');
+    c.appendChild(f);
+  }
+})();
+
+/* ── Rising musical notes ── */
+(function(){
+  const layer=document.getElementById('notes-layer');
+  const chars=['♩','♪','♫','♬','♭','♮','𝄞'];
+  setInterval(function(){
+    const n=document.createElement('div');
+    n.textContent=chars[Math.floor(Math.random()*chars.length)];
+    const x=Math.random()*88+6;
+    const sz=Math.floor(Math.random()*18)+14;
+    Object.assign(n.style,{position:'absolute',left:x+'%',bottom:'8%',
+      fontSize:sz+'px',color:'rgba(245,216,154,.7)',
+      animation:'note-float 4s ease-out forwards',pointerEvents:'none'});
+    layer.appendChild(n);
+    setTimeout(function(){n.remove();},4200);
+  },700);
+})();
+
+/* ── Scroll reveal ── */
+(function(){
+  const obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        const d=parseFloat(e.target.getAttribute('data-delay')||'0');
+        setTimeout(function(){e.target.classList.add('up');},d);
+      }
+    });
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
+})();
+
+/* ── Lyric cascade ── */
+(function(){
+  const obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.querySelectorAll('.lyric-line').forEach(function(l,i){
+          setTimeout(function(){l.classList.add('vis');l.style.animationDelay='0s';},i*140);
+        });
+      }
+    });
+  },{threshold:.18});
+  ['lyrics-1','lyrics-2'].forEach(function(id){
+    const el=document.getElementById(id);
+    if(el) obs.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
